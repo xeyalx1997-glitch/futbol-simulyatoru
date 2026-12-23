@@ -78,8 +78,8 @@ canvas{display:block;width:100%;cursor:pointer;touch-action:manipulation}
 <h3 id="ngh" class="mx">Növbəti qol kimdən gələr?</h3><div class="ng" id="ng"></div><div class="sp" id="sp" aria-hidden="true"></div>
 <div class="lv"><div id="lA"></div><div class="c"><button class="p" id="go"></button><div><button id="mm" aria-label="Bir dəqiqə geri">−1 dəq</button><button id="mp" aria-label="Bir dəqiqə irəli">+1 dəq</button></div><div><button id="un">Sonuncunu geri al</button><button id="zr">Sıfırla</button></div></div><div class="z" id="lB"></div></div>
 <div id="acw"><h3 class="mx">Kim daha aktivdir?</h3><p class="mut" id="act0"></p><svg id="act" role="img" aria-label="Komandaların son 15 dəqiqədəki zərbələri, dəqiqələr üzrə"></svg></div>
-<h3 class="mx">Qol vurmamaq ehtimalı necə dəyişir</h3><div class="ky mut" id="ky"></div>
-<svg id="lch" role="img" aria-label="Qol vurmamaq ehtimalının dəqiqələr üzrə dəyişməsi"></svg>
+<h3 class="mx">Qol vurmaq ehtimalı necə dəyişir</h3><div class="ky mut" id="ky"></div>
+<svg id="lch" role="img" aria-label="Qol vurmaq ehtimalının dəqiqələr üzrə dəyişməsi"></svg>
 <div class="two mx"><div><h3>Oyun necə bitər</h3><div id="lw" class="lst"></div></div><div><h3 id="lnh">Növbəti 15 dəqiqədə</h3><div id="ln" class="lst"></div></div></div>
 <div class="row" style="justify-content:flex-start"><button id="lai" hidden>Hesabı internetdən yoxla</button><span id="las" aria-live="polite"></span></div><div id="lst" class="mx" hidden></div><div id="le" class="mx"></div>
 <p class="mut mx">Vaxtın və hesabın təsiri keçmiş oyunlardan ölçülüb: fasilədəki proqnoz 22.602 oyunun 61%-ində yekun nəticəni düz tapıb. Zərbələrdən çıxan tempin, təzyiqin və qırmızı vərəqənin təsiri 4.057 oyunun dəqiqə-dəqiqə gedişindən ölçülüb. Künc, fol və əvəzetmə sayı proqnozu yaxşılaşdırmadığı üçün faizə qatılmır.</p></section>
@@ -233,7 +233,7 @@ let last='';function live(force){if(!PRE)return;const v=LV(),m=mnt(v),N=names(),
  $('clk').textContent=lab+(ck?', '+ck:'');const sig=lk()+v.h+'|'+mi+'|'+v.run;if(!force&&sig===last)return;last=sig;
  $('sco').textContent=c.g.join(':');$('go').textContent=['Oyun başladı','Fasilə','2-ci hissə başladı','Oyun bitdi','Yenidən başla'][v.h];const st=v.h>0&&!end?style(c,PRE,done):null;$('tmp').textContent=st?'Temp: '+st.tempo:v.auto&&v.h&&!end?'Temp üçün hələ məlumat azdır':'';
  [0,1].forEach(i=>{const el=$(i?'lB':'lA');if(el.dataset.k!==lk()){el.dataset.k=lk();el.innerHTML=`<h3></h3><p></p><div class="ev"><button class="p" data-k="g">Qol vurdu</button><button data-k="r">Qırmızı vərəqə</button></div><p class="stl"></p>`}
-  el.children[0].textContent=N[i];el.children[1].textContent=end?'Oyun bitdi':(c.g[i]?'Daha qol vurmur: ':'Qol vurmur: ')+pc(no[i]);const d=Math.round((c.f[i]-1)*100);el.children[3].innerHTML=st?`<b>${st.s[i]}</b><br>${st.z?'Son 15 dəqiqədə':'Oyun boyu'} ${c.x[i][st.z]} zərbə${d?'. Təzyiqə görə qol gözləntisi '+Math.abs(d)+'% '+(d>0?'artıb':'azalıb'):''}`:''});
+  el.children[0].textContent=N[i];el.children[1].textContent=end?'Oyun bitdi':(c.g[i]?'Yenə qol vurur: ':'Oyunda qol vurur: ')+pc(1-no[i]);const d=Math.round((c.f[i]-1)*100);el.children[3].innerHTML=st?`<b>${st.s[i]}</b><br>${st.z?'Son 15 dəqiqədə':'Oyun boyu'} ${c.x[i][st.z]} zərbə${d?'. Təzyiqə görə qol gözləntisi '+Math.abs(d)+'% '+(d>0?'artıb':'azalıb'):''}`:''});
  const ps=x=>{const o=[];for(let k=0;k<K;k++)o.push(Math.exp(k*Math.log(Math.max(x,1e-9))-x-lf[k]));return o},X=ps(q[0]),Y=ps(q[1]),w=[0,0,0],fs={};let o3=0;
  X.forEach((a,i)=>Y.forEach((b,j)=>{const x=c.g[0]+i,y=c.g[1]+j,z=a*b;w[x>y?0:x===y?1:2]+=z;fs[x+':'+y]=z;if(x+y>2)o3+=z}));
  if(end){w.fill(0);w[Math.sign(c.g[1]-c.g[0])+1]=1}
@@ -250,7 +250,7 @@ function act(v,N){const B={},ev=v.ev.filter(e=>e.k==='x');ev.forEach(e=>{const n
  const l=B[ks.at(-1)],e=l[0]===l[1]?'İki komanda bərabərdir':`Daha aktiv: ${N[l[0]>l[1]?0:1]}`;$('act0').textContent=`${e}. Son 15 dəqiqədə zərbələr: ${N[0]} ${l[0]}, ${N[1]} ${l[1]}.`;
  const W=g.clientWidth||600,mx=Math.max(4,...ks.flatMap(k=>B[k])),w=(W-12)/18,y=n=>n/mx*64;
  g.innerHTML=ks.map(k=>B[k].map((n,i)=>n?`<rect x="${(6+k*w+1).toFixed(1)}" width="${(w-2).toFixed(1)}" y="${(i?73:71-y(n)).toFixed(1)}" height="${y(n).toFixed(1)}" fill="${i?'var(--acc)':'var(--g)'}"/>`:'').join('')).join('')+`<line x1="6" x2="${W-6}" y1="72" y2="72" stroke="var(--mut)"/>`+[0,45,90].map(t=>`<text x="${6+t/5*w}" y="164" text-anchor="${t===90?'end':t?'middle':'start'}">${t}′</text>`).join('')}
-function chart(v,m){const g=$('lch'),W=g.clientWidth||600,H=220,x=t=>38+t/90*(W-50),y=p=>10+(1-p)*(H-40),pts=[[],[]],add=(h,t,a)=>{const n=rate(h,t,v.ev).q;[0,1].forEach(i=>pts[i].push([x(Math.min(a,t)),y(Math.exp(-n[i]))]))};
+function chart(v,m){const g=$('lch'),W=g.clientWidth||600,H=220,x=t=>38+t/90*(W-50),y=p=>10+(1-p)*(H-40),pts=[[],[]],add=(h,t,a)=>{const n=rate(h,t,v.ev).q;[0,1].forEach(i=>pts[i].push([x(Math.min(a,t)),y(1-Math.exp(-n[i]))]))};
  if(v.h===0)add(0,0,90);else{const e1=v.h===1?Math.min(m,45):45;for(let t=0;t<=e1;t+=.5)add(1,t,45);if(v.h===1)add(1,m,45);if(v.h>1)add(2,45,45);if(v.h>=3){const e2=v.h===3?Math.min(m,90):90;for(let t=45;t<=e2;t+=.5)add(3,t,90);add(v.h,v.h===3?m:90,90)}}
  g.innerHTML=[0,.5,1].map(p=>`<line x1="38" x2="${W-12}" y1="${y(p)}" y2="${y(p)}" stroke="var(--line)"/><text x="0" y="${y(p)+5}">${p*100}%</text>`).join('')+[0,45,90].map(t=>`<text x="${x(t)}" y="${H-6}" text-anchor="${t===90?'end':t?'middle':'start'}">${t}′</text>`).join('')+v.ev.filter(e=>e.k==='g'||e.k==='r').map(e=>{const a=x(Math.min(e.h===1?45:90,e.m));return`<line x1="${a}" x2="${a}" y1="10" y2="${H-30}" stroke="${e.i?'var(--acc)':'var(--g)'}" stroke-dasharray="3 4"/>`}).join('')+pts.map((z,i)=>`<polyline fill="none" stroke-width="3" stroke-linejoin="round" stroke="${i?'var(--acc)':'var(--g)'}" points="${z.map(q=>q.map(n=>n.toFixed(1)).join()).join(' ')}"/><circle r="5" fill="${i?'var(--acc)':'var(--g)'}" cx="${z.at(-1)[0]}" cy="${z.at(-1)[1]}"/>`).join('')}
 const put=f=>{const v=JSON.parse(JSON.stringify(LV()));f(v);S.lv[lk()]=v;const ks=Object.keys(S.lv);if(ks.length>12)delete S.lv[ks[0]];live(1);save()},evt=(i,k,x)=>put(v=>{if(v.h===4)return;v.ev.push({h:v.h,m:mnt(v),i,k,v:x})});
@@ -276,4 +276,4 @@ async function start(d){let hh;try{[M,T,FX,hh,NB]=await Promise.all(['meta','tea
  const sm=await window.claude?.use?.('sample');if(sm){let ok=false;try{ok=(await sm.limits()).webSearch}catch{}$('ai').hidden=$('lai').hidden=!ok}}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
-</script><script src="live.js?v=3"></script></body></html>
+</script><script src="live.js?v=4"></script></body></html>
