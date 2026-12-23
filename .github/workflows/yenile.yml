@@ -21,9 +21,12 @@ jobs:
           cp -r pipeline "$RUNNER_TEMP/w"
           bash "$RUNNER_TEMP/w/run.sh"
           cp "$RUNNER_TEMP"/w/site/{meta,teams,fixtures,h2h}.json .
+      - name: Son start heyətlərini yığ
+        continue-on-error: true
+        run: node scripts/xi.mjs 4 300
       - name: Saxla
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add meta.json teams.json fixtures.json h2h.json
-          git diff --cached --quiet || { git commit -m "Məlumat yeniləndi"; git push; }
+          git add meta.json teams.json fixtures.json h2h.json xi.json xi-history.json
+          git diff --cached --quiet || { git commit -m "Məlumat yeniləndi"; git pull --rebase; git push; }

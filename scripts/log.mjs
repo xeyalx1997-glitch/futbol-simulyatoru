@@ -1,0 +1,23 @@
+// Runs the published page in Chrome, writes its forecasts before kick-off, fills in final scores, and saves current odds.
+import{createServer}from'node:http';import{readFileSync,writeFileSync,existsSync}from'node:fs';import{execFile}from'node:child_process';import{createRequire}from'node:module';
+const{chromium}=createRequire(import.meta.url)(process.env.PW||'playwright-core'),read=(f,d)=>existsSync(f)?JSON.parse(readFileSync(f,'utf8')):d;
+const types={html:'text/html',js:'text/javascript',json:'application/json'};
+const srv=createServer((q,r)=>{const f=q.url==='/'?'index.html':q.url.slice(1).split('?')[0];if(!/^[\w-]+\.(html|js|json)$/.test(f)||!existsSync(f)){r.statusCode=404;return r.end()}r.setHeader('content-type',types[f.split('.').pop()]);r.end(readFileSync(f))}).listen(0);
+await new Promise(r=>srv.on('listening',r));
+const curl=u=>new Promise((ok,no)=>execFile('curl',['-sf','--compressed','-m','25',u],{maxBuffer:1e8},(e,o)=>e?no(e):ok(o)));
+const b=await chromium.launch(process.env.PW?{}:{channel:'chrome'}),p=await b.newPage();p.on('pageerror',e=>console.log('page error',e.message));
+await p.route(/site\.api\.espn\.com/,async r=>{try{await r.fulfill({headers:{'access-control-allow-origin':'*'},contentType:'application/json',body:await curl(r.request().url())})}catch{await r.abort()}});
+await p.goto(`http://localhost:${srv.address().port}/`);await p.waitForFunction(()=>window.MOS?.scan,null,{timeout:20000});
+const day=n=>new Date(Date.now()+n*864e5).toLocaleDateString('en-CA',{timeZone:'America/New_York'}).replaceAll('-',''),log=read('log.json',{m:[]}),L=new Map(log.m.map(x=>[x.id,x])),now=Date.now();
+let ok=0,settled=0,written=0;const f=x=>+x.toFixed(4);
+for(let n=-3;n<=7;n++){let G;try{G=await p.evaluate(d=>window.MOS.scan(d),day(n));ok++}catch(e){console.log('day',n,'failed');continue}
+ for(const g of G){const o=L.get(g.id),t=Date.parse(g.d);
+  if(g.p===0&&t>now&&t<now+30*36e5){L.set(g.id,{id:g.id,d:g.d,l:g.l,h:g.h,a:g.a,fr:g.fr?1:0,b:g.b?1:0,x:g.lu?1:0,w:g.w.map(f),t:[g.t[0],f(g.t[1])],at:new Date(now).toISOString().slice(0,16)+'Z'});written++}
+  else if(g.p===4&&o&&!o.s){if(g.x)L.delete(g.id);else{o.s=g.s;settled++}}}}
+const book=await p.evaluate(()=>window.MOS.BK);await b.close();srv.close();
+if(!ok){console.log('RESULT FAILED: feed not reachable');process.exit(1)}
+for(const k in book)if(Date.parse(book[k].d)<now-864e5)delete book[k];
+// drop forecasts whose match never finished (postponed) after five days
+const m=[...L.values()].filter(x=>x.s||Date.parse(x.d)>now-5*864e5).sort((a,b)=>a.d.localeCompare(b.d)).slice(-1500);
+writeFileSync('log.json',JSON.stringify({m}));writeFileSync('book.json',JSON.stringify({at:new Date(now).toISOString(),m:book}));
+console.log(`RESULT OK days ${ok} written ${written} settled ${settled} total ${m.length} with line-ups ${m.filter(x=>x.x).length} odds ${Object.keys(book).length}`);
