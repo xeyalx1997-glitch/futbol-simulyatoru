@@ -1,0 +1,112 @@
+{
+"E0|Aston Villa|Leeds": {
+"F": [
+{
+"ao": 0,
+"do": 1,
+"ft": 0,
+"mo": 0,
+"im": 0,
+"ta": 0
+},
+{
+"ao": 1,
+"do": 1,
+"ft": 0,
+"mo": 0,
+"im": 0,
+"ta": 0
+}
+],
+"wx": 0,
+"news": {
+"at": "23.12.2026",
+"wt": "",
+"inj": [
+[
+"João Gomes: Çelsi ilə oyunda qırmızı vərəqə, cəzalıdır",
+"Amadou Onana: diz",
+"Leon Goretzka: uzunmüddətli əzələ zədəsi",
+"Victor Lindelöf: zədəli, yanvarın əvvəlində qayıda bilər"
+],
+[
+"Ethan Ampadu: 5-ci sarı vərəqə, cəzalıdır",
+"Mateo Joseph: diz",
+"Brenden Aaronson: ayaq zədəsi",
+"Noah Okafor: qasıq problemi, mənbələr oynayıb-oynamayacağı barədə fərqli yazır"
+]
+],
+"co": [
+"",
+""
+],
+"notes": [
+"Bu oyun üçün məşqçi açıqlaması və hava proqnozu hələ tapılmadı. Oyuna yaxın düymə ilə yenidən axtar."
+],
+"src": [
+{
+"title": "The Leeds Press",
+"url": "https://www.theleedspress.com/aston-villa-vs-leeds-united-team-news-as-7-out-1-doubt-55046"
+},
+{
+"title": "Squawka",
+"url": "https://www.squawka.com/us/news/premier-league/match-preview-aston-villa-vs-leeds-26-12-26-premier-league/"
+},
+{
+"title": "LiveScore",
+"url": "https://www.livescore.com/en/news/football/premier-league/predictions/aston-villa-vs-leeds-predictions-26-12-2026/"
+}
+]
+}
+},
+"SC0|Celtic|Motherwell": {
+"F": [
+{
+"ao": 0,
+"do": 1,
+"ft": 0,
+"mo": 0,
+"im": 0,
+"ta": 0
+},
+{
+"ao": 0,
+"do": 0,
+"ft": 0,
+"mo": 0,
+"im": 0,
+"ta": 0
+}
+],
+"wx": 0,
+"news": {
+"at": "23.12.2026",
+"wt": "",
+"inj": [
+[
+"Alistair Johnston: budun arxa əzələsi",
+"Callum Osmand: budun arxa əzələsi",
+"Mika Baur: topuq"
+],
+[
+"Joe Hodge: şübhəli, son oyunda zədələnib",
+"Qapıçı Alex Paulsen heyətə qayıdır"
+]
+],
+"co": [
+"",
+""
+],
+"notes": [
+"Önbaxışa görə, Seltik Aberdin üzərində qələbədəki heyəti çox dəyişməyəcək.",
+"Bu oyun üçün məşqçi açıqlaması və hava proqnozu hələ tapılmadı. Oyuna yaxın düymə ilə yenidən axtar."
+],
+"src": [
+{
+"title": "FreeTips",
+"url": "https://freetips.com/football/celtic-vs-motherwell-predictions-20261222-0010"
+}
+]
+}
+}
+}

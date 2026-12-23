@@ -1,0 +1,29 @@
+name: Gündəlik yeniləmə
+on:
+  schedule:
+    - cron: '47 3 * * *' # 07:47 Bakı
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: yenile
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy
+      - name: Nəticələri və təqvimi yığ
+        run: |
+          cp -r pipeline "$RUNNER_TEMP/w"
+          bash "$RUNNER_TEMP/w/run.sh"
+          cp "$RUNNER_TEMP"/w/site/{meta,teams,fixtures,h2h}.json .
+      - name: Saxla
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add meta.json teams.json fixtures.json h2h.json
+          git diff --cached --quiet || { git commit -m "Məlumat yeniləndi"; git push; }
