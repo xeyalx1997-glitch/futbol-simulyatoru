@@ -82,7 +82,7 @@ canvas{display:block;width:100%;cursor:pointer;touch-action:manipulation}
 <svg id="lch" role="img" aria-label="Qol vurmaq ehtimalının dəqiqələr üzrə dəyişməsi"></svg>
 <div class="two mx"><div><h3>Oyun necə bitər</h3><div id="lw" class="lst"></div></div><div><h3 id="lnh">Növbəti 15 dəqiqədə</h3><div id="ln" class="lst"></div></div></div>
 <div class="row" style="justify-content:flex-start"><button id="lai" hidden>Hesabı internetdən yoxla</button><span id="las" aria-live="polite"></span></div><div id="lst" class="mx" hidden></div><div id="le" class="mx"></div>
-<p class="mut mx">Canlı model 10.828 oyunun dəqiqə-dəqiqə gedişindən qurulub və sonrakı 1.902 oyunda yoxlanıb. O oyunlarda model 85% deyəndə 84%, 97% deyəndə 97% düz çıxıb. Yekun nəticəni fasilədə 61%, 75-ci dəqiqədə 76%, 88-ci dəqiqədə 88% tapıb. Vaxt, hesab, qırmızı vərəqə, zərbələrin sayı və yeri nəzərə alınır. Künc, fol və əvəzetmə sayı sınaqda kömək etmədiyi üçün faizə qatılmır.</p></section>
+<p class="mut mx">Canlı model əvvəl 8.926 oyunda qurulub və modelin görmədiyi 1.902 yeni oyunda yoxlanıb, sonra hamısı ilə (10.828 oyun) tamamlanıb. O oyunlarda model 85% deyəndə 84%, 97% deyəndə 97% düz çıxıb. Yekun nəticəni fasilədə 61%, 75-ci dəqiqədə 76%, 88-ci dəqiqədə 88% tapıb. Vaxt, hesab, qırmızı vərəqə, zərbələrin sayı və yeri nəzərə alınır. Künc, fol və əvəzetmə sayı sınaqda kömək etmədiyi üçün faizə qatılmır.</p></section>
 <section><div class="cols">
 <div><h3>Ən çox alınan hesablar</h3><div id="sc"></div></div>
 <div><h3>Qollar</h3><div id="gl" class="lst"></div></div>
@@ -219,7 +219,7 @@ const lk=()=>S.lg==='OWN'?'OWN|'+S.c[0]+'|'+S.c[1]:nk(),LV=()=>S.lv[lk()]||{h:0,
  mnt=v=>v.b+(v.run?(Date.now()-v.t0)/6e4:0),
  ED={g:'QOL',r:'Qırmızı vərəqə',n:'Əvəzetmə'};
 /* In-play model: each minute has its own goal rate, which moves with the score, red cards, shots and shot locations.
-   Fitted on 10,828 matches with minute-by-minute events (checked on 1,902 later ones). T1, T2: share of goals still to come at each minute. */
+   Fitted on 10,828 matches with minute-by-minute events (built on 8,926, checked on the 1,902 latest, then refitted on all). T1, T2: share of goals still to come at each minute. */
 const HZ={K1:[0,5,10,15,20,25,30,35,40,45,47,49,52],T1:[0.4444,0.4094,0.3641,0.3163,0.27,0.2244,0.1791,0.1319,0.0826,0.0349,0.0173,0.0069,0.0],K2:[45,50,55,60,65,70,75,80,85,90,92,94,96,98,102],T2:[0.5556,0.5074,0.4508,0.3943,0.3387,0.2862,0.2344,0.1831,0.1295,0.0746,0.0528,0.0291,0.0122,0.0049,0.0],s1:0.4444,a:[[0.059,-0.039,-0.001,0,-0.133,-0.166,-0.085],[-0.079,0.041,0.046,-0.033,-0.085,-0.073,-0.106]],sh:0.157,re:0.046,xg:0.087,rd:[-0.211,-0.157],or:[0.23,0.212],lt:[0.051,-0.075,0.022]};
 const lerp=(x,K,T)=>{if(x<=K[0])return T[0];for(let i=1;i<K.length;i++)if(x<=K[i])return T[i-1]+(T[i]-T[i-1])*(x-K[i-1])/(K[i]-K[i-1]);return 0},mass=(h,m)=>h===4?0:h<2?lerp(h?m:0,HZ.K1,HZ.T1)+1-HZ.s1:lerp(m,HZ.K2,HZ.T2),LATE=lerp(75,HZ.K2,HZ.T2);
 /* Walk forward from remaining share ms to stop, tracking every score; r: base rates, d0: current lead of the home team. */

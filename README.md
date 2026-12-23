@@ -6,7 +6,7 @@ Futbol oyununu 1000 dəfə oynadıb nəticə ehtimallarını göstərən sayt. O
 - `meta.json`, `teams.json`, `fixtures.json`, `h2h.json`: hər səhər `.github/workflows/yenile.yml` ilə yenilənən məlumat
 - `pipeline/`: məlumatı yığan və modeli hesablayan kod
 
-Canlı model hər dəqiqənin qol ehtimalını vaxta, hesaba, qırmızı vərəqəyə, zərbələrin sayına və yerinə görə hesablayır. 10.828 oyunda qurulub, sonrakı 1.902 oyunda yoxlanıb. Yoxlama kodu `analysis/` qovluğundadır (bir dəfəlik tədqiqat skriptləri, sayt onlardan asılı deyil).
+Canlı model hər dəqiqənin qol ehtimalını vaxta, hesaba, qırmızı vərəqəyə, zərbələrin sayına və yerinə görə hesablayır. 8.926 oyunda qurulub, 1.902 yeni oyunda yoxlanıb, sonra hamısı ilə tamamlanıb. Yoxlama kodu `analysis/` qovluğundadır (bir dəfəlik tədqiqat skriptləri, sayt onlardan asılı deyil).
 
 Mənbələr: football-data.co.uk, Club Football Match Data, openfootball, fixturedownload.com, International football results, ESPN (canlı). ESPN xidməti rəsmi sənədləşdirilməyib və dəyişə bilər.
 
