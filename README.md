@@ -20,3 +20,7 @@ Ehtimallar təxmindir, zəmanət deyil. Bukmeker əmsalları sınaqda bu modeld�
 ## ESPN-də olmayan liqalar
 
 `pipeline/yeni.py` hər səhər növbəti 40 saatın oyunları üçün əmsalsız faiz hazırlayır (`dunya-model.json`). `scripts/dunya.mjs` hər saat bu oyunları SportScore-da tapır (`dunya.json`), səhifə isə canlı hesabı brauzerdən birbaşa SportScore-un açıq vidcet ünvanından oxuyur.
+
+## Hücum məlumatı
+
+`hucum.js` ESPN-in zərbə mətnlərindən tərəfi, hücum növünü və oyunçunu oxuyur; komandaların qeydi hər səhər təzələnir (`hucum.json`). `scripts/yig.mjs` canlı oyunların hücum saylarını 3 dəqiqədən bir `yigim/` qovluğuna yazır. İkisi də faizə qatılmır.
