@@ -24,3 +24,7 @@ Ehtimallar təxmindir, zəmanət deyil. Bukmeker əmsalları sınaqda bu modeld�
 ## Hücum məlumatı
 
 `hucum.js` ESPN-in zərbə mətnlərindən tərəfi, hücum növünü və oyunçunu oxuyur; komandaların qeydi hər səhər təzələnir (`hucum.json`). `scripts/yig.mjs` canlı oyunların hücum saylarını 3 dəqiqədən bir `yigim/` qovluğuna yazır. İkisi də faizə qatılmır.
+
+## Sual xanası
+
+`sual.js` yazılan sualı (məsələn, "Qalatasaray Fənərbaxça 3,5 üst") oxuyur, oyunu tapır və faizi deyir. Canlı oyunda hesab, vaxt və zərbələr nəzərə alınır. Yoxlama: `analysis/ust.py`.
