@@ -39,7 +39,8 @@ canvas{display:block;width:100%;cursor:pointer;touch-action:manipulation}
 .st{display:flex;height:16px;border-radius:2px;overflow:hidden}.st i:nth-child(1){background:var(--g)}.st i:nth-child(2){background:var(--line)}.st i:nth-child(3){background:var(--acc)}
 .fx small{color:var(--mut);display:block;font-size:14px}.fx .pc{font:700 24px "Barlow Condensed",sans-serif;text-align:right}
 .ctl{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:12px;margin:14px 0}
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:20px 0 30px}.nums b{display:block;font:700 46px/1 "Barlow Condensed",sans-serif;color:var(--g)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:20px 0 30px}.mt{overflow-x:auto}#mst{border-collapse:collapse;width:100%;max-width:720px;font-variant-numeric:tabular-nums}#mst th,#mst td{text-align:right;padding:9px 0 9px 14px;border-bottom:1px solid var(--line)}#mst th:first-child,#mst td:first-child{text-align:left;padding-left:0}#mst th{font-size:14px;color:var(--mut);font-weight:600;vertical-align:bottom}
+.nums b{display:block;font:700 46px/1 "Barlow Condensed",sans-serif;color:var(--g)}
 .cal{position:relative;height:16px;background:var(--line);border-radius:2px}.cal i{height:16px}.cal u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--acc)}
 @media(max-width:760px){.pick,.cols,.two{grid-template-columns:minmax(0,1fr);gap:14px}.cols,.two{gap:30px}.cust,.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.fx{grid-template-columns:minmax(0,1fr) 60px;gap:6px 12px}.fx .d{grid-column:1/-1;color:var(--mut);font-size:14px}.fx .st{grid-column:1/-1;grid-row:3}.sure{grid-template-columns:minmax(0,1fr)}.ctl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .top{background:var(--pitch);color:#fff;padding-bottom:20px}.top .fx{border-color:#3f8463;color:#fff;grid-template-columns:130px minmax(0,1fr) minmax(0,1.1fr) 70px}.top .fx:hover{background:#ffffff14}.top small,.top .d{color:#c5e2d2!important}.top .pc{font-size:34px;color:#ffb59d}
@@ -73,6 +74,7 @@ canvas{display:block;width:100%;cursor:pointer;touch-action:manipulation}
 <div class="row"><span id="one" aria-live="polite">Hər nöqtə bir oyundur. Toxun, hesabını gör.</span><button id="golive">Canlı izlə</button><button class="p" id="again">Yenidən oyna</button></div>
 </header>
 <section class="sure"><div class="big" id="cf">…</div><div><h2 id="cw"></h2><p id="ct"></p></div></section>
+<section id="misli" hidden><h2>Misli.az əmsalları</h2><p id="msx"></p><div class="mt"><table id="mst"></table></div></section>
 <section id="canli"><h2>Canlı oyun</h2><p>Bu günün siyahısından oyun seçsən, hesab, vərəqələr, əvəzetmələr, temp və oyun tərzi özü gəlir, faizlər özü dəyişir. Heç nə seçmək lazım deyil. Siyahıda olmayan oyunda yalnız qolu və qırmızı vərəqəni qeyd edə bilərsən.</p>
 <div class="hd"><div class="big" id="sco">0:0</div><div id="clk" aria-live="off"></div><p id="tmp"></p></div>
 <h3 id="ngh" class="mx">Növbəti qol kimdən gələr?</h3><div class="ng" id="ng"></div><div class="sp" id="sp" aria-hidden="true"></div>
@@ -124,6 +126,13 @@ const base=(lg,H,A,nt)=>{const e=Math.exp,c=x=>Math.min(1.9,x);
 const adj=([x,y,r])=>{let u=0,v=0;[0,1].forEach(i=>{const f=S.F[i],o=-.07*f.ao+.025*f.ft+.02*f.mo+.025*f.im+.025*f.ta,d=.06*f.do-.02*f.ft-.015*f.mo-.015*f.im-.02*f.ta;if(i){v+=o;u+=d}else{u+=o;v+=d}});const c=z=>Math.max(-.4,Math.min(.4,z)),w=WX[S.wx][1];return[x*Math.exp(c(u))*w,y*Math.exp(c(v))*w,r]};
 /* BK: latest bookmaker odds, key "league/home|league/away": {o:[home,draw,away],u:[line,over,under]|null,d:kick-off} */
 const BK={},bk=(H,A)=>{const b=H&&A&&BK[H.l+'/'+H.t+'|'+A.l+'/'+A.t];return b&&Date.parse(b.d)>Date.now()-216e5?b:null};
+/* MI: Misli.az odds, same keys: o home/draw/away, dc 1X/12/X2, au under/over 2.5, kv both score yes/no. Shown only, never used by the model. Hidden after kick-off or when older than a day */
+const MI={m:{},at:0},mi=(H,A)=>{const b=H&&A&&MI.m[H.l+'/'+H.t+'|'+A.l+'/'+A.t];return b&&Date.parse(b.d)>Date.now()&&Date.now()-MI.at<864e5?b:null},od=v=>v.toFixed(2).replace('.',','),mil=(H,A)=>{const b=mi(H,A);return b?`<br>Misli: ${b.o.map(od).join(' / ')}`:''};
+function misli(H,A,N,m,own){const b=own||+S.nt?null:mi(H,A);$('misli').hidden=!b;if(!b)return;const q=f=>m.reduce((s,p,n)=>s+(f(n/K|0,n%K)?p:0),0),R=[];const add=(t,o,f)=>{if(o>1)R.push([t,o,q(f)])};
+ add(N[0]+' qalib',b.o[0],(i,j)=>i>j);add('Heç-heçə',b.o[1],(i,j)=>i===j);add(N[1]+' qalib',b.o[2],(i,j)=>i<j);if(b.dc){add(N[0]+' uduzmur (1X)',b.dc[0],(i,j)=>i>=j);add('Heç-heçə olmur (12)',b.dc[1],(i,j)=>i!==j);add(N[1]+' uduzmur (X2)',b.dc[2],(i,j)=>i<=j)}
+ if(b.au){add('2,5-dən az qol',b.au[0],(i,j)=>i+j<3);add('2,5-dən çox qol',b.au[1],(i,j)=>i+j>2)}if(b.kv){add('Hər iki komanda vurur',b.kv[0],(i,j)=>i&&j);add('Hər iki komanda vurmur',b.kv[1],(i,j)=>!(i&&j))}
+ $('msx').textContent=`Əmsallar ${(d=>[d.getDate(),d.getMonth()+1].map(v=>String(v).padStart(2,'0')).join('.')+', '+[d.getHours(),d.getMinutes()].map(v=>String(v).padStart(2,'0')).join(':'))(new Date(MI.at))} vaxtında oxunub, Misli-də dəyişmiş ola bilər. Son sütun sistemin faizi düz olsa, 100 manatdan orta hesabla nə qədər qayıdacağını göstərir. 100-dən azdırsa, uzun müddətdə ziyandır.`;
+ $('mst').innerHTML='<tr><th>Seçim</th><th>Misli</th><th>Sistemin faizi</th><th>100 manatdan qayıdır</th></tr>'+R.map(([t,o,p])=>`<tr><td>${esc(t)}</td><td>${od(o)}</td><td>${pc(p)}</td><td>${Math.round(o*p*100)}</td></tr>`).join('')}
 /* LU: how much further the home side is from its usual eleven than the away side (0-1). Effect measured on 9,836 matches; smaller when odds already reflect the line-ups. */
 const LU={},lu=(L,H,A,odds)=>{const d=H&&A&&LU[H.l+'/'+H.t+'|'+A.l+'/'+A.t];if(!d)return L;const k=(odds?.18:.31)*d.d;return[L[0]*Math.exp(-k),L[1]*Math.exp(k),L[2]]};
 const over=(s,line)=>{let p=Math.exp(-s),c=p;for(let k=1;k<=line;k++)c+=p*=s/k;return 1-c};
@@ -156,7 +165,7 @@ function run(){
  $('gl').innerHTML=[['1 və ya daha çox qol',q(s=>s.x+s.y>0)],['2 və ya daha çox qol',q(s=>s.x+s.y>1)],['3 və ya daha çox qol',q(s=>s.x+s.y>2)],['4 və ya daha çox qol',q(s=>s.x+s.y>3)],['Hər iki komanda vurur',q(s=>s.x&&s.y)],[N[0]+' qol buraxmır',q(s=>!s.y)],[N[1]+' qol buraxmır',q(s=>!s.x)]].map(z=>bar(z[0],z[1],1)).join('');
  const ht=(s,i)=>s.g.filter(g=>g[0]<46&&g[1]===i).length;
  $('fl').innerHTML=[['Birinci qolu '+N[0],q(s=>s.g[0]&&!s.g[0][1])],['Birinci qolu '+N[1],q(s=>s.g[0]&&s.g[0][1])],['Fasilədə '+N[0]+' öndə',q(s=>ht(s,0)>ht(s,1))],['Fasilədə bərabər',q(s=>ht(s,0)===ht(s,1))],['Fasilədə '+N[1]+' öndə',q(s=>ht(s,0)<ht(s,1))]].map(z=>bar(z[0],z[1],1)).join('')+`<p class="mut">Orta qol: ${N.map((t,i)=>esc(t)+' '+L[i].toFixed(2)).join(', ')}</p>`;
- state(H,A,N,own);live(1);save()}
+ misli(H,A,N,m,own);state(H,A,N,own);live(1);save()}
 const dstr=d=>d.split('-').reverse().join('.'),today=()=>{const d=new Date;return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const lastOf=l=>l==='INT'?M.intl.last:M.leagues[l].last,old=l=>(Date.parse(today())-Date.parse(lastOf(l)))/864e5>60;
 function state(H,A,N,own){
@@ -195,11 +204,11 @@ const rows=(l,days)=>{const t=Date.now()-72e5,end=Date.now()+days*864e5,k=S.lg,n
 const lnm=l=>l==='EUR'?'Avropa kuboku':LN[l],key=x=>esc(x.slice(0,4).join('|'));
 function fixtures(){const l=$('fl2').value,by=$('so').value;let q=rows(l,by==='p'?21:200).map(o=>({...o,p:wdl(o.m)}));
  if(by==='p')q.sort((a,b)=>Math.max(...b.p)-Math.max(...a.p));$('more').hidden=q.length<=lim;
- $('fx').innerHTML=q.slice(0,lim).map(({x,p,H,A})=>{const m=Math.max(...p),w=p.indexOf(m);return`<button class="fx" data-k="${key(x)}"><span class="d">${when(x)}</span><span>${esc(nm(H.t))} – ${esc(nm(A.t))}<small>${lnm(x[0])}. ${w===1?'Heç-heçə':esc(nm((w?A:H).t))+' qalib'}</small></span><span class="st">${p.map(v=>`<i style="width:${v*100}%"></i>`).join('')}</span><span class="pc">${pc(m)}</span></button>`}).join('')||'<p>Bu liqa üçün qarşıda oyun yoxdur. Komandaları yuxarıda özün seç.</p>'}
+ $('fx').innerHTML=q.slice(0,lim).map(({x,p,H,A})=>{const m=Math.max(...p),w=p.indexOf(m);return`<button class="fx" data-k="${key(x)}"><span class="d">${when(x)}</span><span>${esc(nm(H.t))} – ${esc(nm(A.t))}<small>${lnm(x[0])}. ${w===1?'Heç-heçə':esc(nm((w?A:H).t))+' qalib'}${mil(H,A)}</small></span><span class="st">${p.map(v=>`<i style="width:${v*100}%"></i>`).join('')}</span><span class="pc">${pc(m)}</span></button>`}).join('')||'<p>Bu liqa üçün qarşıda oyun yoxdur. Komandaları yuxarıda özün seç.</p>'}
 const MK={'1':[(i,j)=>i>j,(h,a)=>h+' qalib gəlir'],'1X':[(i,j)=>i>=j,(h,a)=>h+' uduzmur'],'X2':[(i,j)=>i<=j,(h,a)=>a+' uduzmur'],'12':[(i,j)=>i!==j,()=>'Heç-heçə olmur'],hs:[(i)=>i>0,(h,a)=>h+' ən azı 1 qol vurur'],as:[(i,j)=>j>0,(h,a)=>a+' ən azı 1 qol vurur'],u4:[(i,j)=>i+j<5,()=>'Oyunda 5-dən az qol'],h2:[(i)=>i<3,(h,a)=>h+' 3-dən az qol vurur'],a2:[(i,j)=>j<3,(h,a)=>a+' 3-dən az qol vurur'],o1:[(i,j)=>i+j>1,()=>'2 və ya daha çox qol']};
 let hl=8;function high(){const g=$('hk').value==='g',ks=(g?['u4','h2','a2']:['1','1X','12','hs','as']).filter(k=>M.ev[S.md].mk[k][1]>=.9),day=+$('hd').value;
  const q=rows('',day).filter(o=>o.x[0]!=='EUR'&&!old(o.x[0])).map(o=>({...o,b:ks.map(k=>[k,o.m.reduce((s,p,n)=>s+(MK[k][0](n/K|0,n%K)?p:0),0)]).filter(z=>z[1]>=.9).sort((a,b)=>b[1]-a[1])})).filter(o=>o.b.length);
- $('hm').hidden=q.length<=hl;$('hi').innerHTML=q.slice(0,hl).map(({x,H,A,b})=>{const h=nm(H.t),a=nm(A.t);return`<button class="fx" data-k="${key(x)}"><span class="d">${when(x)}</span><span>${esc(h)} – ${esc(a)}<small>${lnm(x[0])}</small></span><span class="bt">${b.map(z=>`${esc(MK[z[0]][1](h,a))}${b.length>1?' '+Math.floor(z[1]*100)+'%':''}`).join('<br>')}</span><span class="pc">${Math.floor(b[0][1]*100)}%</span></button>`}).join('')||`<p>Növbəti ${day} gündə 90%-ə çatan belə proqnoz yoxdur. Müddəti artır və ya digər növü seç.</p>`;
+ $('hm').hidden=q.length<=hl;$('hi').innerHTML=q.slice(0,hl).map(({x,H,A,b})=>{const h=nm(H.t),a=nm(A.t);return`<button class="fx" data-k="${key(x)}"><span class="d">${when(x)}</span><span>${esc(h)} – ${esc(a)}<small>${lnm(x[0])}${mil(H,A)}</small></span><span class="bt">${b.map(z=>`${esc(MK[z[0]][1](h,a))}${b.length>1?' '+Math.floor(z[1]*100)+'%':''}`).join('<br>')}</span><span class="pc">${Math.floor(b[0][1]*100)}%</span></button>`}).join('')||`<p>Növbəti ${day} gündə 90%-ə çatan belə proqnoz yoxdur. Müddəti artır və ya digər növü seç.</p>`;
  const n=ks.reduce((s,k)=>s+M.ev[S.md].mk[k][0],0),v=ks.reduce((s,k)=>s+M.ev[S.md].mk[k][0]*M.ev[S.md].mk[k][1],0)/n;
  $('hp').textContent=`Sınaqda 90%+ alan belə ${n.toLocaleString('de')} proqnozun ${pc(v)}-i düz çıxıb, yəni təxminən hər ${Math.round(1/(1-v))} proqnozdan biri səhv olub.`}
 const pick=e=>{const b=e.target.closest('.fx');if(!b)return;let[l,,h,a]=b.dataset.k.split('|');if(l==='EUR'){h=''+T.indexOf(ref(l,h));a=''+T.indexOf(ref(l,a))}Object.assign(S,{lg:l,h,a,nt:0});fresh();all();$('oyun').scrollIntoView()};
@@ -280,6 +289,7 @@ $('lai').onclick=async()=>{const sm=await claude.use('sample');if(!sm)return;con
  $('las').textContent='Yeniləndi'+(j.asOf?' (mənbə: '+String(j.asOf).slice(0,60)+')':'')+'. Mənbə gecikə bilər, televizorla tutuşdur.'}catch{$('las').textContent='Axtarış alınmadı. Özün qeyd et.'}finally{$('lai').disabled=false}};
 async function start(d){let hh;try{[M,T,FX,hh,NB]=await Promise.all(['meta','teams','fixtures','h2h','news'].map(f=>fetch(f+'.json').then(r=>r.json())))}catch{$('t0').textContent='Məlumat yüklənmədi. Səhifəni yenilə.';return}
  T.forEach(q=>q.k=!!q.e);try{const b=await fetch('book.json').then(r=>r.ok?r.json():{});Object.assign(BK,b.m||{})}catch{}
+ try{const b=await fetch('misli.json').then(r=>r.ok?r.json():{});if(b.m){MI.m=b.m;MI.at=Date.parse(b.at)}}catch{}
  hh.forEach(x=>HH[x[0]+'|'+x[1]+'|'+x[2]]=x);let s=d&&d.F?d:null;if(!s)try{s=JSON.parse(localStorage.getItem('mos1'))}catch{}
  if(s?.F?.length===2)Object.assign(S,s);if(S.lg==='EUR'&&!d?.F)S.lg='E0',S.h=S.a='';$('md').value=S.md;
  const ls=Object.keys(LN).filter(l=>M.leagues[l]);$('lg').innerHTML=ls.map(l=>opt(l,LN[l])).join('')+opt('EUR','Avropa kuboku, fərqli liqalar')+opt('INT','Milli komandalar')+opt('OWN','Siyahıda olmayan oyun');
@@ -292,4 +302,4 @@ async function start(d){let hh;try{[M,T,FX,hh,NB]=await Promise.all(['meta','tea
  const sm=await window.claude?.use?.('sample');if(sm){let ok=false;try{ok=(await sm.limits()).webSearch}catch{}$('ai').hidden=$('lai').hidden=!ok}}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
-</script><script src="live.js?v=7"></script></body></html>
+</script><script src="live.js?v=8"></script></body></html>
