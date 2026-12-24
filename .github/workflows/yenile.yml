@@ -30,8 +30,9 @@ jobs:
         continue-on-error: true
         run: |
           cd "$RUNNER_TEMP/w"
-          python3 yeni.py ~/natice "$RUNNER_TEMP/yeni.json"
+          python3 yeni.py ~/natice "$RUNNER_TEMP/yeni.json" "$RUNNER_TEMP/dunya-model.json"
           cp "$RUNNER_TEMP/yeni.json" "$GITHUB_WORKSPACE/yeni.json"
+          [ ! -f "$RUNNER_TEMP/dunya-model.json" ] || cp "$RUNNER_TEMP/dunya-model.json" "$GITHUB_WORKSPACE/dunya-model.json"
       - name: Son start heyətlərini yığ
         continue-on-error: true
         run: node scripts/xi.mjs 4 300
@@ -39,5 +40,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add yeni.json meta.json teams.json fixtures.json h2h.json xi.json xi-history.json
+          git add yeni.json dunya-model.json meta.json teams.json fixtures.json h2h.json xi.json xi-history.json
           git diff --cached --quiet || { git commit -m "Məlumat yeniləndi"; git pull --rebase; git push; }

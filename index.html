@@ -62,7 +62,7 @@ canvas{display:block;width:100%;cursor:pointer;touch-action:manipulation}
 @media(max-width:760px){.lv{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}.lv .c{grid-column:1/-1;order:-1}.ev{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.top .fx{grid-template-columns:minmax(0,1fr) 70px}.top .fx .bt{grid-column:1/-1;grid-row:3}.top .fx .pc{grid-column:2;grid-row:2}.top .ctl{grid-template-columns:minmax(0,1fr)}.nw{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
-<section class="top" id="indi" hidden><h1>Bu günün oyunları, canlı</h1><p id="itx">Yüklənir</p><div id="ili"></div></section>
+<section class="top" id="indi" hidden><h1>Bu günün oyunları, canlı</h1><p id="itx">Yüklənir</p><div id="ili"></div><p id="iw" hidden><small>Bəzi liqaların canlı hesabı <a href="https://sportscore.com/" target="_blank" rel="noopener" style="color:inherit">SportScore</a> saytından gəlir. Bu oyunlarda faiz yalnız nəticələrdən qurulan modelindir, bir az zəifdir. Siqnallar da əsas liqalarda yoxlanıb.</small></p></section>
 <div id="xeb" role="status" hidden></div>
 <section class="top" id="guclu"><h1>Güclü proqnozlar</h1><p id="gp"></p><div id="gi"></div><button id="gm">Daha çox göstər</button></section>
 <section class="top" id="doxsan"><h1>90%+ ehtimallar</h1><p>Qarşıdakı oyunlarda modelin ən azı 90% ehtimal verdiyi nəticələr. Saatlar cihazının öz vaxtı ilədir. Sətrə toxun, oyun aşağıda 1000 dəfə oynanılsın.</p>
@@ -167,7 +167,7 @@ function run(){
  const mx=Math.max(...P),w=P.indexOf(mx),lev=mx<.45?'Zəif siqnal':mx<.55?'Orta siqnal':mx<.65?'Yaxşı siqnal':'Güclü siqnal';
  document.querySelector('.sure').classList.toggle('str',!own&&mode()==='mix'&&!old(S.lg)&&w!==1&&mx>=ST);$('cf').textContent=pc(mx);$('cw').textContent=(w===1?'Heç-heçə':N[w/2]+' qalib gəlir')+'. '+lev;
  const rel=S.lg==='INT'?M.intl.rel:M.ev[mode()].rel,b=rel.find(q=>mx>=q[0]&&mx<q[1])||rel.at(-1);
- $('ct').textContent=(own?'Bu rəqəm daxil etdiyin qol ortalamalarına əsaslanır və keçmişdə yoxlanmayıb.':S.lg==='EUR'?`Fərqli liqa klubları Elo reytinqi ilə müqayisə olunur. ${M.euro.n} Çempionlar Liqası oyununda bu üsul nəticələrin cəmi ${pc(M.euro.acc)}-ni düz tapıb. Yoxlama kiçikdir, faizə ehtiyatla yanaş.`:`Sınaqda modelin belə əmin olduğu ${b[2].toLocaleString('de')} oyunun ${pc(b[4])}-i dediyi kimi bitib.`)+(touched()||S.od.every(v=>+v>1)&&S.od.join()!==S.oa?' Əlavə etdiyin amillər və əmsallar bu yoxlamaya daxil deyil.':'')+(!own&&S.lg!=='EUR'&&old(S.lg)?' Diqqət: bu liqanın məlumatı köhnədir, faizə daha az güvən.':'');
+ $('ct').textContent=(own&&S.wn===S.c[0]+'|'+S.c[1]?'Bu oyunda faiz dünya üzrə nəticələrdən qurulan əmsalsız modelindir.':own?'Bu rəqəm daxil etdiyin qol ortalamalarına əsaslanır və keçmişdə yoxlanmayıb.':S.lg==='EUR'?`Fərqli liqa klubları Elo reytinqi ilə müqayisə olunur. ${M.euro.n} Çempionlar Liqası oyununda bu üsul nəticələrin cəmi ${pc(M.euro.acc)}-ni düz tapıb. Yoxlama kiçikdir, faizə ehtiyatla yanaş.`:`Sınaqda modelin belə əmin olduğu ${b[2].toLocaleString('de')} oyunun ${pc(b[4])}-i dediyi kimi bitib.`)+(touched()||S.od.every(v=>+v>1)&&S.od.join()!==S.oa?' Əlavə etdiyin amillər və əmsallar bu yoxlamaya daxil deyil.':'')+(!own&&S.lg!=='EUR'&&old(S.lg)?' Diqqət: bu liqanın məlumatı köhnədir, faizə daha az güvən.':'');
  const cnt={};sims.forEach(q=>{const k=q.x+':'+q.y;cnt[k]=(cnt[k]||0)+1});const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,7),W=curFx();$('wn').textContent=W?when(W,1)+(W[5]?'. '+W[5]:''):'';const bar=(l,v,z)=>`<div class="bar"><span>${esc(l)}</span><div><i style="width:${v/z*100}%"></i></div><em>${(v*100).toFixed(z<1?1:0)}%</em></div>`;
  $('sc').innerHTML=top.map(([k,v])=>bar(k,v/1000,top[0][1]/1000)).join('')+(own?'':`<p class="mut">Sınaqda dəqiq hesab ilk 3 variantdan biri olub: ${pc(M.ev[mode()].s3)}.</p>`);
  const q=f=>sims.filter(f).length/1000;
@@ -178,7 +178,7 @@ function run(){
 const dstr=d=>d.split('-').reverse().join('.'),today=()=>{const d=new Date;return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const lastOf=l=>l==='INT'?M.intl.last:M.leagues[l].last,old=l=>(Date.parse(today())-Date.parse(lastOf(l)))/864e5>60;
 function state(H,A,N,own){
- $('dt').textContent=own?'Öz oyunun üçün keçmiş nəticə yoxdur.':S.lg==='EUR'?'Hər klubun öz liqasındakı son nəticələri.':'Son nəticələr '+dstr(lastOf(S.lg))+' tarixinədəkdir.'+(old(S.lg)?' Bu tarixdən sonrakı oyunlar hesabda yoxdur.':'');
+ $('dt').textContent=own&&S.wn===S.c[0]+'|'+S.c[1]?'Bu liqanın ayrıca statistikası saytda yoxdur.':own?'Öz oyunun üçün keçmiş nəticə yoxdur.':S.lg==='EUR'?'Hər klubun öz liqasındakı son nəticələri.':'Son nəticələr '+dstr(lastOf(S.lg))+' tarixinədəkdir.'+(old(S.lg)?' Bu tarixdən sonrakı oyunlar hesabda yoxdur.':'');
  const V=mode()!=='all';
  $('tm').innerHTML=own?'':[H,A].map((q,i)=>{const w=q.v&&q.v[i],s=v=>(v>=0?'+':'−')+Math.abs(Math.round((Math.exp(v)-1)*100))+'%',z=w&&V?w:q,pl=i?'səfərdə':'evdə',ms=[...(w?w.m:q.m)].reverse(),t=w&&w.s,o=w&&w.r;
  const row=(n,x,y)=>x==null?'':`<span>${n}</span><span>${x.toFixed(1)}</span><span>${y.toFixed(1)}</span>`;
@@ -330,9 +330,9 @@ async function start(d){let hh;try{[M,T,FX,hh,NB]=await Promise.all(['meta','tea
  if(!s&&FX.length){const f=FX.find(x=>x[0]==='E0'&&Date.parse(x[1])>Date.now());if(f){[S.h,S.a]=[f[2],f[3]];fresh()}}
  $('fl2').innerHTML=opt('','Bütün liqalar')+[...new Set(FX.map(x=>x[0]))].map(l=>opt(l,lnm(l))).join('');all();high();fixtures();proof();
  const allowed=['1','1X','12','hs','as','u4','h2','a2'].filter(k=>M.ev.mix.mk[k][1]>=.9);
- window.MOS={strongSig,replay,HI,ST,TAG,YN,BK,bk,LU,lu,wdl,mat,top(m){return allowed.map(k=>[k,m.reduce((s,p,n)=>s+(MK[k][0](n/K|0,n%K)?p:0),0)]).sort((a,b)=>b[1]-a[1])[0]},won:(k,i,j)=>MK[k][0](i,j),label:(k,h,a)=>MK[k][1](h,a),lists(){high();fixtures()},S,T,FX:()=>FX,find,ref,nm,esc,pc,lnm,base,mix,rate,style,put,redo(){factors();run()},open(l,h,a){Object.assign(S,{lg:l,h,a,nt:0});fresh();all()}};
+ window.MOS={strongSig,replay,HI,ST,TAG,YN,BK,bk,LU,lu,wdl,mat,top(m){return allowed.map(k=>[k,m.reduce((s,p,n)=>s+(MK[k][0](n/K|0,n%K)?p:0),0)]).sort((a,b)=>b[1]-a[1])[0]},won:(k,i,j)=>MK[k][0](i,j),label:(k,h,a)=>MK[k][1](h,a),lists(){high();fixtures()},S,T,FX:()=>FX,find,ref,nm,esc,pc,lnm,base,mix,rate,style,put,redo(){factors();run()},teams,open(l,h,a){Object.assign(S,{lg:l,h,a,nt:0});fresh();all()}};
  window.claude?.hot?.snapshot(()=>S);
  const sm=await window.claude?.use?.('sample');if(sm){let ok=false;try{ok=(await sm.limits()).webSearch}catch{}$('ai').hidden=$('lai').hidden=!ok}}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
-</script><script src="live.js?v=13"></script></body></html>
+</script><script src="live.js?v=14"></script></body></html>

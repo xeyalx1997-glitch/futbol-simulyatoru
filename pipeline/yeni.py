@@ -1,5 +1,5 @@
 # Second pre-match model, built only from match results worldwide (no odds). Usage, after run.sh in the same folder:
-#   python3 yeni.py CACHE_DIR OUT.json
+#   python3 yeni.py CACHE_DIR OUT.json [WORLD.json]
 # Results are kept one small file per day in CACHE_DIR; only missing and recent days are downloaded.
 # Goals ~ Poisson: league level + home advantage + attack(team) - defence(opponent). A team is shrunk to its league's level,
 # leagues are linked by cup games, newer games weigh more (half-life 150 days). Walk-forward test: analysis/muqayise.md
@@ -79,3 +79,36 @@ for t,m in M.items():
 if len(teams)<500 or len(leagues)<30:sys.exit(f'YENI PROBLEM teams {len(teams)} leagues {len(leagues)}')
 json.dump(dict(at=now.isoformat(timespec='seconds').replace('+00:00','Z'),n=len(G),l=leagues,t=teams),open(OUT,'w'),ensure_ascii=False,separators=(',',':'))
 print('YENI OK',len(G),'results',len(teams),'teams of',len(Q),len(leagues),'leagues')
+# WORLD.json: goal rates for every match of the next 40 hours on Misli's list, also in leagues the page has no table for.
+# The betting list uses other team ids; each team's recent matches (shared match ids) tell which team it is.
+def world(out):
+    def get(u):
+        r=subprocess.run(['curl','-sf','--compressed','-m','30','-H','X-Domain-Type: MISLI','-H','channel-type: WEB','https://apivx.misli.az/api/web/v1/'+u],capture_output=True)
+        try:return json.loads(r.stdout)['data']
+        except Exception:return None
+    ids={}
+    for k in range(DAYS+1):
+        f=f'{CACHE}/{end-dt.timedelta(days=k)}.json'
+        if os.path.exists(f):
+            for g in json.load(open(f)):ids[g[0]]=g[2:4]
+    ev=[e for e in (get('sportsbook/events/SOCCER/1/0') or {}).get('e',[]) if T0-.15<e['d']/864e5<T0+1.7]
+    with cf.ThreadPoolExecutor(6) as p:perf=list(p.map(lambda e:get(f"statistics/match/{e['i']}/performance"),ev))
+    same=collections.defaultdict(collections.Counter)
+    for q in perf:
+        for m in (z for v in (q or {}).values() if isinstance(v,list) for z in v):
+            if m.get('i') in ids:
+                for k,t in zip(('ht','at'),ids[m['i']]):same[m[k]['i']][t]+=1
+    o={}
+    for e,q in zip(ev,perf):
+        r=[]
+        for k in('homeTeam','awayTeam'):
+            z=collections.Counter(m[j]['i'] for m in (q or {}).get(k) or [] for j in('ht','at')).most_common(1)
+            t=same[z[0][0]].most_common(1)[0][0] if z and same[z[0][0]] else None
+            if t in T and n[T[t]]>=5:r.append(T[t])
+        if len(r)<2:continue
+        i,j=r;c=C[home[list(T)[i]]];v=(ho+V[c])/2;d=S[tl[i]]-S[tl[j]]
+        o[e['i']]=dict(d=dt.datetime.fromtimestamp(e['d']/1000,dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),n=[e['ph'],e['pa']],r=[f3(np.exp(mu+Kc[c]+v+A[i]-D[j]+d)),f3(np.exp(mu+Kc[c]-v+A[j]-D[i]-d))])
+    json.dump(dict(at=now.isoformat(timespec='seconds').replace('+00:00','Z'),m=o),open(out,'w'),ensure_ascii=False,separators=(',',':'));print('WORLD OK',len(o),'of',len(ev))
+if len(sys.argv)>3:
+    try:world(sys.argv[3])
+    except Exception as e:print('WORLD FAILED',repr(e)[:200])

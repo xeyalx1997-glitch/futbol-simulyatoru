@@ -16,3 +16,7 @@ Canlı model hər dəqiqənin qol ehtimalını vaxta, hesaba, qırmızı vərəq
 Mənbələr: football-data.co.uk, Club Football Match Data, openfootball, fixturedownload.com, International football results, ESPN (canlı). ESPN və Misli xidmətləri rəsmi sənədləşdirilməyib və dəyişə bilər.
 
 Ehtimallar təxmindir, zəmanət deyil. Bukmeker əmsalları sınaqda bu modeldən bir az dəqiq olub.
+
+## ESPN-də olmayan liqalar
+
+`pipeline/yeni.py` hər səhər növbəti 40 saatın oyunları üçün əmsalsız faiz hazırlayır (`dunya-model.json`). `scripts/dunya.mjs` hər saat bu oyunları SportScore-da tapır (`dunya.json`), səhifə isə canlı hesabı brauzerdən birbaşa SportScore-un açıq vidcet ünvanından oxuyur.
