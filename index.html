@@ -70,7 +70,7 @@ body:not(.tam) #ili .fx{grid-template-columns:72px minmax(0,1fr) 70px}body:not(.
 @media(max-width:760px){.top .fx{grid-template-columns:minmax(0,1fr) 70px}.top .fx .bt{grid-column:1/-1;grid-row:3}.top .fx .pc{grid-column:2;grid-row:2}.top .ctl{grid-template-columns:minmax(0,1fr)}.nw{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <section class="top" id="bas"><h1>Növbəti qolu kim vurar?</h1><p id="hal">Oyunlar yüklənir</p>
-<ul class="st3"><li><span class="vd hi">65% və çox</span> çox güman vuracaq. Keçmişdə 100-dən 72-də vurub.</li><li><span class="vd md">50–65%</span> vura bilər. 100-dən 54-də vurub.</li><li><span class="vd lo">50%-dən az</span> vurmaya bilər. 100-dən 36-da vurub.</li></ul>
+<ul class="st3"><li><span class="vd hi">65% və çox</span> çox güman vuracaq. Keçmişdə 100-dən 72-də vurub.</li><li><span class="vd md">50–65%</span> vura bilər. 100-dən 54-də vurub.</li><li><span class="vd lo">50%-dən az</span> vurmaya da bilər. 100-dən 36-da vurub.</li></ul>
 <button id="gor"></button></section>
 <section class="top" id="sual" hidden><h1>Oyunu yaz, faizi desin</h1><form id="sf"><label for="sq">Komandaları və nə olacağını yaz</label><div class="si"><input id="sq" type="text" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Arsenal – Chelsea 3,5 üst"><button>Hesabla</button></div></form><div id="se" class="sg"></div><div id="sr1" aria-live="polite"></div></section>
 <section class="top" id="indi" hidden><h1>Bu günün oyunları, canlı</h1><p id="itx">Yüklənir</p><div id="ili"></div><p id="iw" hidden><small>Bəzi liqaların canlı hesabı <a href="https://sportscore.com/" target="_blank" rel="noopener" style="color:inherit">SportScore</a> saytından gəlir. Bu oyunlarda faiz yalnız nəticələrdən qurulan modelindir, bir az zəifdir. Siqnallar da əsas liqalarda yoxlanıb.</small></p></section>
@@ -314,7 +314,7 @@ function drawVal(v,m,N,nq){const box=$('val'),k=lk(),G=v.ev.filter(e=>e.k==='g')
  $('vl').innerHTML=L.map((x,j)=>[x,j]).slice(-12).reverse().map(([x,j])=>`<div class="note">${esc(x.day.slice(8)+'.'+x.day.slice(5,7))} ${esc(x.n.join(' – '))}, ${x.sc.join(':')}, ${x.m}′: ${esc(x.n[x.i])} ${fo(x.o)}. ${x.r==null?`Gözlənilir <button data-vw="${j}">Tutdu</button> <button data-vx="${j}">Tutmadı</button>`:x.r?'<b>Tutdu</b>':'Tutmadı'}</div>`).join('');drawQ(v,m,N,L)}
 /* the headline of the simple view: the side more likely to score next, its chance and a plain word for it.
    On 1,902 unseen matches the side scored next in 36% below 50, 54% at 50-65, 72% from 65 up. s = strong signal */
-const LVL={lo:['AZDIR','vurmaya bilər'],md:['ORTADIR','vura bilər'],hi:['ÇOXDUR','çox güman vuracaq']};
+const LVL={lo:['AZDIR','vurmaya da bilər'],md:['ORTADIR','vura bilər'],hi:['ÇOXDUR','çox güman vuracaq']};
 function verdict(h,m,ev,PR,fr){if(h>3)return{c:'end'};const x=rate(h,m,ev,PR,30).nx,i=x[0]>=x[2]?0:1,p=x[i?2:0],c=p>=.65?'hi':p>=.5?'md':'lo';return{c,i,p,o:x[i?0:2],no:x[1],w:LVL[c][0],t:LVL[c][1],s:!fr&&strongSig(h,m,ev,PR).some(z=>z.k==='next'),fr}}
 /* simple-view graph: the 15-minute chance of each team and the gap, minute by minute; dashed lines = what a strong signal needs, minutes 10-80 */
 let GS=null;function drawG(v,m,N){const on=v.h>0;$('gr').hidden=$('gf').hidden=!on;if(!on){GS=null;return}const P=[],add=(h,t,n)=>{const r=rate(h,t,v.ev,PRE,n||2),q=r.soon(),[a,,b]=r.nx,e=v.h===4&&t>=90;P.push({t:Math.min(t,90),q:e?[0,0]:q,d:a+b>0?(a-b)/(a+b):0})},e1=v.h===1?Math.min(m,45):45;
@@ -398,4 +398,4 @@ async function start(d){let hh;try{[M,T,FX,hh,NB]=await Promise.all(['meta','tea
  const sm=await window.claude?.use?.('sample');if(sm){let ok=false;try{ok=(await sm.limits()).webSearch}catch{}$('ai').hidden=$('lai').hidden=!ok}}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
-</script><script src="hucum.js"></script><script src="sual.js?v=3"></script><script src="live.js?v=24"></script></body></html>
+</script><script src="hucum.js"></script><script src="sual.js?v=3"></script><script src="live.js?v=25"></script></body></html>
