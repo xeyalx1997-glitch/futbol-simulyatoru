@@ -263,3 +263,112 @@
 {"i":"3141443","p":"2nd half","m":"86","s":[1,4],"x":{"Ball Possession":[37,63],"Shots on Target":[3,6],"Shots off Target":[2,10],"Attacks":[67,83],"Dangerous Attacks":[25,46]}}
 {"i":"3141643","p":"1st half","m":"44","s":[0,0],"x":{}}
 {"i":"3141912","p":"1st half","m":"41","s":[1,1],"x":{"Ball Possession":[53,47],"Shots on Target":[3,1],"Shots off Target":[5,0],"Attacks":[33,35],"Dangerous Attacks":[19,11]}}
+{"i":"3141441","fin":[0,1],"l":"Jordan Premier League","n":["Al-Jazeera","Al-Arabi(JOR)"],"r":[1.954,1.152],"g":[[10,1,"Mohammad Bani Yaseen","Goal"]],"c":[[62,0]],"x":{"Ball Possession":[54,46],"Shots on Target":[2,1],"Shots off Target":[12,8],"Attacks":[97,79],"Dangerous Attacks":[48,38]}}
+{"i":"3136956","fin":[2,3],"l":"Thai League 1","n":["Lamphun Warriors","Ratchaburi FC"],"r":[1.145,1.702],"g":[[18,0,"Mohammed Osman","Penalty goal"],[43,1,"Phongsakon Sangkasopha","Goal"],[50,1,"Njiva Rakotoharimalala","Goal"],[57,1,"Sai Van Wermeskerken","Goal"],[84,0,"Mohammed Osman","Goal"]],"c":[],"x":{"Ball Possession":[43,57],"Shots on Target":[6,4],"Shots off Target":[8,1],"Attacks":[102,70],"Dangerous Attacks":[45,38]}}
+{"i":"3141442","fin":[1,3],"l":"Saudi Arabia Division 2","n":["Al Taraji","Al-Rayyan"],"r":[1.587,1.186],"g":[[1,0,"","Goal"],[61,1,"","Goal"],[80,1,"","Goal"],[90,1,"","Goal"]],"c":[],"x":{"Ball Possession":[39,61],"Shots on Target":[2,4],"Shots off Target":[4,8],"Attacks":[65,115],"Dangerous Attacks":[24,59]}}
+{"i":"3141910","p":"2nd half","m":"55","s":[0,0],"x":{"Ball Possession":[64,36],"Shots on Target":[4,3],"Shots off Target":[5,2],"Attacks":[47,42],"Dangerous Attacks":[35,26]}}
+{"i":"3141443","fin":[2,4],"l":"Turkish Cup","n":["Ankara Keciorengucu","Kocaelispor"],"r":[0.962,1.437],"g":[[2,1,"Berkan Kutlu","Goal"],[7,1,"Berkan Kutlu","Penalty goal"],[30,1,"Metehan Altunbas","Goal"],[45,0,"Omer Faruk Demirel","Goal"],[84,1,"Metehan Altunbas","Goal"],[92,0,"Oğuzcan Çalışkan","Goal"]],"c":[[54,0]],"x":{"Ball Possession":[43,57],"Shots on Target":[4,7],"Shots off Target":[4,10],"Attacks":[72,88],"Dangerous Attacks":[28,50]}}
+{"i":"3141915","p":"2nd half","m":"60","s":[0,0],"x":{"Ball Possession":[47,53],"Shots on Target":[2,0],"Shots off Target":[1,5],"Attacks":[69,69],"Dangerous Attacks":[18,37]}}
+{"i":"3136954","p":"2nd half","m":"49","s":[1,1],"x":{"Ball Possession":[47,53],"Shots on Target":[2,3],"Shots off Target":[2,1],"Attacks":[47,61],"Dangerous Attacks":[32,26]}}
+{"i":"3141916","p":"2nd half","m":"59","s":[0,0],"x":{"Ball Possession":[62,38],"Shots on Target":[3,0],"Shots off Target":[2,1],"Attacks":[44,40],"Dangerous Attacks":[14,19]}}
+{"i":"3141643","p":"Half time","m":"HT","s":[0,0],"x":{}}
+{"i":"3141912","p":"Half time","m":"HT","s":[1,1],"x":{"Ball Possession":[54,46],"Shots on Target":[3,1],"Shots off Target":[5,1],"Attacks":[37,43],"Dangerous Attacks":[21,15]}}
+{"i":"3141910","p":"2nd half","m":"58","s":[0,0],"x":{"Ball Possession":[64,36],"Shots on Target":[5,3],"Shots off Target":[5,2],"Attacks":[51,46],"Dangerous Attacks":[38,27]}}
+{"i":"3141916","p":"2nd half","m":"62","s":[0,0],"x":{"Ball Possession":[62,38],"Shots on Target":[3,0],"Shots off Target":[2,1],"Attacks":[47,41],"Dangerous Attacks":[16,19]}}
+{"i":"3141915","p":"2nd half","m":"62","s":[1,0],"x":{"Ball Possession":[47,53],"Shots on Target":[3,0],"Shots off Target":[1,5],"Attacks":[73,72],"Dangerous Attacks":[19,37]}}
+{"i":"3136954","p":"2nd half","m":"53","s":[2,1],"x":{"Ball Possession":[55,45],"Shots on Target":[3,3],"Shots off Target":[2,2],"Attacks":[50,66],"Dangerous Attacks":[33,28]}}
+{"i":"3141910","p":"2nd half","m":"61","s":[0,0],"x":{"Ball Possession":[64,36],"Shots on Target":[5,3],"Shots off Target":[5,2],"Attacks":[53,46],"Dangerous Attacks":[39,29]}}
+{"i":"3141916","p":"2nd half","m":"66","s":[0,0],"x":{"Ball Possession":[63,37],"Shots on Target":[3,0],"Shots off Target":[2,1],"Attacks":[49,41],"Dangerous Attacks":[17,19]}}
+{"i":"3141915","p":"2nd half","m":"66","s":[1,0],"x":{"Ball Possession":[48,52],"Shots on Target":[4,0],"Shots off Target":[1,5],"Attacks":[75,74],"Dangerous Attacks":[21,37]}}
+{"i":"3141643","p":"2nd half","m":"46","s":[0,0],"x":{}}
+{"i":"3136954","p":"2nd half","m":"56","s":[2,1],"x":{"Ball Possession":[58,42],"Shots on Target":[4,3],"Shots off Target":[2,2],"Attacks":[50,71],"Dangerous Attacks":[34,30]}}
+{"i":"3141483","p":"1st half","m":"1","s":[0,0],"x":{"Ball Possession":[45,55],"Attacks":[1,2],"Dangerous Attacks":[0,1]}}
+{"i":"3141910","p":"2nd half","m":"64","s":[0,0],"x":{"Ball Possession":[62,38],"Shots on Target":[5,3],"Shots off Target":[6,2],"Attacks":[54,48],"Dangerous Attacks":[40,31]}}
+{"i":"3141915","p":"2nd half","m":"69","s":[1,0],"x":{"Ball Possession":[49,51],"Shots on Target":[4,1],"Shots off Target":[1,5],"Attacks":[77,77],"Dangerous Attacks":[26,38]}}
+{"i":"3141916","p":"2nd half","m":"69","s":[0,0],"x":{"Ball Possession":[63,37],"Shots on Target":[4,0],"Shots off Target":[2,1],"Attacks":[50,42],"Dangerous Attacks":[18,19]}}
+{"i":"3141643","p":"2nd half","m":"50","s":[0,0],"x":{}}
+{"i":"3136954","p":"2nd half","m":"59","s":[2,1],"x":{"Ball Possession":[59,41],"Shots on Target":[4,3],"Shots off Target":[2,2],"Attacks":[52,72],"Dangerous Attacks":[35,31]}}
+{"i":"3141483","p":"1st half","m":"5","s":[0,0],"x":{"Ball Possession":[51,49],"Attacks":[4,6],"Dangerous Attacks":[3,3]}}
+{"i":"3141910","p":"2nd half","m":"67","s":[0,0],"x":{"Ball Possession":[62,38],"Shots on Target":[5,3],"Shots off Target":[6,2],"Attacks":[55,49],"Dangerous Attacks":[40,33]}}
+{"i":"3141915","p":"2nd half","m":"72","s":[1,0],"x":{"Ball Possession":[48,52],"Shots on Target":[4,1],"Shots off Target":[2,5],"Attacks":[79,79],"Dangerous Attacks":[27,41]}}
+{"i":"3141916","p":"2nd half","m":"72","s":[0,0],"x":{"Ball Possession":[63,37],"Shots on Target":[5,0],"Shots off Target":[2,1],"Attacks":[53,42],"Dangerous Attacks":[20,19]}}
+{"i":"3136954","p":"2nd half","m":"61","s":[2,1],"x":{"Ball Possession":[56,44],"Shots on Target":[4,3],"Shots off Target":[2,2],"Attacks":[54,73],"Dangerous Attacks":[36,31]}}
+{"i":"3141643","p":"2nd half","m":"53","s":[0,0],"x":{}}
+{"i":"3141483","p":"1st half","m":"7","s":[0,0],"x":{"Ball Possession":[51,49],"Shots off Target":[1,0],"Attacks":[5,7],"Dangerous Attacks":[4,3]}}
+{"i":"3141916","p":"2nd half","m":"74","s":[0,0],"x":{"Ball Possession":[63,37],"Shots on Target":[5,0],"Shots off Target":[2,1],"Attacks":[54,43],"Dangerous Attacks":[21,19]}}
+{"i":"3141910","p":"2nd half","m":"70","s":[0,0],"x":{"Ball Possession":[62,38],"Shots on Target":[5,3],"Shots off Target":[6,2],"Attacks":[56,50],"Dangerous Attacks":[41,33]}}
+{"i":"3141915","p":"2nd half","m":"75","s":[1,0],"x":{"Ball Possession":[47,53],"Shots on Target":[4,1],"Shots off Target":[2,5],"Attacks":[85,82],"Dangerous Attacks":[28,41]}}
+{"i":"3136954","p":"2nd half","m":"64","s":[2,1],"x":{"Ball Possession":[58,42],"Shots on Target":[4,3],"Shots off Target":[2,2],"Attacks":[59,77],"Dangerous Attacks":[37,31]}}
+{"i":"3141643","p":"2nd half","m":"55","s":[0,0],"x":{}}
+{"i":"3141483","p":"1st half","m":"11","s":[0,0],"x":{"Ball Possession":[45,55],"Shots off Target":[1,0],"Attacks":[10,12],"Dangerous Attacks":[6,5]}}
+{"i":"3141915","p":"2nd half","m":"77","s":[1,0],"x":{"Ball Possession":[47,53],"Shots on Target":[4,1],"Shots off Target":[2,5],"Attacks":[87,85],"Dangerous Attacks":[28,43]}}
+{"i":"3141910","p":"2nd half","m":"73","s":[0,0],"x":{"Ball Possession":[62,38],"Shots on Target":[5,3],"Shots off Target":[6,2],"Attacks":[59,52],"Dangerous Attacks":[43,34]}}
+{"i":"3141916","p":"2nd half","m":"78","s":[0,0],"x":{"Ball Possession":[63,37],"Shots on Target":[5,0],"Shots off Target":[2,1],"Attacks":[55,44],"Dangerous Attacks":[22,20]}}
+{"i":"3141912","p":"2nd half","m":"49","s":[1,2],"x":{"Ball Possession":[53,47],"Shots on Target":[3,2],"Shots off Target":[5,1],"Attacks":[41,44],"Dangerous Attacks":[21,17]}}
+{"i":"3141643","p":"2nd half","m":"59","s":[0,0],"x":{}}
+{"i":"3136954","p":"2nd half","m":"68","s":[2,1],"x":{"Ball Possession":[58,42],"Shots on Target":[4,3],"Shots off Target":[2,2],"Attacks":[61,80],"Dangerous Attacks":[39,32]}}
+{"i":"3141483","p":"1st half","m":"13","s":[0,0],"x":{"Ball Possession":[51,49],"Shots on Target":[0,1],"Shots off Target":[2,0],"Attacks":[15,16],"Dangerous Attacks":[8,6]}}
+{"i":"3141915","p":"2nd half","m":"80","s":[1,0],"x":{"Ball Possession":[47,53],"Shots on Target":[4,1],"Shots off Target":[3,5],"Attacks":[92,85],"Dangerous Attacks":[30,43]}}
+{"i":"3141916","p":"2nd half","m":"81","s":[0,0],"x":{"Ball Possession":[63,37],"Shots on Target":[5,1],"Shots off Target":[2,1],"Attacks":[59,47],"Dangerous Attacks":[23,22]}}
+{"i":"3141910","p":"2nd half","m":"76","s":[0,0],"x":{"Ball Possession":[63,37],"Shots on Target":[5,3],"Shots off Target":[7,2],"Attacks":[60,52],"Dangerous Attacks":[46,34]}}
+{"i":"3141643","p":"2nd half","m":"61","s":[0,0],"x":{}}
+{"i":"3141912","p":"2nd half","m":"51","s":[2,2],"x":{"Ball Possession":[49,51],"Shots on Target":[4,2],"Shots off Target":[5,1],"Attacks":[42,48],"Dangerous Attacks":[22,20]}}
+{"i":"3136954","p":"2nd half","m":"71","s":[2,1],"x":{"Ball Possession":[57,43],"Shots on Target":[5,3],"Shots off Target":[2,2],"Attacks":[64,80],"Dangerous Attacks":[42,32]}}
+{"i":"3141483","p":"1st half","m":"17","s":[0,0],"x":{"Ball Possession":[51,49],"Shots on Target":[3,1],"Shots off Target":[4,0],"Attacks":[17,19],"Dangerous Attacks":[10,6]}}
+{"i":"3141915","p":"2nd half","m":"84","s":[1,0],"x":{"Ball Possession":[48,52],"Shots on Target":[4,1],"Shots off Target":[3,5],"Attacks":[95,87],"Dangerous Attacks":[32,45]}}
+{"i":"3141916","p":"2nd half","m":"84","s":[0,0],"x":{"Ball Possession":[63,37],"Shots on Target":[5,1],"Shots off Target":[3,1],"Attacks":[61,49],"Dangerous Attacks":[25,22]}}
+{"i":"3141910","p":"2nd half","m":"79","s":[0,0],"x":{"Ball Possession":[61,39],"Shots on Target":[5,3],"Shots off Target":[7,3],"Attacks":[63,53],"Dangerous Attacks":[47,36]}}
+{"i":"3141643","p":"2nd half","m":"65","s":[0,0],"x":{}}
+{"i":"3136954","p":"2nd half","m":"74","s":[2,1],"x":{"Ball Possession":[58,42],"Shots on Target":[5,3],"Shots off Target":[3,2],"Attacks":[65,81],"Dangerous Attacks":[44,32]}}
+{"i":"3141912","p":"2nd half","m":"55","s":[2,2],"x":{"Ball Possession":[48,52],"Shots on Target":[4,2],"Shots off Target":[5,1],"Attacks":[42,50],"Dangerous Attacks":[22,22]}}
+{"i":"3141483","p":"1st half","m":"19","s":[0,0],"x":{"Ball Possession":[48,52],"Shots on Target":[3,1],"Shots off Target":[4,1],"Attacks":[20,20],"Dangerous Attacks":[12,7]}}
+{"i":"3141916","p":"2nd half","m":"87","s":[0,0],"x":{"Ball Possession":[63,37],"Shots on Target":[6,1],"Shots off Target":[3,1],"Attacks":[63,51],"Dangerous Attacks":[26,24]}}
+{"i":"3141915","p":"2nd half","m":"87","s":[1,0],"x":{"Ball Possession":[47,53],"Shots on Target":[4,1],"Shots off Target":[4,5],"Attacks":[98,92],"Dangerous Attacks":[33,51]}}
+{"i":"3141910","p":"2nd half","m":"82","s":[0,0],"x":{"Ball Possession":[61,39],"Shots on Target":[5,3],"Shots off Target":[7,3],"Attacks":[65,56],"Dangerous Attacks":[48,39]}}
+{"i":"3136954","p":"2nd half","m":"77","s":[3,1],"x":{"Ball Possession":[55,45],"Shots on Target":[6,3],"Shots off Target":[3,2],"Attacks":[65,86],"Dangerous Attacks":[44,32]}}
+{"i":"3141912","p":"2nd half","m":"58","s":[2,2],"x":{"Ball Possession":[48,52],"Shots on Target":[4,2],"Shots off Target":[5,1],"Attacks":[42,50],"Dangerous Attacks":[22,22]}}
+{"i":"3141643","p":"2nd half","m":"67","s":[0,0],"x":{}}
+{"i":"3141483","p":"1st half","m":"22","s":[0,0],"x":{"Ball Possession":[48,52],"Shots on Target":[3,1],"Shots off Target":[6,1],"Attacks":[21,21],"Dangerous Attacks":[13,7]}}
+{"i":"3141910","p":"2nd half","m":"85","s":[0,0],"x":{"Ball Possession":[60,40],"Shots on Target":[5,3],"Shots off Target":[7,3],"Attacks":[66,58],"Dangerous Attacks":[48,41]}}
+{"i":"3141916","p":"2nd half","m":"89","s":[0,0],"x":{"Ball Possession":[62,38],"Shots on Target":[6,2],"Shots off Target":[3,1],"Attacks":[64,53],"Dangerous Attacks":[27,25]}}
+{"i":"3141915","p":"2nd half","m":"89","s":[1,0],"x":{"Ball Possession":[47,53],"Shots on Target":[4,1],"Shots off Target":[5,5],"Attacks":[100,96],"Dangerous Attacks":[35,53]}}
+{"i":"3141912","p":"2nd half","m":"61","s":[2,2],"x":{"Ball Possession":[49,51],"Shots on Target":[3,2],"Shots off Target":[2,1],"Attacks":[41,47],"Dangerous Attacks":[19,19]}}
+{"i":"3136954","p":"2nd half","m":"80","s":[3,1],"x":{"Ball Possession":[58,42],"Shots on Target":[7,3],"Shots off Target":[4,2],"Attacks":[67,88],"Dangerous Attacks":[46,34]}}
+{"i":"3141643","p":"2nd half","m":"70","s":[0,0],"x":{}}
+{"i":"3141483","p":"1st half","m":"25","s":[0,0],"x":{"Ball Possession":[45,55],"Shots on Target":[3,1],"Shots off Target":[6,1],"Attacks":[24,25],"Dangerous Attacks":[15,8]}}
+{"i":"3141915","p":"2nd half","m":"90+","s":[1,0],"x":{"Ball Possession":[47,53],"Shots on Target":[4,2],"Shots off Target":[5,6],"Attacks":[101,98],"Dangerous Attacks":[35,55]}}
+{"i":"3141916","p":"2nd half","m":"90+","s":[0,0],"x":{"Ball Possession":[62,38],"Shots on Target":[6,2],"Shots off Target":[3,2],"Attacks":[66,55],"Dangerous Attacks":[29,26]}}
+{"i":"3141910","p":"2nd half","m":"88","s":[0,0],"x":{"Ball Possession":[60,40],"Shots on Target":[5,3],"Shots off Target":[7,3],"Attacks":[71,61],"Dangerous Attacks":[50,41]}}
+{"i":"3136954","p":"2nd half","m":"83","s":[3,1],"x":{"Ball Possession":[56,44],"Shots on Target":[7,3],"Shots off Target":[4,2],"Attacks":[72,92],"Dangerous Attacks":[49,34]}}
+{"i":"3141912","p":"2nd half","m":"64","s":[2,3],"x":{"Ball Possession":[47,53],"Shots on Target":[4,3],"Shots off Target":[5,1],"Attacks":[49,55],"Dangerous Attacks":[24,25]}}
+{"i":"3141643","p":"2nd half","m":"73","s":[0,0],"x":{}}
+{"i":"3141483","p":"1st half","m":"29","s":[0,0],"x":{"Ball Possession":[52,48],"Shots on Target":[3,1],"Shots off Target":[6,1],"Attacks":[28,27],"Dangerous Attacks":[16,9]}}
+{"i":"3141915","p":"2nd half","m":"90+","s":[1,0],"x":{"Ball Possession":[46,54],"Shots on Target":[4,2],"Shots off Target":[5,7],"Attacks":[103,102],"Dangerous Attacks":[35,60]}}
+{"i":"3141916","p":"2nd half","m":"90+","s":[0,0],"x":{"Ball Possession":[61,39],"Shots on Target":[6,3],"Shots off Target":[3,2],"Attacks":[68,60],"Dangerous Attacks":[30,29]}}
+{"i":"3141910","p":"2nd half","m":"90+","s":[0,0],"x":{"Ball Possession":[59,41],"Shots on Target":[5,3],"Shots off Target":[7,3],"Attacks":[73,64],"Dangerous Attacks":[52,42]}}
+{"i":"3136954","p":"2nd half","m":"86","s":[3,1],"x":{"Ball Possession":[57,43],"Shots on Target":[8,3],"Shots off Target":[5,2],"Attacks":[76,92],"Dangerous Attacks":[52,34]}}
+{"i":"3141912","p":"2nd half","m":"67","s":[2,3],"x":{"Ball Possession":[47,53],"Shots on Target":[4,3],"Shots off Target":[5,3],"Attacks":[52,57],"Dangerous Attacks":[26,29]}}
+{"i":"3141643","p":"2nd half","m":"76","s":[1,0],"x":{}}
+{"i":"3141483","p":"1st half","m":"31","s":[0,0],"x":{"Ball Possession":[48,52],"Shots on Target":[3,1],"Shots off Target":[6,1],"Attacks":[30,28],"Dangerous Attacks":[18,9]}}
+{"i":"3141915","fin":[1,0],"l":"Egyptian Division 2","n":["El Entag Al Harby","FC Masar"],"r":[1.346,1.505],"g":[[62,0,"","Goal"]],"c":[],"x":{"Ball Possession":[46,54],"Shots on Target":[4,2],"Shots off Target":[5,8],"Attacks":[103,102],"Dangerous Attacks":[35,60]}}
+{"i":"3141916","fin":[0,1],"l":"Egyptian Division 2","n":["Haras El Hodood","Maleyat Kafr El Zayat"],"r":[0.897,0.632],"g":[[97,1,"","Goal"]],"c":[],"x":{"Ball Possession":[61,39],"Shots on Target":[6,4],"Shots off Target":[3,2],"Attacks":[69,60],"Dangerous Attacks":[30,29]}}
+{"i":"3141910","p":"2nd half","m":"90+","s":[0,0],"x":{"Ball Possession":[60,40],"Shots on Target":[5,3],"Shots off Target":[7,3],"Attacks":[74,64],"Dangerous Attacks":[52,42]}}
+{"i":"3141643","p":"2nd half","m":"79","s":[1,0],"x":{}}
+{"i":"3141912","p":"2nd half","m":"70","s":[2,3],"x":{"Ball Possession":[47,53],"Shots on Target":[4,3],"Shots off Target":[5,3],"Attacks":[53,58],"Dangerous Attacks":[28,29]}}
+{"i":"3136954","p":"2nd half","m":"89","s":[3,1],"x":{"Ball Possession":[58,42],"Shots on Target":[8,3],"Shots off Target":[5,2],"Attacks":[81,95],"Dangerous Attacks":[55,34]}}
+{"i":"3141483","p":"1st half","m":"35","s":[0,0],"x":{"Ball Possession":[53,47],"Shots on Target":[4,3],"Shots off Target":[6,1],"Attacks":[33,31],"Dangerous Attacks":[19,11]}}
+{"i":"3136954","p":"2nd half","m":"90+","s":[3,1],"x":{"Ball Possession":[58,42],"Shots on Target":[8,3],"Shots off Target":[5,3],"Attacks":[81,97],"Dangerous Attacks":[55,36]}}
+{"i":"3141910","fin":[0,0],"l":"Egyptian Division 2","n":["La Viena","Baladiyat El Mahalla"],"r":[0.868,0.756],"g":[],"c":[],"x":{"Ball Possession":[60,40],"Shots on Target":[5,3],"Shots off Target":[7,4],"Attacks":[76,64],"Dangerous Attacks":[52,43]}}
+{"i":"3141643","p":"2nd half","m":"83","s":[1,0],"x":{}}
+{"i":"3141912","p":"2nd half","m":"73","s":[2,3],"x":{"Ball Possession":[47,53],"Shots on Target":[4,3],"Shots off Target":[5,3],"Attacks":[54,59],"Dangerous Attacks":[28,30]}}
+{"i":"3141483","p":"1st half","m":"38","s":[0,0],"x":{"Ball Possession":[47,53],"Shots on Target":[4,3],"Shots off Target":[6,2],"Attacks":[33,32],"Dangerous Attacks":[20,12]}}
+{"i":"3136954","fin":[3,1],"l":"United Arab Emirates Adnoc Pro-League","n":["Al-Nasr Dubai","Khor Fakkan SSC"],"r":[2.085,1.283],"g":[[9,0,"David Petrovic","Goal"],[33,1,"Tarik Tissoudali","Goal"],[50,0,"Ajdin Hrustic","Goal"],[74,0,"Ramón Mierez","Penalty goal"]],"c":[],"x":{"Ball Possession":[59,41],"Shots on Target":[9,3],"Shots off Target":[6,3],"Attacks":[86,99],"Dangerous Attacks":[58,37]}}
+{"i":"3141912","p":"2nd half","m":"76","s":[2,3],"x":{"Ball Possession":[46,54],"Shots on Target":[4,3],"Shots off Target":[5,3],"Attacks":[59,62],"Dangerous Attacks":[31,30]}}
+{"i":"3141643","p":"2nd half","m":"86","s":[1,0],"x":{}}
+{"i":"3141483","p":"1st half","m":"41","s":[0,0],"x":{"Ball Possession":[49,51],"Shots on Target":[4,3],"Shots off Target":[6,2],"Attacks":[36,33],"Dangerous Attacks":[21,12]}}
+{"i":"3141912","p":"2nd half","m":"79","s":[2,3],"x":{"Ball Possession":[47,53],"Shots on Target":[4,3],"Shots off Target":[5,3],"Attacks":[64,63],"Dangerous Attacks":[32,30]}}
+{"i":"3141483","p":"1st half","m":"44","s":[0,0],"x":{"Ball Possession":[52,48],"Shots on Target":[4,3],"Shots off Target":[6,2],"Attacks":[37,35],"Dangerous Attacks":[22,13]}}
+{"i":"3141643","p":"2nd half","m":"89","s":[1,0],"x":{}}
+{"i":"3141912","p":"2nd half","m":"81","s":[2,3],"x":{"Ball Possession":[49,51],"Shots on Target":[4,3],"Shots off Target":[5,3],"Attacks":[67,66],"Dangerous Attacks":[36,31]}}
+{"i":"3141643","p":"2nd half","m":"90+","s":[1,0],"x":{}}
+{"i":"3141483","p":"1st half","m":"45+","s":[0,0],"x":{"Ball Possession":[48,52],"Shots on Target":[4,4],"Shots off Target":[6,2],"Attacks":[38,37],"Dangerous Attacks":[22,15]}}
