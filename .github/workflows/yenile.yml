@@ -15,12 +15,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install numpy
+      - run: pip install numpy scipy
+      - uses: actions/cache@v4
+        with:
+          path: ~/natice
+          key: natice-${{ github.run_id }}
+          restore-keys: natice-
       - name: Nəticələri və təqvimi yığ
         run: |
           cp -r pipeline "$RUNNER_TEMP/w"
           bash "$RUNNER_TEMP/w/run.sh"
           cp "$RUNNER_TEMP"/w/site/{meta,teams,fixtures,h2h}.json .
+      - name: İkinci modeli təzələ
+        continue-on-error: true
+        run: |
+          cd "$RUNNER_TEMP/w"
+          python3 yeni.py ~/natice "$RUNNER_TEMP/yeni.json"
+          cp "$RUNNER_TEMP/yeni.json" "$GITHUB_WORKSPACE/yeni.json"
       - name: Son start heyətlərini yığ
         continue-on-error: true
         run: node scripts/xi.mjs 4 300
@@ -28,5 +39,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add meta.json teams.json fixtures.json h2h.json xi.json xi-history.json
+          git add yeni.json meta.json teams.json fixtures.json h2h.json xi.json xi-history.json
           git diff --cached --quiet || { git commit -m "Məlumat yeniləndi"; git pull --rebase; git push; }

@@ -9,8 +9,10 @@ Futbol oyununu 1000 dəfə oynadıb nəticə ehtimallarını göstərən sayt. O
 Canlı model hər dəqiqənin qol ehtimalını vaxta, hesaba, qırmızı vərəqəyə, zərbələrin sayına və yerinə görə hesablayır. 8.926 oyunda qurulub, 1.902 yeni oyunda yoxlanıb, sonra hamısı ilə tamamlanıb. Yoxlama kodu `analysis/` qovluğundadır (bir dəfəlik tədqiqat skriptləri, sayt onlardan asılı deyil).
 
 - `book.json`, `log.json`: hər saat `proqnoz.yml` ilə yenilənən əmsallar və oyundan əvvəl yazılan proqnozlar (`scripts/log.mjs`)
+- `yeni.json`: ikinci model, dünya üzrə nəticələrdən hər səhər hesablanır (`pipeline/yeni.py`); səhifə onu birinci modellə birləşdirir (`analysis/muqayise.md`)
+- `misli.json`, `misli-teams.json`: Misli.az əmsalları, yalnız göstərilir (`scripts/misli.mjs`)
 - `xi.json`, `xi-history.json`: komandaların son 10 liqa oyunundakı start heyətləri (`scripts/xi.mjs`)
 
-Mənbələr: football-data.co.uk, Club Football Match Data, openfootball, fixturedownload.com, International football results, ESPN (canlı). ESPN xidməti rəsmi sənədləşdirilməyib və dəyişə bilər.
+Mənbələr: football-data.co.uk, Club Football Match Data, openfootball, fixturedownload.com, International football results, ESPN (canlı). ESPN və Misli xidmətləri rəsmi sənədləşdirilməyib və dəyişə bilər.
 
 Ehtimallar təxmindir, zəmanət deyil. Bukmeker əmsalları sınaqda bu modeldən bir az dəqiq olub.

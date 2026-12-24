@@ -60,7 +60,7 @@ canvas{display:block;width:100%;cursor:pointer;touch-action:manipulation}
 </style></head><body>
 <section class="top" id="indi" hidden><h1>Bu günün oyunları, canlı</h1><p id="itx">Yüklənir</p><div id="ili"></div></section>
 <section class="top" id="doxsan"><h1>90%+ ehtimallar</h1><p>Qarşıdakı oyunlarda modelin ən azı 90% ehtimal verdiyi nəticələr. Saatlar cihazının öz vaxtı ilədir. Sətrə toxun, oyun aşağıda 1000 dəfə oynanılsın.</p>
-<div class="ctl"><label>Nə göstərilsin<select id="hk"><option value="r">Uduzmamaq və qol vurmaq</option><option value="g">Qol sayının həddi</option></select></label><label>Müddət<select id="hd"><option value="7">7 gün</option><option value="14" selected>14 gün</option><option value="30">30 gün</option></select></label><label>Hesablama üsulu<select id="md"><option value="venue">Ev sahibi evdə, qonaq səfərdə</option><option value="all">Komandaların bütün oyunları</option></select></label></div>
+<div class="ctl"><label>Nə göstərilsin<select id="hk"><option value="r">Uduzmamaq və qol vurmaq</option><option value="g">Qol sayının həddi</option></select></label><label>Müddət<select id="hd"><option value="7">7 gün</option><option value="14" selected>14 gün</option><option value="30">30 gün</option></select></label><label>Hesablama üsulu<select id="md"><option value="mix">Birləşmiş, ən dəqiq</option><option value="venue">Ev sahibi evdə, qonaq səfərdə</option><option value="all">Komandaların bütün oyunları</option></select></label></div>
 <div id="hi"></div><button id="hm">Daha çox göstər</button><p id="hp" style="margin-top:14px"></p></section>
 <header id="oyun"><div id="sim"></div>
 <h2>Bir oyunu 1000 dəfə oynat</h2>
@@ -101,7 +101,7 @@ canvas{display:block;width:100%;cursor:pointer;touch-action:manipulation}
 <section class="soft" id="teqvim"><h2>Qarşıdakı oyunlar</h2><p class="mut">Sətrə toxun, oyun yuxarıda 1000 dəfə oynanılsın. Saatlar cihazının vaxtı ilədir və dəyişə bilər.</p>
 <div class="ctl"><label>Liqa<select id="fl2"></select></label><label>Sıralama<select id="so"><option value="d">Tarixə görə</option><option value="p">Ən əmin olanlar</option></select></label></div><div id="fx"></div><button id="more">Daha çox göstər</button></section>
 <section id="gundelik"><h2>Proqnozların gündəliyi</h2><p>Sistem hər oyundan əvvəl proqnozunu yazır, oyundan sonra nəticə ilə özü tutuşdurur. Yazılan proqnoz oyun başlayandan sonra dəyişmir.</p><div class="nums" id="dn"></div><p id="dt"></p><div id="dl" class="lst"></div></section>
-<section id="etibar"><h2>Model nə qədər düz tapır?</h2><p>Model 2023-cü ilin iyulunadək olan oyunlarla quruldu, sonrakı oyunlarda sınandı. Aşağıdakı faizlər yalnız o sınaqdandır.</p>
+<section id="etibar"><h2>Model nə qədər düz tapır?</h2><p id="evp">Model 2023-cü ilin iyulunadək olan oyunlarla quruldu, sonrakı oyunlarda sınandı. Aşağıdakı faizlər yalnız o sınaqdandır.</p>
 <div class="nums" id="nm"></div><h3>90%+ dediyi proqnozlar necə çıxıb</h3><div id="c9" class="lst" style="margin-bottom:30px"></div><div class="two"><div><h3>Dediyi faiz və reallıq</h3><p class="mut">Zolaq: neçə faizi düz çıxıb. Qırmızı xətt: modelin dediyi faiz.</p><div id="cl"></div></div>
 <div><h3>Bunu bilmək vacibdir</h3><p id="bk"></p><p>Heç bir sistem futbolda 100% əmin ola bilməz. Model “65%” deyirsə, belə 100 oyunun təxminən 35-i başqa cür bitir.</p><p>Eyni meydandakı əvvəlki görüşlərin proqnoza ölçülə bilən faydası çox kiçikdir, ona görə çəkisi də kiçikdir. Start heyəti çıxanda sistem onu komandanın son 10 oyundakı adi heyəti ilə tutuşdurur: 9.836 oyunda ölçülüb, heyəti çox dəyişən komanda daha az vurur və daha çox buraxır. İstirahət günlərinin faydası görünmədi. XGBoost tipli model də sınandı, nəticəni demək olar dəyişmədi.</p><p class="mut" id="sr"></p></div></div></section>
 <script>
@@ -113,16 +113,18 @@ const nm=t=>NM[t]||t;
 const FA=[['ao','Hücumda itkilər','Zədəli və cəzalı əsas hücumçular',0,4],['do','Müdafiədə itkilər','Əsas müdafiəçilər və qapıçı',0,4],['ft','Fiziki vəziyyət','Yorğunluq, sıx təqvim',-2,2],['mo','Psixoloji durum','Son nəticələr, komandadakı ab-hava',-2,2],['im','Oyunun vacibliyi','Kubok, titul, liqada qalma',-2,2],['ta','Taktika və məşqçi','Rəqibə qarşı oyun planı',-2,2]];
 const WX=[['Normal',1],['Yağış',.97],['Güclü yağış, ağır meydan',.93],['Güclü külək',.92],['Qar və şaxta',.92],['Çox isti',.94]];
 const zero=()=>[0,1].map(()=>Object.fromEntries(FA.map(f=>[f[0],0])));
-let HH={},NB={},PRE=null;let S={lg:'E0',h:'',a:'',F:zero(),wx:0,nt:0,news:null,seed:7,md:'venue',od:['','',''],nb:{},lv:{},c:['Komanda A','Komanda B',1.6,1.1,1.3,1.4]},M,T,FX,sims=[],lim=20,B,dead=null;
+let HH={},NB={},PRE=null;let S={lg:'E0',h:'',a:'',F:zero(),wx:0,nt:0,news:null,seed:7,md:'mix',v2:1,od:['','',''],nb:{},lv:{},c:['Komanda A','Komanda B',1.6,1.1,1.3,1.4]},M,T,FX,sims=[],lim=20,B,dead=null;
 const K=11,lf=[0];for(let i=1;i<K;i++)lf[i]=lf[i-1]+Math.log(i);
 const mat=(x,y,r)=>{let m=[],s=0;for(let i=0;i<K;i++)for(let j=0;j<K;j++){let p=Math.exp(i*Math.log(x)-x-lf[i]+j*Math.log(y)-y-lf[j]);if(i<2&&j<2)p*=i?(j?1-r:1+y*r):(j?1+x*r:1-x*y*r);m.push(p);s+=p}return m.map(p=>p/s)};
 const wdl=m=>{const o=[0,0,0];m.forEach((p,k)=>{const i=k/K|0,j=k%K;o[i>j?0:i===j?1:2]+=p});return o};
+/* YN: second model from worldwide results only (pipeline/yeni.py): l league levels [home,away], t club [attack,defence]. 'mix' is the geometric mean of both models' goals; without fresh data it is the first model alone */
+const YN={l:{},t:{}},yn=(lg,H,A)=>{const l=YN.l[lg],h=YN.t[H.l+'/'+H.t],a=YN.t[A.l+'/'+A.t];return l&&h&&a?[Math.exp(l[0]+h[0]-a[1]),Math.exp(l[1]+a[0]-h[1])]:null};
 const base=(lg,H,A,nt)=>{const e=Math.exp,c=x=>Math.min(1.9,x);
  if(lg==='INT'){const v=nt?0:M.intl.ha,u=M.intl.mu;return[e(c(u+v+H.a-A.d)),e(c(u-v+A.a-H.d)),M.intl.rho]}
  if(lg==='EUR'){let[p,q,b]=M.elo;const d=(H.e-A.e)/400;if(nt)p=q=(p+q)/2;return[e(c(p+b*d)),e(c(q-b*d)),M.rho]}
  let[p,q]=M.leagues[lg].mu,z=H.h;if(S.md==='venue'&&!nt&&H.v[0]&&A.v[1]){const h=H.v[0],a=A.v[1],[r,s]=M.vl[lg],l=r+h.a-a.d,k=s+a.a-h.d,t=HH[lg+'|'+H.t+'|'+A.t],x=M.b[1]*(l-k)/2+M.ev.bf*(h.f-a.f)/2+.02*(t?t[3]:0);return[e(c(l+M.b[0]+x)),e(c(k+M.b[0]-x)),M.rho]}
  if(nt){p=q=(p+q)/2;z=0}
- const l=p+H.a-A.d+z,k=q+A.a-H.d-z,b=M.b,x=b[1]*(l-k)/2+b[2]*(H.f-A.f)/2;return[e(c(l+b[0]+x)),e(c(k+b[0]-x)),M.rho]};
+ const l=p+H.a-A.d+z,k=q+A.a-H.d-z,b=M.b,x=b[1]*(l-k)/2+b[2]*(H.f-A.f)/2,o=[e(c(l+b[0]+x)),e(c(k+b[0]-x)),M.rho],y=S.md==='mix'&&!nt?yn(lg,H,A):null;return y?[Math.min(5.5,Math.sqrt(o[0]*y[0])),Math.min(5.5,Math.sqrt(o[1]*y[1])),M.rho]:o};
 const adj=([x,y,r])=>{let u=0,v=0;[0,1].forEach(i=>{const f=S.F[i],o=-.07*f.ao+.025*f.ft+.02*f.mo+.025*f.im+.025*f.ta,d=.06*f.do-.02*f.ft-.015*f.mo-.015*f.im-.02*f.ta;if(i){v+=o;u+=d}else{u+=o;v+=d}});const c=z=>Math.max(-.4,Math.min(.4,z)),w=WX[S.wx][1];return[x*Math.exp(c(u))*w,y*Math.exp(c(v))*w,r]};
 /* BK: latest bookmaker odds, key "league/home|league/away": {o:[home,draw,away],u:[line,over,under]|null,d:kick-off} */
 const BK={},bk=(H,A)=>{const b=H&&A&&BK[H.l+'/'+H.t+'|'+A.l+'/'+A.t];return b&&Date.parse(b.d)>Date.now()-216e5?b:null};
@@ -170,7 +172,7 @@ const dstr=d=>d.split('-').reverse().join('.'),today=()=>{const d=new Date;retur
 const lastOf=l=>l==='INT'?M.intl.last:M.leagues[l].last,old=l=>(Date.parse(today())-Date.parse(lastOf(l)))/864e5>60;
 function state(H,A,N,own){
  $('dt').textContent=own?'Öz oyunun üçün keçmiş nəticə yoxdur.':S.lg==='EUR'?'Hər klubun öz liqasındakı son nəticələri.':'Son nəticələr '+dstr(lastOf(S.lg))+' tarixinədəkdir.'+(old(S.lg)?' Bu tarixdən sonrakı oyunlar hesabda yoxdur.':'');
- const V=mode()==='venue';
+ const V=mode()!=='all';
  $('tm').innerHTML=own?'':[H,A].map((q,i)=>{const w=q.v&&q.v[i],s=v=>(v>=0?'+':'−')+Math.abs(Math.round((Math.exp(v)-1)*100))+'%',z=w&&V?w:q,pl=i?'səfərdə':'evdə',ms=[...(w?w.m:q.m)].reverse(),t=w&&w.s,o=w&&w.r;
  const row=(n,x,y)=>x==null?'':`<span>${n}</span><span>${x.toFixed(1)}</span><span>${y.toFixed(1)}</span>`;
  return`<div><h3>${esc(N[i])}${w?', '+pl:''}</h3><div class="form">${ms.map(m=>`<span class="${m[1]>m[2]?'W':m[1]<m[2]?'L':''}">${m[1]}:${m[2]} ${esc(nm(m[3]))}</span>`).join('')}</div>${o&&o[0]?`<p>Son ${o[0]} ${i?'səfər':'ev'} oyunu: <b>${o[1]} qələbə, ${o[2]} heç-heçə, ${o[0]-o[1]-o[2]} məğlubiyyət</b>, qollar ${o[3]}:${o[4]}.</p>`:''}<p>${q.l==='INT'?'Orta milli komanda':w&&V?(i?'Liqanın orta qonağı':'Liqanın orta ev sahibi'):'Liqa ortası'} ilə müqayisədə vurduğu qol <b>${s(z.a)}</b>, buraxdığı qol <b>${s(-z.d)}</b>.${q.e?` Elo <b>${q.e}</b>.`:''}</p>${t?`<div class="stt"><span class="mut">${i?'Səfərdə':'Evdə'} oyun başına</span><span class="mut">Özü</span><span class="mut">Rəqib</span>${row('Gözlənilən qol (xG)',t[0],t[1])+row('Zərbə',t[2],t[3])+row('Dəqiq zərbə',t[4],t[5])+row('Künc',t[6],t[7])}</div>`:''}</div>`}).join('');
@@ -214,10 +216,10 @@ let hl=8;function high(){const g=$('hk').value==='g',ks=(g?['u4','h2','a2']:['1'
 const pick=e=>{const b=e.target.closest('.fx');if(!b)return;let[l,,h,a]=b.dataset.k.split('|');if(l==='EUR'){h=''+T.indexOf(ref(l,h));a=''+T.indexOf(ref(l,a))}Object.assign(S,{lg:l,h,a,nt:0});fresh();all();$('oyun').scrollIntoView()};
 $('hi').onclick=$('fx').onclick=pick;$('hk').onchange=$('hd').onchange=()=>{hl=8;high()};$('hm').onclick=()=>{hl+=12;high()};$('md').onchange=e=>{S.md=e.target.value;run();high();fixtures();proof()};
 $('fl2').onchange=$('so').onchange=()=>{lim=20;fixtures()};$('more').onclick=()=>{lim+=30;fixtures()};
-function proof(){const f=M.ev[S.md];$('nm').innerHTML=[[f.n.toLocaleString('de'),'sınaq oyunu'],[pc(f.acc),'nəticəni düz tapıb'],[pc(f.home),'həmişə “ev sahibi” desən'],[pc(M.intl.acc),'milli komandalarda düz tapıb']].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('');
+function proof(){const f=M.ev[S.md],X=S.md==='mix';$('evp').textContent=X?`Birləşmiş üsul iki ayrı modelin ortasıdır. 3 sentyabr – 23 dekabr 2026 arasındakı ${f.n.toLocaleString('de')} oyunda sınandı, hər oyuna yalnız ondan əvvəlki məlumatla faiz verildi. Aşağıdakı faizlər əmsalsız hesabındır.`+(YN.at?'':' Hazırda ikinci modelin təzə məlumatı yoxdur, birinci model tək işləyir.'):'Model 2023-cü ilin iyulunadək olan oyunlarla quruldu, sonrakı oyunlarda sınandı. Aşağıdakı faizlər yalnız o sınaqdandır.';$('nm').innerHTML=[[f.n.toLocaleString('de'),'sınaq oyunu'],[pc(f.acc),'nəticəni düz tapıb'],[pc(f.home),'həmişə “ev sahibi” desən'],[pc(M.intl.acc),'milli komandalarda düz tapıb']].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('');
  $('cl').innerHTML=f.rel.map(r=>`<div class="bar"><span>${Math.round(r[0]*100)}–${Math.round(r[1]*100)}%</span><div class="cal"><i style="width:${r[4]*100}%"></i><u style="left:${r[3]*100}%"></u></div><em>${pc(r[4])}</em></div>`).join('');
  $('c9').innerHTML=['1','1X','X2','12','hs','as','o1','u4','h2','a2'].map(k=>[k,f.mk[k]]).filter(z=>z[1][0]>=10).map(([k,z])=>`<div class="bar"><span>${MK[k][1]('Ev sahibi','Qonaq')}</span><div class="cal"><i style="width:${z[1]*100}%"></i></div><em>${pc(z[1])}</em></div>`).join('')+'<p class="mut">90%-dən aşağı çıxan növlər yuxarıdakı siyahıya salınmır.</p>';
- $('bk').textContent=`Eyni oyunlarda bukmeker əmsalları ${(f.bookacc*100).toFixed(1)}%, bu model ${(f.modacc*100).toFixed(1)}% düz tapıb. ${S.md==='venue'?'Komandaların bütün oyunları götürüləndə model '+(M.ev.all.modacc*100).toFixed(1)+'% tapır, çünki yalnız ev və səfər oyunları daha az məlumatdır. ':''}Bukmeker daha dəqiqdir. Bu səhifə mərcdə qazanc üsulu deyil.`;
+ $('bk').textContent=`Eyni oyunlarda bukmeker əmsalları ${(f.bookacc*100).toFixed(1)}%, bu model ${(f.modacc*100).toFixed(1)}% düz tapıb. ${S.md==='venue'?'Komandaların bütün oyunları götürüləndə model '+(M.ev.all.modacc*100).toFixed(1)+'% tapır, çünki yalnız ev və səfər oyunları daha az məlumatdır. ':''}${X?`Səhifədə olduğu kimi əmsal da qatılanda ${(f.oddacc*100).toFixed(1)}% düz tapıb. Bukmekerdən bu qədər kiçik fərq təsadüf ola bilər, faizlərin dəqiqliyində bukmeker bir az öndədir.`:'Bukmeker daha dəqiqdir.'} Bu səhifə mərcdə qazanc üsulu deyil.`;
  $('sr').textContent=`Mənbələr: football-data.co.uk, Club Football Match Data, fixturedownload.com, ESPN (canlı), International football results. Ən son klub nəticəsi: ${dstr(Object.values(M.leagues).map(l=>l.last).sort().at(-1))}. Nəticələr və təqvim hər səhər yenilənir. Sentyabrdan sonrakı Elo reytinqləri nəticələrdən hesablanıb. Klub modeli ${M.total.toLocaleString('de')} oyun üzərində qurulub.`}
 const PR=N=>{const W=curFx();return`Search the web for the latest pre-match information on the football match ${N[0]} (home) vs ${N[1]} (away)${S.lg==='OWN'?'':' ('+(LN[S.lg]||(S.lg==='INT'?'national teams':'European club match'))+')'}${W?', kick-off '+W[1]+(W[5]?' at '+W[5]:''):''}. Local date ${today()}. Find: injured and suspended players, what each head coach said before the match, weather forecast at the stadium at kick-off, expected line-ups, recent mood, schedule congestion, what is at stake, and current 1X2 decimal odds.
 Answer with JSON only: {"home":{"ao":0-4,"do":0-4,"ft":-2..2,"mo":-2..2,"im":-2..2,"ta":-2..2},"away":{same keys},"wx":0-5,"weather":"","injuries":{"home":["player: problem"],"away":[]},"coach":{"home":"","away":""},"notes":["..."],"odds":[home,draw,away] or null,"sources":[{"title":"","url":""}]}
@@ -290,16 +292,17 @@ $('lai').onclick=async()=>{const sm=await claude.use('sample');if(!sm)return;con
 async function start(d){let hh;try{[M,T,FX,hh,NB]=await Promise.all(['meta','teams','fixtures','h2h','news'].map(f=>fetch(f+'.json').then(r=>r.json())))}catch{$('t0').textContent='Məlumat yüklənmədi. Səhifəni yenilə.';return}
  T.forEach(q=>q.k=!!q.e);try{const b=await fetch('book.json').then(r=>r.ok?r.json():{});Object.assign(BK,b.m||{})}catch{}
  try{const b=await fetch('misli.json').then(r=>r.ok?r.json():{});if(b.m){MI.m=b.m;MI.at=Date.parse(b.at)}}catch{}
+ try{const b=await fetch('yeni.json').then(r=>r.ok?r.json():{});if(b.t&&Date.now()-Date.parse(b.at)<864e6)Object.assign(YN,b)}catch{}
  hh.forEach(x=>HH[x[0]+'|'+x[1]+'|'+x[2]]=x);let s=d&&d.F?d:null;if(!s)try{s=JSON.parse(localStorage.getItem('mos1'))}catch{}
- if(s?.F?.length===2)Object.assign(S,s);if(S.lg==='EUR'&&!d?.F)S.lg='E0',S.h=S.a='';$('md').value=S.md;
+ if(s?.F?.length===2)Object.assign(S,{...s,...(s.v2?{}:{md:'mix',v2:1})});if(!M.ev[S.md])S.md='mix';if(S.lg==='EUR'&&!d?.F)S.lg='E0',S.h=S.a='';$('md').value=S.md;
  const ls=Object.keys(LN).filter(l=>M.leagues[l]);$('lg').innerHTML=ls.map(l=>opt(l,LN[l])).join('')+opt('EUR','Avropa kuboku, fərqli liqalar')+opt('INT','Milli komandalar')+opt('OWN','Siyahıda olmayan oyun');
  if(![...ls,'EUR','INT','OWN'].includes(S.lg))S.lg='E0';
  if(!s&&FX.length){const f=FX.find(x=>x[0]==='E0'&&Date.parse(x[1])>Date.now());if(f){[S.h,S.a]=[f[2],f[3]];fresh()}}
  $('fl2').innerHTML=opt('','Bütün liqalar')+[...new Set(FX.map(x=>x[0]))].map(l=>opt(l,lnm(l))).join('');all();high();fixtures();proof();
- const allowed=['1','1X','12','hs','as','u4','h2','a2'].filter(k=>M.ev.venue.mk[k][1]>=.9);
- window.MOS={BK,bk,LU,lu,wdl,mat,top(m){return allowed.map(k=>[k,m.reduce((s,p,n)=>s+(MK[k][0](n/K|0,n%K)?p:0),0)]).sort((a,b)=>b[1]-a[1])[0]},won:(k,i,j)=>MK[k][0](i,j),label:(k,h,a)=>MK[k][1](h,a),lists(){high();fixtures()},S,T,FX:()=>FX,find,ref,nm,esc,pc,lnm,base,mix,rate,style,put,redo(){factors();run()},open(l,h,a){Object.assign(S,{lg:l,h,a,nt:0});fresh();all()}};
+ const allowed=['1','1X','12','hs','as','u4','h2','a2'].filter(k=>M.ev.mix.mk[k][1]>=.9);
+ window.MOS={YN,BK,bk,LU,lu,wdl,mat,top(m){return allowed.map(k=>[k,m.reduce((s,p,n)=>s+(MK[k][0](n/K|0,n%K)?p:0),0)]).sort((a,b)=>b[1]-a[1])[0]},won:(k,i,j)=>MK[k][0](i,j),label:(k,h,a)=>MK[k][1](h,a),lists(){high();fixtures()},S,T,FX:()=>FX,find,ref,nm,esc,pc,lnm,base,mix,rate,style,put,redo(){factors();run()},open(l,h,a){Object.assign(S,{lg:l,h,a,nt:0});fresh();all()}};
  window.claude?.hot?.snapshot(()=>S);
  const sm=await window.claude?.use?.('sample');if(sm){let ok=false;try{ok=(await sm.limits()).webSearch}catch{}$('ai').hidden=$('lai').hidden=!ok}}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
-</script><script src="live.js?v=8"></script></body></html>
+</script><script src="live.js?v=9"></script></body></html>
