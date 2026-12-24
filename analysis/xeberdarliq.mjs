@@ -1,8 +1,8 @@
-// Which live alerts hold up when counted minute by minute at first showing? Needs all.json (siqnal.py export with events). Result: next goal 73%, result 90%+ 92% on unseen matches
+// Which live alerts hold up when counted minute by minute at first showing? Needs all.json (siqnal.py export with events). Result: next goal 73% up to minute 80, 77% up to minute 60 (the page uses 60), result 90%+ 92% on unseen matches
 import{readFileSync,writeFileSync}from'node:fs';import{isMainThread,Worker,workerData,parentPort}from'node:worker_threads';
 const src=readFileSync('index.html','utf8'),a=src.indexOf('const HZ='),b=src.indexOf('function style(');
 const{rate}=new Function('let PRE;'+src.slice(a,b)+';return{rate}')();
-const RU={};for(const p of[.35])for(const g of[.5])RU[`A next goal p${p} gap${g}`]=(x)=>x.m<80&&[0,1].filter(i=>x.s[i]>=p&&x.gap*(i?-1:1)>=g).map(i=>['next',i]);
+const RU={};for(const p of[.35])for(const g of[.5])for(const M of[60,80])RU[`A next goal p${p} gap${g} m${M}`]=(x)=>x.m<M&&[0,1].filter(i=>x.s[i]>=p&&x.gap*(i?-1:1)>=g).map(i=>['next',i]);
 for(const p of[.8,.85,.9,.95])RU[`B result ${p}`]=x=>x.m<88&&[0,1,2].filter(k=>x.w[k]>=p).map(k=>['res',k]);
 for(const p of[.85,.9,.95])RU[`B2 win only ${p}`]=x=>x.m<88&&[0,2].filter(k=>x.w[k]>=p).map(k=>['res',k]);
 for(const p of[.75,.8,.85])RU[`C no more goals ${p}`]=x=>x.m<88&&x.none>=p?[['none',0]]:[];
