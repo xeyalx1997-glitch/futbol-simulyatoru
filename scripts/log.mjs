@@ -12,14 +12,16 @@ const day=n=>new Date(Date.now()+n*864e5).toLocaleDateString('en-CA',{timeZone:'
 let ok=0,settled=0,written=0;const soon=[],f=x=>+x.toFixed(4);
 for(let n=-3;n<=7;n++){let G;try{G=await p.evaluate(d=>window.MOS.scan(d),day(n));ok++}catch(e){console.log('day',n,'failed');continue}
  for(const g of G){const o=L.get(g.id),t=Date.parse(g.d);if(g.p===0&&t>now)soon.push(g);
-  if(g.p===0&&t>now&&t<now+30*36e5){L.set(g.id,{id:g.id,d:g.d,l:g.l,h:g.h,a:g.a,fr:g.fr?1:0,b:g.b?1:0,x:g.lu?1:0,w:g.w.map(f),t:[g.t[0],f(g.t[1])],at:new Date(now).toISOString().slice(0,16)+'Z'});written++}
+  if(g.p===0&&t>now&&t<now+30*36e5){L.set(g.id,{id:g.id,d:g.d,l:g.l,h:g.h,a:g.a,fr:g.fr?1:0,b:g.b?1:0,x:g.lu?1:0,w:g.w.map(f),t:[g.t[0],f(g.t[1])],r:g.r.map(f),at:new Date(now).toISOString().slice(0,16)+'Z'});written++}
   else if(g.p===4&&o&&!o.s){if(g.x)L.delete(g.id);else{o.s=g.s;settled++}}}}
+// replay finished matches minute by minute and note the strong live alerts they gave
+let replayed=0;for(let n=-3;n<=0;n++){const q=[...L.values()].filter(x=>x.s&&!x.sg&&!x.fr);if(!q.length)break;try{const R=await p.evaluate(([d,Q])=>window.MOS.sig(d,Q),[day(n),Object.fromEntries(q.map(x=>[x.id,x.r||null]))]);for(const id in R){L.get(id).sg=R[id];replayed++}}catch(e){console.log('signals',n,e.message.slice(0,100))}}
 const book=await p.evaluate(()=>window.MOS.BK);await b.close();srv.close();
 if(!ok){console.log('RESULT FAILED: feed not reachable');process.exit(1)}
 for(const k in book)if(Date.parse(book[k].d)<now-864e5)delete book[k];
 // drop forecasts whose match never finished (postponed) after five days
 const m=[...L.values()].filter(x=>x.s||Date.parse(x.d)>now-5*864e5).sort((a,b)=>a.d.localeCompare(b.d)).slice(-1500);
 writeFileSync('log.json',JSON.stringify({m}));writeFileSync('book.json',JSON.stringify({at:new Date(now).toISOString(),m:book}));
-console.log(`RESULT OK days ${ok} written ${written} settled ${settled} total ${m.length} with line-ups ${m.filter(x=>x.x).length} odds ${Object.keys(book).length}`);
+console.log(`RESULT OK days ${ok} written ${written} settled ${settled} replayed ${replayed} total ${m.length} with line-ups ${m.filter(x=>x.x).length} odds ${Object.keys(book).length}`);
 // Misli is optional: when its list cannot be read the last file stays, and the page shows how old it is
 try{const r=await misli(soon);console.log(`MISLI OK list ${r.list} paired ${r.paired}`);if(process.env.SHOW){for(const k in r.out)console.log(k,'=',r.out[k].n.join(' - '),r.out[k].o.join('/'));console.log('WEAK',r.weak);const D=new Set(soon.map(g=>Date.parse(g.d)));console.log('LEFT',r.left.filter(e=>D.has(e.d)).map(e=>e.h+' - '+e.a))}}catch(e){console.log('MISLI FAILED',e.message.slice(0,120))}
