@@ -1,5 +1,5 @@
 // Runs the published page in Chrome, writes its forecasts before kick-off, fills in final scores, and saves current odds.
-import{createServer}from'node:http';import{readFileSync,writeFileSync,existsSync}from'node:fs';import{execFile}from'node:child_process';import{createRequire}from'node:module';import{misli}from'./misli.mjs';import{dunya}from'./dunya.mjs';
+import{createServer}from'node:http';import{readFileSync,writeFileSync,existsSync}from'node:fs';import{execFile}from'node:child_process';import{createRequire}from'node:module';import{misli}from'./misli.mjs';import{dunya}from'./dunya.mjs';import{emsal}from'./emsal.mjs';
 const{chromium}=createRequire(import.meta.url)(process.env.PW||'playwright-core'),read=(f,d)=>existsSync(f)?JSON.parse(readFileSync(f,'utf8')):d;
 const types={html:'text/html',js:'text/javascript',json:'application/json'};
 const srv=createServer((q,r)=>{const f=q.url==='/'?'index.html':q.url.slice(1).split('?')[0];if(!/^[\w-]+\.(html|js|json)$/.test(f)||!existsSync(f)){r.statusCode=404;return r.end()}r.setHeader('content-type',types[f.split('.').pop()]);r.end(readFileSync(f))}).listen(0);
@@ -31,4 +31,6 @@ console.log(`RESULT OK days ${ok} written ${written} settled ${settled} replayed
 // Misli is optional: when its list cannot be read the last file stays, and the page hides prices older than a day
 let r=null;try{r=await misli(soon);console.log(`MISLI OK list ${r.list} paired ${r.paired}`)}catch(e){console.log('MISLI FAILED',e.message.slice(0,120))}
 try{const w=await dunya(r?.left);console.log(`DUNYA OK new ${w.all} found ${w.found} with odds ${w.odds}`,w.miss.join('; ').slice(0,600))}catch(e){console.log('DUNYA FAILED',e.message.slice(0,120))}
+// the free trial: Misli's prices against the other bookmakers' (emsal.json), it touches no forecast
+try{const e=await emsal(r?.E,m);console.log('EMSAL OK',e)}catch(e){console.log('EMSAL FAILED',e.message.slice(0,200))}
 if(r&&process.env.SHOW){for(const k in r.out)console.log(k,'=',r.out[k].n.join(' - '),r.out[k].o.join('/'));console.log('WEAK',r.weak);const D=new Set(soon.map(g=>Date.parse(g.d)));console.log('LEFT',r.left.filter(e=>D.has(e.d)).map(e=>e.h+' - '+e.a))}

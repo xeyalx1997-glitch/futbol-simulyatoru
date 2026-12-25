@@ -36,3 +36,5 @@ Ehtimallar təxmindir, zəmanət deyil. Bukmeker əmsalları sınaqda bu modeld�
 ## Sual xanası
 
 `sual.js` yazılan sualı (məsələn, "Qalatasaray Fənərbaxça 3,5 üst") oxuyur, oyunu tapır və faizi deyir. Canlı oyunda hesab, vaxt və zərbələr nəzərə alınır. Yoxlama: `analysis/bazar_yoxla.py`.
+
+`scripts/emsal.mjs` pulsuz sınaqdır: hər saat Misli əmsalını SportScore-dakı bukmekerlərin orta ehtimalı ilə tutuşdurur, 100-dən 102+ qayıtmalı olan seçimi (oyun üzrə bir dəfə) `emsal.json`-a yazır və nəticəni yoxlayır. Proqnoz faizlərinə qatılmır.
