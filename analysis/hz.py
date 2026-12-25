@@ -23,7 +23,7 @@ def segs(GG):
         for hh,a,b in((1,0,52),(2,45,102)):
             gs=sorted((e[3],e[1]) for e in go if e[2]==hh);br=sorted(set(list(range(a,46 if hh==1 else 91,5))+[g[0] for g in gs]+[b]))
             g=[sum(e[1]==i and e[2]<hh for e in go) for i in(0,1)]
-            S=[(e[3]+(0 if e[2]==hh else -100),e[1],XG.get(e[4][:1],.1),e[3],e[2]) for e in sh if e[2]<=hh];rd=[(e[3]+(0 if e[2]==hh else -100),e[1]) for e in ev if 'red' in e[0] and e[2]<=hh]
+            S=[(e[3]+(0 if e[2]==hh else -100),e[1],XG.get(e[4][:1],.1),e[3],e[2]) for e in sh if e[2]<=hh];rd=[(e[3]+(0 if e[2]==hh else -100),e[1]) for e in ev if e[0]=='red-card' and e[2]<=hh]
             for x,y in zip(br,br[1:]):
                 k=[sum(1 for q in gs if q[1]==i and x<q[0]<=y) for i in(0,1)]
                 n=[0,0];r=[0,0];xx=[0,0]

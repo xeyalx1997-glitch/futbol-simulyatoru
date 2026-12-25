@@ -67,7 +67,7 @@ for fn in('fixtures.csv','fixnew.csv'):
     for x in csv.DictReader(open(D+fn,encoding='utf-8-sig')):
         if not x.get('Date') or iso(x['Date'])<TD:continue
         k=(x.get('Div') or nf[x['Country']],(x.get('HomeTeam') or x['Home']).strip(),(x.get('AwayTeam') or x['Away']).strip())
-        od=[f(x.get(q)) for q in('AvgH','AvgD','AvgA')];fix[k]=[iso(x['Date'])+'T'+x['Time']+':00Z',0,'',od if all(od) else None]
+        od=[f(x.get(q)) for q in('AvgH','AvgD','AvgA')];gu=[f(x.get(q)) for q in('Avg>2.5','Avg<2.5')];fix[k]=[iso(x['Date'])+'T'+x['Time']+':00Z',0,'',od if all(od) else None]+([[2.5]+gu] if all(od+gu) else [])
 print('UNMAPPED',len(bad))
 MP=set()
 for l,dv in FS.items():
@@ -80,7 +80,7 @@ for l,dv in FS.items():
     if dv!='EUR':
         s_={al(m['HomeTeam'],dv) for m in json.load(open(f'{D}fdl/{l}.json'))}
         if s_!=cur[dv]:print('MISMATCH',dv,s_^cur[dv])
-fix=[[k[0],v[0],k[1],k[2],v[1],v[2],v[3]] for k,v in fix.items()];src='football-data';seen=cur
+fix=[[k[0],v[0],k[1],k[2]]+v[1:] for k,v in fix.items()];src='football-data';seen=cur
 ST=collections.defaultdict(list)
 for lg in cur:
     if lg in NEW.values():continue

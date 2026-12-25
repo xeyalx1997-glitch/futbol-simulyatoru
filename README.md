@@ -6,10 +6,11 @@ Futbol oyununu 1000 dəfə oynadıb nəticə ehtimallarını göstərən sayt. O
 - `meta.json`, `teams.json`, `fixtures.json`, `h2h.json`: hər səhər `.github/workflows/yenile.yml` ilə yenilənən məlumat
 - `pipeline/`: məlumatı yığan və modeli hesablayan kod
 
-Canlı model hər dəqiqənin qol ehtimalını vaxta, hesaba, qırmızı vərəqəyə, zərbələrin sayına və yerinə görə hesablayır. 8.926 oyunda qurulub, 1.902 yeni oyunda yoxlanıb, sonra hamısı ilə tamamlanıb. Yoxlama kodu `analysis/` qovluğundadır (bir dəfəlik tədqiqat skriptləri, sayt onlardan asılı deyil).
+Canlı model hər dəqiqənin qol ehtimalını vaxta, hesaba, qırmızı vərəqəyə, zərbələrin sayına və yerinə görə hesablayır. 8.926 oyunda qurulub, 1.902 yeni oyunda yoxlanıb, sonra hamısı ilə tamamlanıb. Səhifədəki canlı rəqəmlər `analysis/canli_reqem.mjs` ilə çıxarılıb. Yoxlama kodu `analysis/` qovluğundadır (bir dəfəlik tədqiqat skriptləri, sayt onlardan asılı deyil).
 
 - `book.json`, `log.json`: hər saat `proqnoz.yml` ilə yenilənən əmsallar və oyundan əvvəl yazılan proqnozlar (`scripts/log.mjs`)
-- `yeni.json`: ikinci model, dünya üzrə nəticələrdən hər səhər hesablanır (`pipeline/yeni.py`); səhifə onu birinci modellə birləşdirir (`analysis/muqayise.md`)
+- `bazar.json`: komandaların gücü, bukmekerlərin keçmiş əmsallarından hər səhər hesablanır (`pipeline/bazar.py`). Əmsalı hələ çıxmamış oyunların faizi bundan gəlir, yoxlama: `analysis/bazar_yoxla.py`, `analysis/arasdirma.md`
+- `yeni.json`: dünya üzrə nəticələrdən hesablanan model (`pipeline/yeni.py`). Əmsal tarixçəsi olmayan klublarda birinci modellə birləşdirilir (`analysis/muqayise.md`)
 - `misli.json`, `misli-teams.json`: Misli.az əmsalları, yalnız göstərilir (`scripts/misli.mjs`)
 - `xi.json`, `xi-history.json`: komandaların son 10 liqa oyunundakı start heyətləri (`scripts/xi.mjs`)
 
@@ -27,4 +28,4 @@ Ehtimallar təxmindir, zəmanət deyil. Bukmeker əmsalları sınaqda bu modeld�
 
 ## Sual xanası
 
-`sual.js` yazılan sualı (məsələn, "Qalatasaray Fənərbaxça 3,5 üst") oxuyur, oyunu tapır və faizi deyir. Canlı oyunda hesab, vaxt və zərbələr nəzərə alınır. Yoxlama: `analysis/ust.py`.
+`sual.js` yazılan sualı (məsələn, "Qalatasaray Fənərbaxça 3,5 üst") oxuyur, oyunu tapır və faizi deyir. Canlı oyunda hesab, vaxt və zərbələr nəzərə alınır. Yoxlama: `analysis/bazar_yoxla.py`.

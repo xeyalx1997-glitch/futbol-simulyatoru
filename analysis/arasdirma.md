@@ -1,3 +1,78 @@
+# Faiz necə dəqiqləşdi? (25.12.2026)
+
+Məqsəd: əsas liqalarda daha düzgün faiz. Hər fikir əvvəl keçmiş oyunlarda ölçülüb, sayta yalnız xeyir verən qatılıb. Rəqəmlər `python3 analysis/bazar_yoxla.py QOVLUQ` və `node analysis/canli_reqem.mjs live.json` ilə təkrar çıxarıla bilər.
+
+## 1. Komandanın gücü bukmekerlərin keçmiş əmsallarından (`pipeline/bazar.py`, `bazar.json`)
+
+Oyundan əvvəlki son əmsal komandanın gücünü nəticədən daha yaxşı göstərir: bir oyunun hesabı təsadüfdən çox asılıdır, əmsal isə yox. Ona görə hər komandanın gücü əvvəlki oyunlarına verilən əmsallardan, az çəki ilə də qollarından və zərbələrindən hesablanır. Bu, əmsalı hələ çıxmamış oyunlar üçündür. 38 liqa, 674 komanda. Ayarlar 2020–2023 oyunlarında seçilib, aşağıdakı oyunlar ondan sonrakılardır.
+
+5 böyük liqa (İngiltərə, İspaniya, İtaliya, Almaniya, Fransa), iyul 2023 – dekabr 2026, eyni 5.999 oyun:
+
+| | Köhnə hesab, əmsalsız | Yeni hesab, əmsaldan 8 gün əvvəl | Yeni hesab, əmsal çıxandan sonra |
+|---|---|---|---|
+| Nəticəni düz tapma | 53,0% | 53,6% | 54,6% |
+| Log-itki | 0,9823 | 0,9707 | 0,9623 |
+| 65%+ qalib proqnozu: say, gələn | 661, 77,8% | 1.080, 76,3% | 1.217, 75,8% |
+| 80%+ uduzmur: say, gələn | 1.664, 89,4% | 2.297, 88,0% | 2.430, 87,9% |
+| 60%+ üst/alt: say, gələn | 2.062, 65,1% | 2.143, 65,6% | 2.292, 66,9% |
+
+| Düz tapma | Köhnə, əmsalsız | Yeni, 8 gün əvvəl | Yeni, əmsalla |
+|---|---|---|---|
+| İngiltərə | 52,0% | 52,7% | 54,1% |
+| İspaniya | 53,9% | 54,4% | 55,6% |
+| İtaliya | 53,9% | 54,6% | 54,9% |
+| Almaniya | 52,9% | 53,4% | 55,3% |
+| Fransa | 52,4% | 52,4% | 53,0% |
+| 16 əsas Avropa liqası, 18.615 oyun | 50,5% | 51,2% | 52,0% |
+| 38 liqa, 42.109 oyun | 49,3% | 50,0% | 50,6% |
+
+Saytın bundan əvvəlki birləşmiş hesabı ilə (əmsalsız, sentyabr–dekabr 2026, 4.129 oyun): düz tapma 51,6 → 52,2% (8 gün əvvəl), 65%+ proqnozlar 345 (77,4%) → 542 (76,2%). 5 böyük liqanın 608 oyununda 52,1 → 54,0%. 608 oyun azdır, bu fərqin bir hissəsi təsadüf ola bilər.
+
+14 yeni aşağı liqa klubunun əmsal tarixçəsi yoxdur, onlarda əvvəlki hesab işləyir. `bazar.json` 35 gündən köhnə olsa, səhifə özü əvvəlki hesaba qayıdır.
+
+## 2. Hesab cədvəli
+
+Köhnə cədvəl "ev sahibi iki və daha çox fərqlə udur" halını çox, heç-heçəni az göstərirdi. Yeni cədvəldə qol sayının ortası dəqiq saxlanılır, ayrı-ayrı hesablar isə real oyunlara uyğunlaşdırılıb (22 liqada qurulub, sonrakı oyunlarda və başqa 16 liqada yoxlanıb).
+
+| | Köhnə deyirdi | Yeni deyir | Real |
+|---|---|---|---|
+| Hər iki komanda vurur | 52,4% | 53,7% | 54,1% |
+| Ev sahibi 2+ fərqlə udur | 23,9% | 22,5% | 21,7% |
+| Heç-heçə | 25,0% | 25,8% | 26,0% |
+| 2,5 üst | | 51,8% | 52,2% |
+| 3,5 üst | | 29,9% | 29,8% |
+
+Milli komandalarda köhnə cədvəl daha yaxşı çıxdı, orada saxlanıldı.
+
+## 3. Oyunun öz əmsalı olanda
+
+Oyun günü yalnız əmsal ən dəqiqidir, bizim hesabı qatmaq zərər verir (25.790 oyun). Əvvəlki günlərdə əmsal hələ dəyişir, ona görə bizim hesab hər gün üçün 7%, ən çoxu 30% pay alır. Üst/alt əmsalı olmayanda qol sayı heç-heçə əmsalından oxunur, bu, öz hesabımızdan daha dəqiqdir. Robot əmsalları indi 7 yox, 20 gün qabağa oxuyur, təqvim faylından isə üst/alt əmsalı da götürülür.
+
+## 4. Canlı oyunda qırmızı vərəqə səhvi
+
+Oyun hadisələrində `red` hərfləri axtarılırdı, "penalty---scored" sözündə də bu hərflər var. Ona görə vurulan penalti də qırmızı vərəqə sayılırdı və vərəqənin gücü çox zəif çıxırdı. Düzəlişdən sonra: 10 nəfər qalan komanda 45% az (əvvəl 19%), rəqibi 58% çox (əvvəl 26%) qol vurur.
+
+| | Köhnə | Yeni |
+|---|---|---|
+| 1.902 oyun, yekun nəticəni düz tapma | 65,4% | 65,6% |
+| Qırmızı vərəqədən sonra (258 oyun) | 77,5% | 80,1% |
+| Kalshi birjasında satılan 1.650 oyun, log-itki (birjanın öz qiyməti: 0,7467) | 0,7450 | 0,7424 |
+| Orada qırmızı vərəqədən sonra düz tapma (birjanın öz qiyməti: 74,1%) | 72,4% | 74,4% |
+
+Yəni canlı faiz böyük birjanın canlı qiyməti qədər dəqiqdir, canlı əmsal yığmağa ehtiyac qalmadı.
+
+## 5. Bu dəfə yoxlanıb, xeyri olmayanlar
+
+| Fikir | Nəticə |
+|---|---|
+| Daha "ağıllı" bukmekerlər: Pinnacle, Betfair birjası | orta əmsaldan fərqi ölçü xətası qədərdir (−1,8 və −1,6 × 10⁻⁴) |
+| ESPN-dəki DraftKings əvəzinə başqası | 3.200 oyunda ortadan fərqi yoxdur (+1,3 × 10⁻⁴) |
+| Handikap (Asian) əmsalını qatmaq | zərərlidir (+1,2…+5,4 × 10⁻⁴) |
+| Bağlanış əmsalına öz hesabımızı qatmaq | zərərlidir: 5% pay +0,9, 30% pay +9,2 × 10⁻⁴ |
+| Canlıda künc, vərəqə, fol, əvəzetmə | faizi dəqiqləşdirmir |
+
+Mənbələr: football-data.co.uk, ESPN, [Kalshi alış-satışları](https://huggingface.co/datasets/TrevorJS/kalshi-trades) (CC BY 4.0, yalnız yoxlama üçün).
+
 # Faizi nə azaldır? (24–25.12.2026)
 
 Hər yoxlama yalnız oyundan əvvəl məlum olan rəqəmlərlə aparılıb. Log-itki nə qədər kiçikdirsə, faizlər o qədər dəqiqdir. "65%+" sütununda: deyilən → gələn.
@@ -89,4 +164,4 @@ Oyundan əvvəl siyahıda olan oyunlar `log.json`-da `u` ilə işarələnir (tə
 
 ## Sınaqda olan
 
-Oyun gedəndə dəyişən bukmeker əmsalı 25.12-dən yığılır (`yigim/`, `o` və `u`). Bir neçə yüz oyundan sonra canlı faizi dəqiqləşdirib-dəqiqləşdirmədiyi yoxlanacaq.
+Oyun gedəndə dəyişən bukmeker əmsalı 25.12-dən yığılır (`yigim/`, `o` və `u`). Kalshi birjası ilə yoxlama canlı əmsalın faizi dəqiqləşdirmədiyini göstərdi (yuxarıda, 4-cü bölmə), ona görə bu yığım yalnız kiçik liqalar üçün maraqlıdır.

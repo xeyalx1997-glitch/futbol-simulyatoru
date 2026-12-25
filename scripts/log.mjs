@@ -11,8 +11,9 @@ await p.route(/sportscore\.com\/api\/widget/,async r=>{try{await r.fulfill({head
 await p.goto(`http://localhost:${srv.address().port}/`);await p.waitForFunction(()=>window.MOS?.scan,null,{timeout:20000});
 const day=n=>new Date(Date.now()+n*864e5).toLocaleDateString('en-CA',{timeZone:'America/New_York'}).replaceAll('-',''),log=read('log.json',{m:[]}),L=new Map(log.m.map(x=>[x.id,x])),now=Date.now();
 let ok=0,settled=0,written=0;const soon=[],f=x=>+x.toFixed(4);
-for(let n=-3;n<=7;n++){let G;try{G=await p.evaluate(d=>window.MOS.scan(d),day(n));ok++}catch(e){console.log('day',n,'failed');continue}
- for(const g of G){const o=L.get(g.id),t=Date.parse(g.d);if(g.p===0&&t>now)soon.push(g);
+// bookmakers price the big leagues up to three weeks ahead, so odds are read that far
+for(let n=-3;n<=20;n++){let G;try{G=await p.evaluate(d=>window.MOS.scan(d),day(n));ok++}catch(e){console.log('day',n,'failed');continue}
+ for(const g of G){const o=L.get(g.id),t=Date.parse(g.d);if(g.p===0&&t>now&&n<=7)soon.push(g);
   if(g.p===0&&t>now&&t<now+30*36e5){L.set(g.id,{id:g.id,d:g.d,l:g.l,h:g.h,a:g.a,fr:g.fr?1:0,b:g.b?1:0,x:g.lu?1:0,w:g.w.map(f),t:[g.t[0],f(g.t[1])],r:g.r.map(f),at:new Date(now).toISOString().slice(0,16)+'Z'});written++}
   else if(g.p===4&&o&&!o.s){if(!g.s)L.delete(g.id);else{o.s=g.s;if(g.x)o.et=1;settled++}}}}
 // replay finished matches minute by minute and note the strong live alerts they gave

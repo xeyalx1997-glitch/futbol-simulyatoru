@@ -38,6 +38,6 @@ if __name__=='__main__':
             t2=(h,t+15) if h==2 else ((1,t+15) if t+15<=47 else (2,t+13));soon=lambda e:not bef(e) and (e[2]<t2[0] or e[2]==t2[0] and e[3]<=t2[1])
             for i in(0,1):
                 S=[e for e in sh if bef(e) and e[1]==i];r=[e for e in S if rec(e)]
-                row.append([L[i],sum(XG.get(e[4][:2],.1) for e in S),len(S),sum(XG.get(e[4][:2],.1) for e in r),len(r),sum(bef(e) and e[1]==i and 'red' in e[0] for e in ev),g[i],s[i]-g[i],int(any(soon(e) and e[1]==i for e in go)),sum(e in go or e[0]=='shot-on-target' for e in S)])
+                row.append([L[i],sum(XG.get(e[4][:2],.1) for e in S),len(S),sum(XG.get(e[4][:2],.1) for e in r),len(r),sum(bef(e) and e[1]==i and e[0]=='red-card' for e in ev),g[i],s[i]-g[i],int(any(soon(e) and e[1]==i for e in go)),sum(e in go or e[0]=='shot-on-target' for e in S)])
             R.append([mi,h,t,one,two,done,nx]+row[0]+row[1])
     np.save('bt.npy',np.array(R,float));json.dump([D[cut][0],cut,[d[1] for d in D],[d[0] for d in D]],open('bt.json','w'))

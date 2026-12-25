@@ -41,7 +41,7 @@ for f in glob.glob('hist/*.json'):
             z=SC[max(-2,min(2,g[i]-g[1-i]))+2][i];base=L[i]*(SH*one*z/SC[2][i]+z*two)
             S=sum(bef(e) and e[1]==i for e in sh);T=sum(bef(e) and e[1]==i and (e[0]=='shot-on-target' or e in go) for e in sh)
             r=sum(rec(e) and e[1]==i for e in sh);co=sum(bef(e) and e[1]==i and e[0]=='corner-awarded' for e in ev);rc=sum(rec(e) and e[1]==i and e[0]=='corner-awarded' for e in ev)
-            red=sum(bef(e) and e[1]==i and 'red' in e[0] for e in ev);fo=sum(rec(e) and e[1]==i and e[0]=='foul' for e in ev)/2;su=sum(bef(e) and e[1]==i and e[0]=='substitution' for e in ev)
+            red=sum(bef(e) and e[1]==i and e[0]=='red-card' for e in ev);fo=sum(rec(e) and e[1]==i and e[0]=='foul' for e in ev)/2;su=sum(bef(e) and e[1]==i and e[0]=='substitution' for e in ev)
             row.append(dict(b=base,S=S,T=T,r=r,co=co,rc=rc,red=red,fo=fo,su=su,L=L[i],done=done,y=s[i]-g[i],g=g[i]))
         R.append((d['date'],h,t,row))
 print('files',seen,'used',nm,'goal mismatch',nog)
