@@ -1,6 +1,6 @@
 // (2) run the page's own in-play model on them (paths are relative to the scratch folder); (3) siqnal_yoxla.py scores the signals
 import{readFileSync,writeFileSync}from'node:fs';import{isMainThread,Worker,workerData,parentPort}from'node:worker_threads';
-const src=readFileSync('index.html','utf8'),a=src.indexOf('const HZ='),b=src.indexOf('function style(');
+const src=readFileSync('model.js','utf8'),a=src.indexOf('const HZ='),b=src.indexOf('function style(');
 const{rate}=new Function('let PRE;'+src.slice(a,b)+';return{rate}')();
 if(isMainThread){
  const D=JSON.parse(readFileSync('sig.json')),R=[];let k=4;for(let i=0;i<4;i++)new Worker(new URL(import.meta.url),{workerData:i}).on('message',x=>{R.push(...x);if(!--k){writeFileSync('sig.out.json',JSON.stringify(R));console.log('rows',R.length)}})

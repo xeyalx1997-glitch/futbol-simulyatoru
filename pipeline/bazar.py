@@ -10,7 +10,7 @@ import numpy as np
 from model import NEW,SAME,CTRY,TIER
 SINCE=dt.date(2026,7,1);Q=dict(ks=.225,kt=.2,k0=.4,tau=5.4,km=.005,kh=.02,gd=.013,gt=.006,sd=.012,st=.008,step=.5,keep=.65,kto=.8,reg=.85,kth=.008,new=-.2,nto=-.055)
 # ---- score table: independent Poisson goals, corrected for how real scores differ from them (fewer wins by two and more, more draws).
-# u and v are the average goals of the finished table, so they agree with real averages. The page has the same table (mat in index.html)
+# u and v are the average goals of the finished table, so they agree with real averages. The page has the same table (mat in model.js)
 K=np.arange(11);LF=np.array([math.lgamma(i+1) for i in K]);I,J=np.indices((11,11));AD,SU=abs(I-J),I+J
 W=np.exp(-.12*(AD>=2)-.045*np.maximum(AD-2,0)-.05*(SU<=1)+.07*(AD==0)-.05*np.maximum(SU-4,0))
 def raw(x,y):
@@ -86,7 +86,7 @@ def league(r,T,L,q=Q):
 # from the prices of matches between its clubs and foreign or lower-league ones. g: how much of the difference in strength counts in each kind of
 # cup and the home edge added there; h: the share of the home side's league home edge (x: the same for clubs outside our leagues); o, m, mm:
 # openness, goals level, fewer goals in uneven matches; n: edge on neutral ground, and of a side that plays its European home matches abroad;
-# rv: share of the home edge the away side has in its own country; mf: more goals in friendlies. The page uses the same numbers (cup in index.html)
+# rv: share of the home edge the away side has in its own country; mf: more goals in friendlies. The page uses the same numbers (cup in model.js)
 CUP=dict(g=dict(u=[.99,.09],s=[.98,.02],d=[.83,.02],a=[.87,.17],f=[.54,-.04]),h=.9,x=.28,o=.91,m=.54,mm=-.03,n=[.01,.2],rv=.5,mf=.19)
 KC=dict(kl=.0265,kl0=.3,tl=20,ks=.21,kt=.15,kg=.016,xs=.36,xs0=.25,tx=16,xt=.1,new=-1.4,gd=.006,gt=.004)
 GAP0={'E0':0.,'SP1':-.22,'D1':-.27,'I1':-.35,'F1':-.51,'E1':-.8,'E2':-1.2,'E3':-1.55,'EC':-1.9,'SC0':-1.4,'SC1':-2.1,'SC2':-2.7,'SC3':-3.1,'D2':-.9,'I2':-.9,'SP2':-.9,'F2':-.9}

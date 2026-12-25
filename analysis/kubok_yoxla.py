@@ -89,4 +89,6 @@ for nm,z0 in(('cup',cl),('nat',nat)):
     for k,v in e.items():print('   ',k,'said/came',' '.join(f'{x[3]*100:.0f}/{x[4]*100:.0f} ({x[2]})' for x in v['rel']))
 for k,o in HIST.items():print(k,{b:' '.join(f'{x[1]}/{x[2]}({x[0]})' for x in v) for b,v in o.items()})
 print("sual.js HIST: "+",".join(f"{nm}{t}:{{"+",".join(f"{b}:[{','.join(str(x[2]) for x in v)}]" for b,v in HIST[nm+" "+k].items())+"}" for nm in("cup","nat") for t,k in(("od","odds"),("ow","own"))))
+if os.environ.get('SECIM'):
+    import secim;fin=np.where(has[:,None,None],TB['odds'],TB['own']);secim.save(os.environ['SECIM'],cup_own=(TB['own'][cl],H[cl],A[cl]),cup_final=(fin[cl],H[cl],A[cl]),nat_own=(TB['own'][nat],H[nat],A[nat]),nat_final=(fin[nat],H[nat],A[nat]))
 if len(sys.argv)>5:json.dump(ev,open(sys.argv[5],'w'))

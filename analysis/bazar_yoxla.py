@@ -53,5 +53,6 @@ for nm,M in TB.items():
         k=np.where(v&(day==d))[0]
         if len(k)>3:ra.append(nl[g.choice(k,4,False)].all());su.append(nl[k[np.argsort(-P2[k])][:4]].all())
     print(f'     four of a day, {len(ra)} days: random four all came {np.mean(ra)*100:.1f}%, the surest four {np.mean(su)*100:.1f}%')
+if os.environ.get('SECIM'):import secim;secim.save(os.environ['SECIM'],league_own=(TB['own'],H,A),league_final=(TB['odds'],H,A))
 if os.environ.get('NPZ'):np.savez(os.environ['NPZ'],k=np.array(['|'.join((R[i][0].isoformat(),R[i][1],R[i][2],R[i][3])) for i in ix]),H=H,A=A,**{q+'3':wdl(M) for q,M in TB.items()},**{q+'25':over(M) for q,M in TB.items()})
 o=ev['own'];o.update(relo=ev['odds']['rel'],home=r3((y==0).mean()),modacc=o['acc'],bookacc=ev['odds']['acc'],oddacc=ev['odds']['acc'],s3o=ev['odds']['s3'],mko=ev['odds']['mk'],strong=dict(odds=ev['odds']['strong'],own=o['strong']),five=[o['five'][0],o['five'][1],ev['odds']['five'][1]],nl=[ev['odds']['nl'],o['nl']]);json.dump(o,open(os.environ.get('OUT','/dev/null'),'w'),separators=(',',':'));print(json.dumps(o))

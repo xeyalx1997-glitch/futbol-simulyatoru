@@ -1,12 +1,18 @@
-# Min oyun simulyatoru
+# Min oyun
 
-Futbol oyununu 1000 dəfə oynadıb nəticə ehtimallarını göstərən sayt. Oyun zamanı hesab, vərəqə, əvəzetmə və zərbələr avtomatik gəlir, faizlər dəyişir.
+Futbol oyunlarının ehtimalını göstərən sayt: https://xeyalx1997-glitch.github.io/futbol-simulyatoru/
 
-- `index.html`, `live.js`: sayt və canlı məlumat modulu
+Üç səhifə var. Proqnozlar: yuxarıda ehtimal seçilir (50, 65, 80, 90%+), aşağıda həmin faizə çatan oyunlar çıxır. Canlı: növbəti qolu kimin vuracağı, hesab və zərbələr özü yenilənir. Nəticələr: deyilənlərin neçəsi gəlib. Hər oyunun öz səhifəsi var.
+
+- `index.html`: səhifənin quruluşu və görünüşü, `font/`: şriftlər
+- `model.js`: bütün faizlərin hesabı, ekrana heç nə yazmır
+- `live.js`: canlı hesabların oxunması (ESPN, SportScore)
+- `app.js`: səhifələr və qrafiklər, `sual.js`: yazılan sualın cavabı
+- `hucum.js`: hücumların hansı tərəfdən gəldiyi
 - `meta.json`, `teams.json`, `fixtures.json`, `h2h.json`: hər səhər `.github/workflows/yenile.yml` ilə yenilənən məlumat
 - `pipeline/`: məlumatı yığan və modeli hesablayan kod
 
-Canlı model hər dəqiqənin qol ehtimalını vaxta, hesaba, qırmızı vərəqəyə, zərbələrin sayına və yerinə görə hesablayır. 8.926 oyunda qurulub, 1.902 yeni oyunda yoxlanıb, sonra hamısı ilə tamamlanıb. Səhifədəki canlı rəqəmlər `analysis/canli_reqem.mjs` ilə çıxarılıb. Yoxlama kodu `analysis/` qovluğundadır (bir dəfəlik tədqiqat skriptləri, sayt onlardan asılı deyil).
+Canlı model hər dəqiqənin qol ehtimalını vaxta, hesaba, qırmızı vərəqəyə, zərbələrin sayına və yerinə görə hesablayır. 8.926 oyunda qurulub, 1.902 yeni oyunda yoxlanıb, sonra hamısı ilə tamamlanıb. Səhifədəki canlı rəqəmlər `analysis/canli_reqem.mjs`, "100 proqnozdan neçəsi gəlib" rəqəmləri `analysis/secim.py` ilə çıxarılıb. Yoxlama kodu `analysis/` qovluğundadır (bir dəfəlik tədqiqat skriptləri, sayt onlardan asılı deyil).
 
 - `book.json`, `log.json`: hər saat `proqnoz.yml` ilə yenilənən əmsallar və oyundan əvvəl yazılan proqnozlar (`scripts/log.mjs`)
 - `bazar.json`: komandaların gücü, bukmekerlərin keçmiş əmsallarından hər səhər hesablanır (`pipeline/bazar.py`). Əmsalı hələ çıxmamış oyunların faizi bundan gəlir, yoxlama: `analysis/bazar_yoxla.py`, `analysis/arasdirma.md`
