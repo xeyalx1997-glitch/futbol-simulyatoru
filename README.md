@@ -10,6 +10,7 @@ Canlı model hər dəqiqənin qol ehtimalını vaxta, hesaba, qırmızı vərəq
 
 - `book.json`, `log.json`: hər saat `proqnoz.yml` ilə yenilənən əmsallar və oyundan əvvəl yazılan proqnozlar (`scripts/log.mjs`)
 - `bazar.json`: komandaların gücü, bukmekerlərin keçmiş əmsallarından hər səhər hesablanır (`pipeline/bazar.py`). Əmsalı hələ çıxmamış oyunların faizi bundan gəlir, yoxlama: `analysis/bazar_yoxla.py`, `analysis/arasdirma.md`
+- `kubok.json`: bu mövsümün kubok və milli komanda oyunları, əmsalları ilə (`pipeline/kubok.py`, hər səhər). Kubok faizi də `bazar.json`-dan gəlir, qarşıdakı 40 günün kubok təqvimi `fixtures.json`-a yazılır. Yoxlama: `analysis/kubok_yoxla.py`. Turnirlərin və komandaların ESPN nömrələri `espn.json`-dadır
 - `yeni.json`: dünya üzrə nəticələrdən hesablanan model (`pipeline/yeni.py`). Əmsal tarixçəsi olmayan klublarda birinci modellə birləşdirilir (`analysis/muqayise.md`)
 - `misli.json`, `misli-teams.json`: Misli.az əmsalları, yalnız göstərilir (`scripts/misli.mjs`)
 - `xi.json`, `xi-history.json`: komandaların son 10 liqa oyunundakı start heyətləri (`scripts/xi.mjs`)

@@ -1,3 +1,48 @@
+# Kuboklar və milli komandalar (25.12.2026)
+
+Avropa kubokları, ölkə kubokları və milli komandalar da əmsal reytinqinə keçirildi (`pipeline/kubok.py`, `pipeline/bazar.py`). Əvvəl klublar yalnız Elo ilə, milli komandalar yalnız nəticələrlə müqayisə olunurdu, milli komandaların əmsalı isə heç işlədilmirdi.
+
+Necə işləyir:
+
+- Hər liqanın o birilərdən nə qədər güclü olduğu (`g` cədvəli) kubok oyunlarına verilən əmsallardan öyrənilir.
+- Güc fərqi hər kubokda eyni qədər işləmir: Avropa kuboklarında 99%, eyni liqanın klubları arasında 98%, ölkə kubokunda 83% (yəqin ki, böyük klublar orada tez-tez ehtiyat oyunçularla çıxır), yoldaşlıq oyununda 54%.
+- Oyunun yeri stadionun ölkəsindən tapılır: ev, neytral meydan, "ev sahibi" başqa ölkədə, qonağın ölkəsi.
+- Bizim liqalardan olmayan 111 klub (məsələn, Qarabağ, Sabah) kubokdakı əmsallarından reytinq alır.
+- Oyunun öz əmsalı erkən çıxanda bizim hesab da pay alır, oyuna yaxınlaşdıqca bu pay sıfıra enir. Açılış əmsalında log-itki: kubok 0,9607 → 0,9535, milli komanda 0,8422 → 0,8272.
+
+2019-cu ildən 21.041 oyun yığılıb, 12.006-sının əmsalı var. Ayarlar klublarda iyul 2023-dən, milli komandalarda yanvar 2024-dən əvvəlki oyunlarda seçilib, cədvəldəkilər ondan sonrakılardır. "Yeni" hər oyundan 8 gün əvvəl məlum olanlarla hesablanıb. Rəqəmlər `analysis/kubok_yoxla.py` ilə təkrar çıxarılır.
+
+| Düz tapma (log-itki) | Oyun | Köhnə | Yeni, 8 gün əvvəl | Yeni, əmsal çıxandan sonra |
+|---|---|---|---|---|
+| Fərqli liqaların klubları, Elo-su olan | 1.549 | 52,9% (0,9890) | 57,1% (0,9354) | 58,4% (0,9215) |
+| onlardan Çempionlar, Avropa, Konfrans Liqası | 867 | 55,0% (0,9725) | 55,6% (0,9593) | 56,9% (0,9481) |
+| onlardan ölkə kubokları | 535 | 49,7% (1,0159) | 60,9% (0,8817) | 62,1% (0,8609) |
+| Eyni liqanın iki klubu | 866 | 48,8% (1,0154) | 49,0% (1,0088) | 50,1% (0,9937) |
+| Elo-su olmayan klub | 1.260 | proqnoz yox idi | 55,9% (0,9536) | 56,7% (0,9395) |
+| Bizim liqalardan olmayan klub | 1.030 | proqnoz yox idi | 56,9% (0,9261) | 58,7% (0,9076) |
+| Milli komandalar, əmsalı olan | 2.316 | 60,5% (0,8538) | 61,7% (0,8438) | 61,7% (0,8238) |
+| onlardan neytral meydanda | 724 | 56,2% (0,9061) | 58,4% (0,8881) | 57,6% (0,8755) |
+| Milli komandalar, əmsalı olmayan | 713 | 58,9% (0,8907) | 57,4% (0,8927) | |
+
+| Deyilən → gələn | Köhnə | Yeni, 8 gün əvvəl | Yeni, əmsalla |
+|---|---|---|---|
+| Kubok, fərqli liqalar, 65%+ qalib | 292 oyun, 74,6 → 72,9 | 363 oyun, 75,3 → 79,1 | 384 oyun, 76,0 → 79,2 |
+| Kubok, fərqli liqalar, 80%+ uduzmur | 629 oyun, 87,0 → 82,5 | 705 oyun, 87,3 → 85,8 | 733 oyun, 87,6 → 86,2 |
+| Milli komanda, 65%+ qalib | 879 oyun, 78,9 → 79,5 | 875 oyun, 78,2 → 80,2 | 899 oyun, 79,5 → 82,3 |
+| Milli komanda, 80%+ uduzmur | 1.409 oyun, 90,0 → 91,4 | 1.472 oyun, 90,0 → 92,1 | 1.501 oyun, 90,1 → 91,9 |
+
+Köhnə sayt klub kubokunda oyunun əmsalı çıxandan sonra onu işlədirdi, ona görə orada xeyir əsasən əmsaldan əvvəlki günlərdədir. Əmsalı olmayan milli komandalarda (kiçik ölkələr) xeyir yoxdur, fərq təsadüf qədərdir.
+
+Tapılan və düzəldilən səhvlər:
+
+- Qadın komandalarının oyunları kişi klubu kimi göstərilirdi (ad eynidir). İndi turnirin və komandanın nömrəsinə baxılır.
+- Eyni liqanın iki klubu kubokda oynayanda əmsalı liqa oyununun üstünə yazılırdı: 26 dekabr Fulham – Brighton 9 yanvar kubok oyununun əmsalı ilə hesablanırdı. İndi ayrıca saxlanılır.
+- Kubok oyununda Misli əmsalı görünmürdü.
+
+Xeyri olmayan: liqa oyunlarının gücünü kubok oyunlarından da öyrənmək (42.155 oyun, 16 əsas liqada log-itki 0,0002 ± 0,0002, 5 böyük liqada 0,0000 ± 0,0004). Ona görə liqa faizləri olduğu kimi qalıb, kubok üçün ayrıca güc saxlanılır.
+
+Mənbələr: ESPN (nəticələr, əmsallar, stadionlar), football-data.co.uk, International football results.
+
 # Faiz necə dəqiqləşdi? (25.12.2026)
 
 Məqsəd: əsas liqalarda daha düzgün faiz. Hər fikir əvvəl keçmiş oyunlarda ölçülüb, sayta yalnız xeyir verən qatılıb. Rəqəmlər `python3 analysis/bazar_yoxla.py QOVLUQ` və `node analysis/canli_reqem.mjs live.json` ilə təkrar çıxarıla bilər.

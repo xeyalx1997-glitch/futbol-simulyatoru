@@ -33,11 +33,16 @@ jobs:
           python3 yeni.py ~/natice2 "$RUNNER_TEMP/yeni.json" "$RUNNER_TEMP/dunya-model.json"
           cp "$RUNNER_TEMP/yeni.json" "$GITHUB_WORKSPACE/yeni.json"
           [ ! -f "$RUNNER_TEMP/dunya-model.json" ] || cp "$RUNNER_TEMP/dunya-model.json" "$GITHUB_WORKSPACE/dunya-model.json"
+      - name: Kubok və milli komanda oyunlarını yığ
+        continue-on-error: true
+        run: |
+          cd "$RUNNER_TEMP/w"
+          python3 kubok.py "$GITHUB_WORKSPACE/kubok.json" "$GITHUB_WORKSPACE/espn.json" "$GITHUB_WORKSPACE/fixtures.json"
       - name: Əmsal reytinqini təzələ
         continue-on-error: true
         run: |
           cd "$RUNNER_TEMP/w"
-          python3 bazar.py bazar-start.json "$RUNNER_TEMP/bazar.json" "$GITHUB_WORKSPACE/log.json"
+          python3 bazar.py bazar-start.json "$RUNNER_TEMP/bazar.json" "$GITHUB_WORKSPACE/log.json" "$GITHUB_WORKSPACE/kubok.json" "$GITHUB_WORKSPACE/espn.json"
           cp "$RUNNER_TEMP/bazar.json" "$GITHUB_WORKSPACE/bazar.json"
       - name: Son start heyətlərini yığ
         continue-on-error: true
@@ -46,5 +51,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add bazar.json yeni.json dunya-model.json meta.json teams.json fixtures.json h2h.json xi.json xi-history.json hucum.json hucum-history.json
+          git add bazar.json kubok.json yeni.json dunya-model.json meta.json teams.json fixtures.json h2h.json xi.json xi-history.json hucum.json hucum-history.json
           git diff --cached --quiet || { git commit -m "Məlumat yeniləndi"; git pull --rebase; git push; }

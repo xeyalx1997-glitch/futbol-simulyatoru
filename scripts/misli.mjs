@@ -12,9 +12,9 @@ const prob=o=>{const i=o.map(x=>1/x),t=i[0]+i[1]+i[2];return i.map(x=>x/t)};
 export async function misli(games){const D=(await get())?.data?.e;if(!D?.length)throw Error('empty list');
  const ids=existsSync('misli-teams.json')?JSON.parse(readFileSync('misli-teams.json','utf8')):{},out={},weak=[];
  const E=D.map(e=>{const g=(t,s,ov)=>{const m=e.m.find(m=>m.t===t&&m.st===s&&(ov==null||+m.ov===ov));return m&&[...m.o].sort((a,b)=>a.on-b.on).map(o=>o.od)};return{h:e.ph,a:e.pa,hi:e.phi,ai:e.pai,d:e.d,o:g(1,1),dc:g(2,92),au:g(2,785,2.5),kv:g(2,89)}}).filter(e=>e.o?.length===3);
- const C=[];for(const g of games)for(const e of E){if(Math.abs(e.d-Date.parse(g.d))>6e5)continue;const H=g.l+'/'+g.h,A=g.l+'/'+g.a,kh=ids[e.hi],ka=ids[e.ai];if(kh&&kh!==H||ka&&ka!==A)continue;
+ const C=[];for(const g of games)for(const e of E){if(Math.abs(e.d-Date.parse(g.d))>6e5)continue;const[H,A]=g.tk.replace(/#$/,'').split('|'),kh=ids[e.hi],ka=ids[e.ai];if(kh&&kh!==H||ka&&ka!==A)continue;
   const n=[kh?1:like(e.h,[g.h,g.n[0]]),ka?1:like(e.a,[g.a,g.n[1]])],q=prob(e.o),dist=Math.max(...q.map((x,i)=>Math.abs(x-g.w[i])));C.push({g,e,H,A,n,dist,s:n[0]+n[1]-2*dist})}
  C.sort((x,y)=>y.s-x.s);const used=new Set;for(const c of C){if(used.has(c.g.id)||used.has(c.e))continue;const lo=Math.min(...c.n),ok=lo>=.5&&c.n[0]+c.n[1]>=1.25&&c.dist<.2;if(!ok){if(c.s>.7)weak.push(`${c.H} - ${c.A} ? ${c.e.h} - ${c.e.a} ${c.n.map(x=>x.toFixed(2))} ${c.dist.toFixed(2)}`);continue}
-  used.add(c.g.id);used.add(c.e);if(c.dist<.12&&lo>=.6){ids[c.e.hi]=c.H;ids[c.e.ai]=c.A}out[c.H+'|'+c.A]={d:c.g.d,o:c.e.o,dc:c.e.dc,au:c.e.au,kv:c.e.kv,n:[c.e.h,c.e.a]}}
+  used.add(c.g.id);used.add(c.e);if(c.dist<.12&&lo>=.6){ids[c.e.hi]=c.H;ids[c.e.ai]=c.A}out[c.g.tk]={d:c.g.d,o:c.e.o,dc:c.e.dc,au:c.e.au,kv:c.e.kv,n:[c.e.h,c.e.a]}}
  writeFileSync('misli-teams.json',JSON.stringify(ids));writeFileSync('misli.json',JSON.stringify({at:new Date().toISOString(),m:out}));
  return{list:E.length,paired:Object.keys(out).length,out,weak,left:E.filter(e=>!used.has(e))}}

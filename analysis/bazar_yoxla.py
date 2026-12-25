@@ -1,11 +1,12 @@
 # Every past-record figure on the page for the rating from bookmakers' prices (pipeline/bazar.py) and for the score table, 38 leagues.
-# Usage: python3 analysis/bazar_yoxla.py DIR   DIR: football-data.co.uk files E0_1920.csv ... E0_2627.csv, ARG.csv ...
+# Usage: python3 analysis/bazar_yoxla.py DIR [TARIX.json]   DIR: football-data.co.uk files E0_1920.csv ... E0_2627.csv, ARG.csv ...
+#   TARIX: past cup matches (python3 pipeline/kubok.py --tarix 2019 2026 TARIX.json espn.json), the clubs' strength learns from them too, as on the site
 # A match is forecast only from what was known 8 days earlier ("own": its prices are not out yet) or from its closing prices ("odds").
 # Tuned on matches before July 2023; everything printed here is from July 2023 on.
 import sys,os,glob,json,datetime as dt;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','pipeline'))
 import numpy as np;from bazar import *
 GAP=int(os.environ.get('GAP',8));FROM=dt.date(2023,7,1);R=sorted(rows(sorted(glob.glob(sys.argv[1]+'/*.csv')),dt.date(1990,1,1)),key=lambda r:(r[0],r[1],r[2]))
-T,G={},{};F=[];p=0;q=Q
+T,G,Z={},{},{};F=[];p=u=0;q=Q;ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');K_=sorted((k for k in cups(json.load(open(sys.argv[2])),json.load(open(ROOT+'/espn.json'))) if k[1] not in 'np'),key=lambda k:k[:4]) if len(sys.argv)>2 else []
 def side(k,l,d):
     s=T.get(k)
     if s is None:return q['new'],q['nto'],0.
@@ -17,7 +18,9 @@ for i,r in enumerate(R):
     if i==0 or r[0]!=R[i-1][0]:
         j=p
         while j<i and (r[0]-R[j][0]).days>=GAP:j+=1
-        run(R[p:j],T,G);p=j
+        w=u
+        while w<len(K_) and (r[0]-K_[w][0]).days>=GAP:w+=1
+        run(R[p:j],T,G,K_[u:w],Z,{});p,u=j,w
     if r[0]<FROM or r[8] is None:continue
     m,h=G[r[1]][:2];c=CTRY.get(r[1],r[1])+'/';x,z=side(c+r[2],r[1],r[0]),side(c+r[3],r[1],r[0]);s=h+x[2]+x[0]-z[0];t=m+x[1]+z[1];F.append((i,math.exp((t+s)/2),math.exp((t-s)/2)))
 ix=np.array([f[0] for f in F]);n=len(ix);H,A=(np.array([R[i][k] for i in ix],int) for k in(4,5));y=np.where(H>A,0,np.where(H==A,1,2));lg=np.array([R[i][1] for i in ix]);day=np.array([R[i][0].toordinal() for i in ix])
