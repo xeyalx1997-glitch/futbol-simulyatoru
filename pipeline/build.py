@@ -5,7 +5,16 @@ lastd={}
 for x in base:lastd[x['Division']]=max(lastd.get(x['Division'],''),x['MatchDate'])
 elo={}
 R=load();out,T,L=run(R)
-pv=dict(P);pv['kh']=0;_,TV,LV=run(R,pv,True)
+pv=dict(P);pv['kh']=0;ov,TV,LV=run(R,pv,True)
+# goals rise and fall in all leagues together (autumn 2026: 2.99 a game, a year before 2.70): real against said goals of the last
+# weeks, half-life 60 days. One number for all leagues; done league by league it only adds noise (analysis/arasdirma.md)
+def level(o):
+    a=b=1000.
+    for r,q in zip(R,o):
+        w=.5**((dt.date.today()-r[0]).days/60)
+        if w>.001:a+=w*(r[4]+r[5]);b+=w*(q[0]+q[1])
+    return math.log(a/b)
+GA,GV=level(out),level(ov);print('goal level now x%.3f x%.3f'%(math.exp(GA),math.exp(GV)))
 EV=SET['ev']
 HH={}
 for r,q in zip(R,out):HH.setdefault((CTRY.get(r[1],r[1]),r[2],r[3]),[]).append((r[0].isoformat(),r[4],r[5],(r[4]-r[5])-(q[0]-q[1])))
@@ -162,7 +171,7 @@ for lg in cur:
             l=HH.get((CTRY.get(lg,lg),h,a))
             if l:HR.append([lg,h,a,r3(sum(x[3] for x in l[-5:])/(len(l[-5:])+3)),[list(x[:3]) for x in l[-3:]]])
 dump('h2h.json',HR);print('h2h',len(HR),os.path.getsize('site/h2h.json'))
-meta=dict(leagues={l:dict(mu=[r3(L[l][0]),r3(L[l][1])],last=last[l]) for l in seen},b=[round(v,4) for v in fit['b']],rho=fit['rho'],elo=[round(float(v),4) for v in b],intl=dict(mu=IP[1],ha=IP[2],rho=-.05,last=max(r[0] for r in I).isoformat(),n=int(m.sum()),acc=float(hit.mean()),rel=irel),euro=euro,total=len(R),ev=EV,vl={l:[r3(LV[l][0]),r3(LV[l][1])] for l in seen},src=src)
+meta=dict(leagues={l:dict(mu=[r3(L[l][0]+GA),r3(L[l][1]+GA)],last=last[l]) for l in seen},b=[round(v,4) for v in fit['b']],rho=fit['rho'],elo=[round(float(v),4) for v in b],intl=dict(mu=IP[1],ha=IP[2],rho=-.05,last=max(r[0] for r in I).isoformat(),n=int(m.sum()),acc=float(hit.mean()),rel=irel),euro=euro,total=len(R),ev=EV,vl={l:[r3(LV[l][0]+GV),r3(LV[l][1]+GV)] for l in seen},src=src)
 json.dump(meta,open('site/meta.json','w'),indent=0);print(len(teams),len(nat),len(fix),{l:last[l] for l in seen});print(os.path.getsize('site/teams.json'))
 
 # safety: refuse to hand over a broken build

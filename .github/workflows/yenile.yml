@@ -18,9 +18,9 @@ jobs:
       - run: pip install numpy scipy
       - uses: actions/cache@v4
         with:
-          path: ~/natice
-          key: natice-${{ github.run_id }}
-          restore-keys: natice-
+          path: ~/natice2
+          key: natice2-${{ github.run_id }}
+          restore-keys: natice2-
       - name: Nəticələri və təqvimi yığ
         run: |
           cp -r pipeline "$RUNNER_TEMP/w"
@@ -30,7 +30,7 @@ jobs:
         continue-on-error: true
         run: |
           cd "$RUNNER_TEMP/w"
-          python3 yeni.py ~/natice "$RUNNER_TEMP/yeni.json" "$RUNNER_TEMP/dunya-model.json"
+          python3 yeni.py ~/natice2 "$RUNNER_TEMP/yeni.json" "$RUNNER_TEMP/dunya-model.json"
           cp "$RUNNER_TEMP/yeni.json" "$GITHUB_WORKSPACE/yeni.json"
           [ ! -f "$RUNNER_TEMP/dunya-model.json" ] || cp "$RUNNER_TEMP/dunya-model.json" "$GITHUB_WORKSPACE/dunya-model.json"
       - name: Son start heyətlərini yığ

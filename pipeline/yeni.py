@@ -2,15 +2,17 @@
 #   python3 yeni.py CACHE_DIR OUT.json [WORLD.json]
 # Results are kept one small file per day in CACHE_DIR; only missing and recent days are downloaded.
 # Goals ~ Poisson: league level + home advantage + attack(team) - defence(opponent). A team is shrunk to its league's level,
-# leagues are linked by cup games, newer games weigh more (half-life 150 days). Walk-forward test: analysis/muqayise.md
-import sys,os,re,json,collections,subprocess,datetime as dt,concurrent.futures as cf
+# leagues are linked by cup games, newer games weigh more (half-life 150 days). How strong a team is (attack+defence) is learned
+# faster than whether its games have many goals (attack-defence), because a few high-scoring games say little about the next one.
+# A competition is known by its ids, never by its name: "Premier Lig" is the name of 29 countries' leagues.
+# Walk-forward tests: analysis/muqayise.md, analysis/arasdirma.md
+import sys,os,json,collections,subprocess,datetime as dt,concurrent.futures as cf
 import numpy as np
 from scipy.optimize import minimize
 from model import load,CTRY
-CACHE,OUT=sys.argv[1:3];DAYS=334;HALF,RT,RL=150,6.,1.5;os.makedirs(CACHE,exist_ok=True)
+CACHE,OUT=sys.argv[1:3];DAYS=334;HALF,RS,RG,RL,RK,RV=150,6.,40.,1.5,20.,60.;os.makedirs(CACHE,exist_ok=True)
 URL='https://apivx.misli.az/api/web/v1/statistics/sport/SOCCER/matches/old?fromdate=%d'
 now=dt.datetime.now(dt.timezone.utc);end=now.date()
-name=lambda n:re.sub(r'\s*(\d\d/\d\d|20\d\d)\s*$','',n or '?')
 score=lambda t:(lambda s:s.get('REGULAR',s.get('FINAL_SCORE',s.get('CURRENT'))))(t.get('scores') or {})
 def grab(k):
     d=end-dt.timedelta(days=k);f=f'{CACHE}/{d}.json'
@@ -25,7 +27,7 @@ def grab(k):
     for m in J:
         h,a=m['homeTeam'],m['awayTeam'];x,y=score(h),score(a);s=m.get('status')
         if x is None or y is None or not(s=='ENDED' or s in('FINISHED_AFTER_PENALTIES','FINISHED_AFTER_EXTRA_TIME') and 'REGULAR' in h['scores']):continue
-        o.append([m['id'],round(m['date']/864e5,3),h['id'],a['id'],x,y,name((m.get('season') or {}).get('name'))])
+        q=m.get('season') or {};o.append([m['id'],round(m['date']/864e5,3),h['id'],a['id'],x,y,q.get('id') or q.get('name') or '?',(m.get('tournament') or {}).get('id') or 0])
     json.dump(o,open(f,'w'),ensure_ascii=False,separators=(',',':'));return 0
 with cf.ThreadPoolExecutor(4) as p:bad=sum(p.map(grab,range(DAYS+1)))
 if bad>5:sys.exit(f'YENI PROBLEM {bad} days not downloaded')
@@ -36,6 +38,15 @@ for k in range(DAYS+1):
         for g in json.load(open(f)):G[g[0]]=g[1:]
 G=sorted(G.values());T0=now.timestamp()/86400
 if len(G)<60000:sys.exit(f'YENI PROBLEM only {len(G)} results')
+# one competition = all season ids and tournament ids seen together (about half of the rows have no tournament id)
+P={}
+def top(x):
+    P.setdefault(x,x)
+    while P[x]!=x:P[x]=P[P[x]];x=P[x]
+    return x
+for g in G:
+    if g[6]:P[top(f'S{g[5]}')]=top(f'T{g[6]}')
+for g in G:g[5]=top(f'S{g[5]}')
 # fit
 lg=collections.defaultdict(collections.Counter)
 for g in G:lg[g[1]][g[5]]+=1;lg[g[2]][g[5]]+=1
@@ -46,9 +57,9 @@ un=lambda p:(p[0],p[1],p[2:I[1]],p[I[1]:I[2]],p[I[2]:I[3]],p[I[3]:I[4]],p[I[4]:I
 def loss(p):
     mu,ho,A,D,S,Kc,V=un(p);d=S[tl[h]]-S[tl[a]];v=(ho+V[c])/2
     lx=np.clip(mu+Kc[c]+v+A[h]-D[a]+d,-4,2.2);ly=np.clip(mu+Kc[c]-v+A[a]-D[h]-d,-4,2.2);ex,ey=np.exp(lx),np.exp(ly);rx,ry=w*(ex-x),w*(ey-y)
-    F=(w*(ex-x*lx+ey-y*ly)).sum()+RT/2*((A**2).sum()+(D**2).sum())+RL/2*(S**2).sum()+4*(Kc**2).sum()+15*(V**2).sum()
-    b=np.bincount;g=np.zeros_like(p);g[0]=(rx+ry).sum();g[1]=(rx-ry).sum()/2;g[2:I[1]]=b(h,rx,nT)+b(a,ry,nT)+RT*A;g[I[1]:I[2]]=-b(a,rx,nT)-b(h,ry,nT)+RT*D
-    g[I[2]:I[3]]=b(tl[h],rx-ry,nL)-b(tl[a],rx-ry,nL)+RL*S;g[I[3]:I[4]]=b(c,rx+ry,nC)+8*Kc;g[I[4]:I[5]]=b(c,(rx-ry)/2,nC)+30*V;return F,g
+    F=(w*(ex-x*lx+ey-y*ly)).sum()+RS/4*((A+D)**2).sum()+RG/4*((A-D)**2).sum()+RL/2*(S**2).sum()+RK*(Kc**2).sum()+RV*(V**2).sum();q=RS/2*(A+D);z=RG/2*(A-D)
+    b=np.bincount;g=np.zeros_like(p);g[0]=(rx+ry).sum();g[1]=(rx-ry).sum()/2;g[2:I[1]]=b(h,rx,nT)+b(a,ry,nT)+q+z;g[I[1]:I[2]]=-b(a,rx,nT)-b(h,ry,nT)+q-z
+    g[I[2]:I[3]]=b(tl[h],rx-ry,nL)-b(tl[a],rx-ry,nL)+RL*S;g[I[3]:I[4]]=b(c,rx+ry,nC)+2*RK*Kc;g[I[4]:I[5]]=b(c,(rx-ry)/2,nC)+2*RV*V;return F,g
 p=np.zeros(I[5]);p[:2]=.25;mu,ho,A,D,S,Kc,V=un(minimize(loss,p,jac=True,method='L-BFGS-B',options={'maxiter':250}).x)
 n=np.bincount(h,w,nT)+np.bincount(a,w,nT)
 # pair our club names with the feed's team ids: the same club keeps meeting the same scores on the same days
@@ -78,7 +89,7 @@ for t,m in M.items():
     if n[i]>=3:s=S[tl[i]];teams[f'{now_l[t]}/{t[1]}']=[f3(A[i]+s),f3(D[i]+s)]
 if len(teams)<500 or len(leagues)<30:sys.exit(f'YENI PROBLEM teams {len(teams)} leagues {len(leagues)}')
 json.dump(dict(at=now.isoformat(timespec='seconds').replace('+00:00','Z'),n=len(G),l=leagues,t=teams),open(OUT,'w'),ensure_ascii=False,separators=(',',':'))
-print('YENI OK',len(G),'results',len(teams),'teams of',len(Q),len(leagues),'leagues')
+print('YENI OK',len(G),'results',nC,'competitions',len(teams),'teams of',len(Q),len(leagues),'leagues')
 # WORLD.json: goal rates for every match of the next 40 hours on Misli's list, also in leagues the page has no table for.
 # The betting list uses other team ids; each team's recent matches (shared match ids) tell which team it is.
 def world(out):

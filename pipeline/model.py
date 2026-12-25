@@ -10,12 +10,14 @@ def iso(s):
 def xgs(x):   # xG where published, otherwise shots on target
     a,b=f(x.get('HxG')),f(x.get('AxG'))
     return (a/.31,b/.31) if a is not None and b is not None else (x.get('HST'),x.get('AST'))
+# the sources changed the spelling of these clubs in mid-season; without this their history starts from zero under the new name
+SAME={'MGladbach':"M'gladbach",'Nottm Forest':"Nott'm Forest",'Preussen Munster':'Preußen Münster','Din. Bucuresti':'Dinamo Bucuresti','U Craiova':'Univ. Craiova','Gornik Z.':'Gornik Zabrze','Ham-Kam':'HamKam','Colon Santa FE':'Colon Santa Fe'}
 def load():
     R=[];last={}
     def add(d,lg,h,a,x,y,sh,sa,o):
         x,y=f(x),f(y)
         if x is None or y is None:return
-        o=[f(v) for v in o];R.append((dt.date.fromisoformat(d),lg,h.strip(),a.strip(),int(x),int(y),f(sh),f(sa),o if all(v and v>1 for v in o) else None))
+        o=[f(v) for v in o];h,a=h.strip(),a.strip();R.append((dt.date.fromisoformat(d),lg,SAME.get(h,h),SAME.get(a,a),int(x),int(y),f(sh),f(sa),o if all(v and v>1 for v in o) else None))
     for x in csv.DictReader(open(D+'matches.csv')):
         lg=x['Division']
         if lg in NEW.values():continue
