@@ -6,17 +6,18 @@
 # faster than whether its games have many goals (attack-defence), because a few high-scoring games say little about the next one.
 # A competition is known by its ids, never by its name: "Premier Lig" is the name of 29 countries' leagues.
 # Walk-forward tests: analysis/muqayise.md, analysis/arasdirma.md
-import sys,os,json,collections,subprocess,datetime as dt,concurrent.futures as cf
+import sys,os,json,time,collections,subprocess,datetime as dt,concurrent.futures as cf
 import numpy as np
 from scipy.optimize import minimize
 from model import load,CTRY
 CACHE,OUT=sys.argv[1:3];DAYS=334;HALF,RS,RG,RL,RK,RV=150,6.,40.,1.5,20.,60.;os.makedirs(CACHE,exist_ok=True)
 URL='https://apivx.misli.az/api/web/v1/statistics/sport/SOCCER/matches/old?fromdate=%d'
-now=dt.datetime.now(dt.timezone.utc);end=now.date()
+now=dt.datetime.now(dt.timezone.utc);end=now.date();BEG=time.time()
 score=lambda t:(lambda s:s.get('REGULAR',s.get('FINAL_SCORE',s.get('CURRENT'))))(t.get('scores') or {})
 def grab(k):
     d=end-dt.timedelta(days=k);f=f'{CACHE}/{d}.json'
     if k>4 and os.path.exists(f):return 0
+    if time.time()-BEG>480:return 1   # a slow source must not use up the whole job: what is here is kept, the next run goes on
     t=dt.datetime(d.year,d.month,d.day,tzinfo=dt.timezone.utc)
     for _ in range(3):
         r=subprocess.run(['curl','-sf','--compressed','-m','30','-H','X-Domain-Type: MISLI','-H','channel-type: WEB',URL%(t.timestamp()*1000)],capture_output=True)

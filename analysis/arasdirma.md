@@ -36,7 +36,29 @@ Mənbələr: TipsAudit (tipsaudit.com, CC BY 4.0), OddsIntel nümunəsi (CC BY-N
 | 2000–2020 illərin oyunlarını çıxarmaq | fərq yoxdur |
 | Hər liqaya ayrıca qol səviyyəsi | zərərlidir |
 | Marja çıxarmağın başqa 6 üsulu (Shin, goto_conversion və s.) | 56.775 oyunda fərq ±0,0001, saytdakı üsul ən yaxşılar sırasındadır |
+| Əmsalın hərəkəti: açılışdan bağlanışa artıb, ya düşüb | 56.719 oyunda bağlanış əmsalından artıq heç nə demir |
+| Bukmekerlərin bir-birindən fərqlənməsi | faizin düzlüyünə təsiri yoxdur |
 | Hazır GitHub modelləri (penaltyblog: Poisson, Dixon–Coles, bivariate Poisson, negative binomial, Weibull copula) | 3.195–3.744 oyunda bizdən pisdir: +0,0107…0,0119; bizimlə birləşdirəndə də xeyir yoxdur |
+
+## Liqalar faizi korlayırmı?
+
+Yox. 22 liqada (56.775 oyun, 2019–2026, bağlanış əmsalı) deyilənlə gələn arasındakı fərqlər təsadüf qədərdir. Aylar, həftənin günləri, bayram günləri (26–28 dekabr, 1–2 yanvar) də eynidir. Liqalar başqa cür fərqlənir: güclü oyunun nə qədər tez-tez çıxması ilə.
+
+| Liqa | Düz tapma | 65%+ oyunların payı | Belə deyiləndə gələn |
+|---|---|---|---|
+| Hollandiya | 55,8% | 31% | 75% |
+| Portuqaliya | 55,7% | 29% | 79% |
+| Yunanıstan | 53,7% | 29% | 79% |
+| Şotlandiya Premyer | 55,1% | 27% | 80% |
+| İngiltərə Premyer | 54,5% | 23% | 73% |
+| Almaniya | 53,4% | 23% | 74% |
+| İtaliya A | 54,9% | 22% | 74% |
+| İspaniya | 54,1% | 19% | 77% |
+| Fransa | 52,5% | 19% | 74% |
+| Belçika | 53,0% | 17% | 75% |
+| Türkiyə | 53,4% | 15% | 77% |
+| İngiltərə Çempionşip, Liqa 1, Liqa 2 | 46–50% | 3–7% | 69–73% |
+| İspaniya 2, İtaliya B, Fransa 2, Almaniya 2 | 46–47% | 3–5% | 71–82% |
 
 ## Tavan
 
