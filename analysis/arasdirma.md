@@ -64,6 +64,29 @@ Yox. 22 liqada (56.775 oyun, 2019–2026, bağlanış əmsalı) deyilənlə gəl
 
 Bütün oyunlarda bağlanış əmsalı ilə 51–54% düz tapılır, 65%+ deyiləndə 75%, 80%+ "uduzmur" deyiləndə 88% gəlir. Bundan yuxarısı təsadüfdür: 24 dekabrda gəlməyən kiçik liqa proqnozlarının dördündə də bukmekerlər eyni tərəfi favorit sayırdı. Açılış əmsalı ilə bağlanış əmsalı arasında fərq 0,0034–0,0043-dür, yəni faizə oyuna az qalmış baxmaq daha düzgündür.
 
+## Baş səhifədəki "Uduzmur, 80%+" siyahısı
+
+Ev sahibinin və ya qonağın uduzmama ehtimalı 80% və yuxarı olan oyunlar, bu gün və sonrakı 2 gün.
+
+| Yoxlama | Say | Deyilən → gələn |
+|---|---|---|
+| 22 liqa, avqust 2019 – dekabr 2026, bağlanış əmsalı (football-data.co.uk) | 17.163 oyun | 86,3 → 86,6 |
+| Eyni liqalar, avqust 2025-dən | 3.344 oyun | 86,1 → 87,1 |
+| Kiçik liqalar, iyun–oktyabr 2026 | 1.331 oyun | 86,7 → 88,2 |
+| 80–85% deyiləndə | 8.093 oyun | 82,4 → 82,1 |
+| 85–90% deyiləndə | 5.124 oyun | 87,3 → 87,8 |
+| 90%+ deyiləndə | 3.946 oyun | 93,1 → 94,2 |
+| Bir günün siyahısından təsadüfi 4 oyun bir kuponda | 1.125 gün | dördü də gəlib: 58,1% |
+| Bir günün ən yüksək faizli 4 oyunu bir kuponda | 1.125 gün | 67,9 → 71,9 |
+
+**Qazanc yoxdur.** 25.12.2026 siyahısındakı 53 oyundan 40-ına Misli 1X və ya X2 üçün 1,03–1,14 verib, 12-sinə 1,00 (yəni oynanmır), biri Misli-də olmayıb. Ehtimal × əmsal orta hesabla 0,911-dir: 100 manatdan təxminən 91 manat qayıdır, heç bir oyunda 1-dən yuxarı deyil. Səhifə bu rəqəmi hər dəfə təzə əmsallarla özü hesablayıb yazır.
+
+**Yalnız 90 dəqiqə sayılır.** Əlavə vaxta və ya penaltilərə gedən oyunun hesabı goldakikalardan götürülür. "Əlavə vaxt oldusa, 90 dəqiqə heç-heçədir" demək olmaz: goldakikaları tam olan 202 belə oyundan 12-si (cavab oyunları) 90 dəqiqədən sonra bərabər deyildi. Goldakikası olmayan kubok oyunu hesaba qatılmır.
+
+Şotlandiyanın Liqa 1 və Liqa 2 oyunları siyahıya düşmür: canlı mənbədə və Misli-də yoxdur, nəticəsini yoxlamaq olmur.
+
+Oyundan əvvəl siyahıda olan oyunlar `log.json`-da `u` ilə işarələnir (tərəf, ehtimal), nəticəsi səhifədə "Gəldi / Gəlmədi" kimi görünür.
+
 ## Sınaqda olan
 
 Oyun gedəndə dəyişən bukmeker əmsalı 25.12-dən yığılır (`yigim/`, `o` və `u`). Bir neçə yüz oyundan sonra canlı faizi dəqiqləşdirib-dəqiqləşdirmədiyi yoxlanacaq.

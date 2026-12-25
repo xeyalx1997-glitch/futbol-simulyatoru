@@ -22,4 +22,6 @@ export async function dunya(left){const M=read('dunya-model.json',{m:{}}).m,ids=
  // prices: every hour in the last three hours before kick-off, otherwise every four hours
  const due=keep.filter(x=>{const t=Date.parse(x.d)-now;return x.k&&t>-6e5&&now-(x.at||0)>(t<3*36e5?1.5e6:1.3e7)});
  for(let i=0;i<due.length;i+=4)await Promise.all(due.slice(i,i+4).map(async x=>{const M=(await get('match/?sport=football&id='+x.k))?.match?.odds?.markets||[],R=(k,f)=>(M.find(q=>q.key===k)?.rows||[]).map(r=>f.map(z=>num(r[z]))).filter(r=>r.every(v=>v)),w=R('1x2',['home','draw','away']).filter(r=>r.every(v=>v>1)),u=R('ou',['line','over','under']);if(w.length){x.o={w,u};x.at=now}}));
+ // Misli's own prices of these games, only to be shown beside our percentages
+ const P=new Map(left.map(e=>[e.d+'|'+e.h+'|'+e.a,e]));for(const x of keep){const q=M[x.id],e=q&&P.get(Date.parse(q.d)+'|'+q.n[0]+'|'+q.n[1]);if(Date.parse(x.d)>now){if(e)x.mi={o:e.o,dc:e.dc};else delete x.mi}}
  keep.sort((a,b)=>a.d.localeCompare(b.d));writeFileSync('dunya-teams.json',JSON.stringify(ids));writeFileSync('dunya.json',JSON.stringify({at:new Date().toISOString(),m:keep}));return{all:E.length,found,miss,keep,odds:keep.filter(x=>x.o&&Date.parse(x.d)>now).length}}

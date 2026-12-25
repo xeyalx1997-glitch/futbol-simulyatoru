@@ -14,12 +14,14 @@ let ok=0,settled=0,written=0;const soon=[],f=x=>+x.toFixed(4);
 for(let n=-3;n<=7;n++){let G;try{G=await p.evaluate(d=>window.MOS.scan(d),day(n));ok++}catch(e){console.log('day',n,'failed');continue}
  for(const g of G){const o=L.get(g.id),t=Date.parse(g.d);if(g.p===0&&t>now)soon.push(g);
   if(g.p===0&&t>now&&t<now+30*36e5){L.set(g.id,{id:g.id,d:g.d,l:g.l,h:g.h,a:g.a,fr:g.fr?1:0,b:g.b?1:0,x:g.lu?1:0,w:g.w.map(f),t:[g.t[0],f(g.t[1])],r:g.r.map(f),at:new Date(now).toISOString().slice(0,16)+'Z'});written++}
-  else if(g.p===4&&o&&!o.s){if(g.x)L.delete(g.id);else{o.s=g.s;settled++}}}}
+  else if(g.p===4&&o&&!o.s){if(!g.s)L.delete(g.id);else{o.s=g.s;if(g.x)o.et=1;settled++}}}}
 // replay finished matches minute by minute and note the strong live alerts they gave
-let replayed=0;for(let n=-3;n<=0;n++){const q=[...L.values()].filter(x=>x.s&&!x.sg&&!x.fr);if(!q.length)break;try{const R=await p.evaluate(([d,Q])=>window.MOS.sig(d,Q),[day(n),Object.fromEntries(q.map(x=>[x.id,x.r||null]))]);for(const id in R){L.get(id).sg=R[id];replayed++}}catch(e){console.log('signals',n,e.message.slice(0,100))}}
+let replayed=0;for(let n=-3;n<=0;n++){const q=[...L.values()].filter(x=>x.s&&!x.sg&&!x.fr&&!x.et);if(!q.length)break;try{const R=await p.evaluate(([d,Q])=>window.MOS.sig(d,Q),[day(n),Object.fromEntries(q.map(x=>[x.id,x.r||null]))]);for(const id in R){L.get(id).sg=R[id];replayed++}}catch(e){console.log('signals',n,e.message.slice(0,100))}}
 // the same for finished matches outside ESPN's list; wd marks them, they are left out of the forecast score
 let world=0,wrote=0;try{for(const x of await p.evaluate(()=>window.MOS.wscan())){const t=Date.parse(x.d);if(t>now&&t<now+30*36e5){L.set('w'+x.id,{id:'w'+x.id,wd:1,d:x.d,l:x.l,h:x.h,a:x.a,w:x.w.map(f),ow:x.ow.map(f),o:x.o,t:[x.t[0],f(x.t[1])],r:x.r.map(f),at:new Date(now).toISOString().slice(0,16)+'Z'});wrote++}}}catch(e){console.log('world forecasts',e.message.slice(0,100))}
 try{const Wl=read('dunya.json',{m:[]}).m.filter(x=>!L.get('w'+x.id)?.s&&Date.parse(x.d)<now-105*6e4&&Date.parse(x.d)>now-3*864e5),R=await p.evaluate(ids=>window.MOS.wsig(ids),Wl.map(x=>x.id));for(const x of Wl)if(R[x.id]){L.set('w'+x.id,{...(L.get('w'+x.id)||{id:'w'+x.id,wd:1,d:x.d,l:x.l,h:x.h,a:x.a}),...R[x.id]});world++}}catch(e){console.log('world signals',e.message.slice(0,100))}
+// u = [side, chance]: the match is in the front page's "does not lose" list (0 home, 1 away). Written every hour until kick-off, the last one counts
+try{const N=await p.evaluate(()=>window.MOS.nl());for(const x of L.values())if(Date.parse(x.d)>now){const k=x.wd?x.id:x.l+'|'+x.h+'|'+x.a,q=N.find(q=>q[0]===k&&Math.abs(Date.parse(q[3])-Date.parse(x.d))<864e5);if(q)x.u=[q[1],f(q[2])];else delete x.u}console.log('no-loss list',N.length,'saved',[...L.values()].filter(x=>x.u&&!x.s).length)}catch(e){console.log('no-loss list',e.message.slice(0,100))}
 const book=await p.evaluate(()=>window.MOS.BK);await b.close();srv.close();
 if(!ok){console.log('RESULT FAILED: feed not reachable');process.exit(1)}
 for(const k in book)if(Date.parse(book[k].d)<now-864e5)delete book[k];
