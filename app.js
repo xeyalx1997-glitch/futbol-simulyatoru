@@ -31,6 +31,12 @@ const games=()=>A.games?.()||[],misli=m=>m.W?A.wmi(m.g.W):A.mi(m.H,m.A,m.l),tabl
 /* chances of a match before kick-off, worked out again only when its rates change */
 const CH=new Map,before=m=>{const r=m.W?m.g.PR:A.rates(m);if(!r)return null;const k=r.join();let c=CH.get(m.id);if(c?.k!==k)CH.set(m.id,c={k,P:table(r)});return c.P};
 function byId(id){const g=games().find(g=>ofGame(g).id===id);if(g)return ofGame(g);if(/^w\d+$/.test(id)){const z=A.world?.(id);return z?ofGame(z):null}const[l,a,b]=id.split('~'),H=b&&A.ref(l,a),B=b&&A.ref(l,b);return H&&B&&H!==B&&(l!=='EUR'||H.k&&B.k)?ofPair(l,H,B,A.row(l,H,B)):null}
+/* how the chance has moved since the first forecast with prices (log.json, f). Told from 5 points on: in 56,748 past matches the late chance was the right one
+   (favourite up 5+: won 59 of 100, down 5+: 44, both had stood at 51). The move is already inside the percentage, nothing is added for it */
+const F0=new Map,first=m=>{const x=F0.get(m.W?m.id:[m.l,m.H?.t,m.A?.t].join('|'));if(!x||Math.abs(Date.parse(x.d)-Date.parse(m.d))>432e5)return null;const[a,d,b,o]=x.f;return{1:a,x:d,2:b,'1x':a+d,x2:d+b,12:a+b,'o2.5':o,'u2.5':1-o}};
+const moved=(m,P,q)=>{const v=first(m)?.[q],d=v==null?0:per(P[q])-per(v);return Math.abs(d)>=5?{d,v}:null},arrow=z=>z?`<small class="${z.d>0?'up':'dn'}">${z.d>0?'▲ Qalxıb':'▼ Düşüb'}, əvvəl ${pct(z.v)} idi</small>`:'';
+/* a 2.5 goals forecast under 60% came true little more often than a tossed coin */
+const coin=(q,p)=>/^[ou]2\.5$/.test(q)&&per(p)>=50&&per(p)<60?'Keç, yazı-tura kimidir':'';
 /* every match still to start. Left out: friendlies of clubs, leagues whose results have stopped coming, small leagues without any price, and the two
    lowest Scottish leagues, whose results neither the live feed nor Misli has, so nobody could say here what became of the forecast */
 const skip=l=>/^SC[23]$/.test(l)||A.old(l);
@@ -41,7 +47,7 @@ function coming(end){const now=Date.now(),out=[],seen=new Set,add=m=>{if(seen.ha
 let ver=0,LS={};const list=far=>{const k=ver+'|'+(Date.now()/6e4|0);if(LS.k!==k)LS={k};return LS[far?1:0]??=coming(far?1/0:Date.now()+14*864e5)};
 /* ---- page 1: forecasts ---- */
 let day=null,lim=20,clim=20;const BIG=/^(E0|SP1|I1|D1|F1)$/,inL=m=>!U.l||(U.l==='5'?BIG.test(m.l):U.l==='W'?!!m.W:m.l===U.l);
-const card=({m,q},full)=>`<a class="c" href="${href(m)}"><p class="ct"><b>${full?dayName(m.t)+', ':''}${m.tq?'vaxtı bəlli deyil':hm(m.t)}</b><span>${E(m.ln)}</span></p><h3>${E(m.n.join(' – '))}</h3><ul class="pk">${q.map(k=>{const v=A.priced(m.mi,k);return`<li><span>${E(A.label(k,m.n))}${v?`<small>Misli ${od(v)}</small>`:''}</span>${badge(m.P[k])}</li>`}).join('')}</ul></a>`;
+const card=({m,q},full)=>`<a class="c" href="${href(m)}"><p class="ct"><b>${full?dayName(m.t)+', ':''}${m.tq?'vaxtı bəlli deyil':hm(m.t)}</b><span>${E(m.ln)}</span></p><h3>${E(m.n.join(' – '))}</h3><ul class="pk">${q.map(k=>{const v=A.priced(m.mi,k);return`<li><span>${E(A.label(k,m.n))}${v?`<small>Misli ${od(v)}</small>`:''}${arrow(moved(m,m.P,k))}${coin(k,m.P[k])?`<small>${coin(k,m.P[k])}</small>`:''}</span>${badge(m.P[k])}</li>`}).join('')}</ul></a>`;
 function pageP(){const N=list().filter(inL),has=(m,t)=>A.picks(m.P,U.k,t).length>0,ds=[...new Set(N.map(m=>d0(m.t)))].sort((a,b)=>a-b),cnt=new Map(ds.map(d=>[d,N.filter(m=>d0(m.t)===d&&has(m,U.t)).length]));
  if(day!=='all'&&!ds.includes(day))day=null;const d=day??ds.find(d=>cnt.get(d))??ds[0]??'all',Q=d==='all'?list(1).filter(inL):N.filter(m=>d0(m.t)===d),i=TH.indexOf(U.t),r=A.REC[U.k][i];
  put($('p1'),tiles(TH.map(t=>[t,num(Q.filter(m=>has(m,t)).length)+' oyun']),U.t));
@@ -106,12 +112,13 @@ function about(){const M=A.M,e=M.ev.mix,q=v=>(v*100).toFixed(1).replace('.',',')
 <p>Oyundan təxminən bir saat əvvəl heyət bəlli olanda faiz ona görə düzəlir. Canlı oyunda hesab, dəqiqə, zərbələr və qırmızı vərəqələr nəzərə alınır.</p>
 <p>Qalibi düz tapmaq çətindir: 5 böyük liqada 100 oyundan ${e.five?`təxminən ${Math.round(e.five[2]*100)}`:'təxminən 54'} oyunda ən ehtimallı nəticə gəlir. Ona görə yüksək faizli seçimlərə baxmaq daha düzgündür.</p>
 <p>Misli əmsalları yalnız göstərilir, faizə qatılmır. Bukmeker əmsalı olmayan kiçik liqa oyunları siyahıya düşmür, çünki onlarda faiz bir az zəifdir. Yuxarıda yazıb axtarsan, faizi çıxır.</p>
-<p>Əmsallar hər saat, komandaların gücü hər səhər yenilənir. Son klub nəticəsi: ${Object.values(M.leagues).map(l=>l.last).sort().at(-1).split('-').reverse().join('.')}.</p>
+<p>Bukmekerlərin əmsalı dəyişəndə faiz də dəyişir. 5% və daha çox dəyişibsə, yanında ▲ və ya ▼ yazılır. Keçmiş 56.748 oyunda oyuna yaxın əmsal əvvəlkindən dəqiq çıxıb.</p>
+<p>Əmsallar hər yarım saat, komandaların gücü hər səhər yenilənir. Son klub nəticəsi: ${Object.values(M.leagues).map(l=>l.last).sort().at(-1).split('-').reverse().join('.')}.</p>
 <p class="mut">Mənbələr: football-data.co.uk, Club Football Match Data, fixturedownload.com, ESPN, SportScore, International football results.</p>`)}
 /* ---- the list "what can come in this match". P: chances by kind. o: {rec: of 100 such forecasts came, live, mi: Misli's prices, weak: small league without
    any price, there unders came less often than said, sel: a chosen kind, then every row is a button} ---- */
 function outcomes(P,n,{rec,live,mi,weak,sel}={}){const R=Object.keys(P).map(q=>{const p=P[q],w=weak&&/^u[23]/.test(q)&&per(p)>=50;return{q,p,w,c:per(p)<50||w?'lo':per(p)<65?'md':'hi'}}).filter(r=>r.q===sel||!live||r.p<.9995&&r.p>.0005).sort((a,b)=>b.p-a.p);
- const row=r=>{const v=A.priced(mi,r.q),t=r.w?'Riskli: belə liqalarda "alt" deyilən faizdən az gəlib':r.c==='lo'?v?'Misli '+od(v):'':`Əmsal ən azı ${need(r.p)}${v?', Misli '+od(v):''}`,x=`<span>${E(A.label(r.q,n))}${t?`<small>${t}</small>`:''}</span>${badge(r.p)}`;return`<li>${sel?`<button data-v="q${r.q}" aria-pressed="${r.q===sel}">${x}</button>`:x}</li>`},grp=(c,t,s)=>{const L=R.filter(r=>r.c===c);return L.length?`<div class="gr"><h3>${t}</h3>${s?`<p>${s}</p>`:''}<ul class="pk">${L.map(row).join('')}</ul></div>`:''};
+ const row=r=>{const v=A.priced(mi,r.q),t=r.w?'Riskli: belə liqalarda "alt" deyilən faizdən az gəlib':r.c==='lo'?v?'Misli '+od(v):'':!live&&coin(r.q,r.p)?coin(r.q,r.p)+(v?', Misli '+od(v):''):`Əmsal ən azı ${need(r.p)}${v?', Misli '+od(v):''}`,x=`<span>${E(A.label(r.q,n))}${t?`<small>${t}</small>`:''}</span>${badge(r.p)}`;return`<li>${sel?`<button data-v="q${r.q}" aria-pressed="${r.q===sel}">${x}</button>`:x}</li>`},grp=(c,t,s)=>{const L=R.filter(r=>r.c===c);return L.length?`<div class="gr"><h3>${t}</h3>${s?`<p>${s}</p>`:''}<ul class="pk">${L.map(row).join('')}</ul></div>`:''};
  return{hi:grp('hi','Ən çox gələnlər',`65%+ deyiləndə keçmişdə 100-dən ${sf(rec)} gəlib. Əmsal yazılandan aşağıdırsa, keç.`)||'<div class="gr"><h3>Bu oyunda 65%+ proqnoz yoxdur</h3><p>Belə oyunu keçmək daha yaxşıdır.</p></div>',md:grp('md','Orta: gələ də bilər, gəlməyə də'),lo:grp('lo','Riskli: az gələnlər')}}
 /* ---- one match ---- */
 let O=null;const fresh=()=>({F:[0,1].map(()=>Object.fromEntries(A.FA.map(f=>[f[0],0]))),wx:0,nt:null,od:null}),mine=()=>O.V.wx||O.V.nt!=null||O.V.od||O.V.F.some(f=>A.FA.some(z=>f[z[0]]))?O.V:undefined;
@@ -123,16 +130,20 @@ const SHELL={pre:`<div class="mg"><div>${box('w1','Kim qazanar?','<div id="w2"><
  end:`<div class="mg end"><div><section class="box"><h2>Deyilənlər gəldimi?</h2><p id="e1"></p><ul class="pk" id="e2"></ul></section></div><div>${CHART(1)}</div><div>${fold('t0','Statistika və heyətlər')}${fold('d0','Təhlükə haradan gəlirdi?')}</div></div>`,
  none:'<div class="box no" style="margin-block:16px"><p id="z0"></p><a href="#proqnoz">Proqnozlara qayıt</a></div>'};
 function pageO(id){const m=byId(id),g=m?.g,st=!m?'none':g?.p===4?'end':g&&g.p>0?'live':'pre';if(O?.id!==id)O={id,V:fresh(),bet:'',ba:0};if(O.st!==st){O.st=st;O.GS=O.gk=null;put($('pO'),'');put($('pO'),`<div class="band hd"><div class="in" id="oh"></div></div><div class="in">${SHELL[st]}</div>`);if(st!=='none')bind(st);/* a small-league match has little to say before kick-off: one column */if(st==='pre'&&m.W)$('pO').querySelector('.mg').classList.add('one')}
- A.open?.(g&&!g.W?g.id:null);if(!m){put($('oh'),`<button class="bk" data-v="back">${icon('b')}Geri</button>`);$('z0').textContent=A.scan||!/^w/.test(id)?'Bu oyun tapılmadı.':'Yüklənir.';return}
+ A.open?.(g?.id||null);if(!m){put($('oh'),`<button class="bk" data-v="back">${icon('b')}Geri</button>`);$('z0').textContent=A.scan||!/^w/.test(id)?'Bu oyun tapılmadı.':'Yüklənir.';return}
  const x=m.x||m.l&&A.row(m.l,m.H,m.A),at=m.at??x?.[8]?.[1],lg=E(m.ln+(PL[at]?', '+PL[at]:'')),t=Date.parse(m.d),nx=`<h1 class="vh" tabindex="-1">${E(m.n.join(' – '))}</h1>`,top=(mid,ck,ev='')=>put($('oh'),`<button class="bk" data-v="back">${icon('b')}Geri</button><div class="sb"><p class="lg">${lg}</p>${nx}<span class="nm">${E(m.n[0])}</span>${mid}<span class="nm">${E(m.n[1])}</span><p class="ck">${ck}</p>${ev}</div>`);
  if(st==='pre'){top(`<strong class="t">${!m.d?'–':x?.[4]&&!g?'?':hm(t)}</strong>`,!m.d?'Bu oyun təqvimdə yoxdur. Birinci komanda evdə oynayır kimi hesablanıb.':dayName(t)+(x?.[4]&&!g?', vaxtı hələ dəqiq deyil':'')+(x?.[5]?'. '+E(x[5]):''));return pre(m,x)}
  const ev=i=>`<div class="ev">${[['g','Qol'],['r','Qırmızı vərəqə']].map(([k,t])=>{const L=g.ev.filter(e=>e.i===i&&e.k===k).sort((a,b)=>a.h-b.h||a.m-b.m);return L.length?`<p>${t} ${L.map(minute).join(', ')}</p>`:''}).join('')}</div>`;
  top(`<strong>${g.goals.join(':')}</strong>`,st==='live'?`<i class="dot"></i>${clock(g)}`:'Oyun bitib'+(g.x?g.s90?`. 90 dəqiqədə ${g.s90.join(':')} idi`:'. Əlavə vaxt oynanılıb':''),ev(0)+'<i></i>'+ev(1));st==='live'?live(m):end(m);charts(m)}
 const minute=e=>Math.min(e.h===1?45:90,Math.floor(e.m)+1)+"'";
 /* before kick-off */
+function shift(m,P){const f=first(m);if(!f)return'';const a=P['1']>=P['2']?'1':'2',b=f['1']>=f['2']?'1':'2',N=q=>E(m.n[q-1]),z=moved(m,P,a)||moved(m,P,b),g=moved(m,P,'o2.5'),L=[];
+ if(z)L.push(a!==b?`<b>Favorit dəyişib.</b> Əvvəl ${N(b)} idi, indi ${N(a)}. Köhnə seçimi yazma.`:`<b class="${z.d>0?'up':'dn'}">${z.d>0?'▲':'▼'} ${N(a)} ${z.d>0?'güclənib':'zəifləyib'}.</b> Qələbə faizi əvvəl ${pct(z.v)} idi, indi ${pct(P[a])}.`);
+ if(g)L.push(`<b>${g.d>0?'▲ Qol gözləntisi artıb':'▼ Qol gözləntisi azalıb'}.</b> 2,5 üst əvvəl ${pct(g.v)} idi, indi ${pct(P['o2.5'])}.`);
+ return L.length?L.map(t=>`<p class="note">${t}</p>`).join('')+'<p class="note mut">Dəyişmə faizin içindədir, ayrıca əlavə etmə.</p>':''}
 function pre(m,x){const v=m.W?undefined:mine(),r=m.W?m.g.PR:A.rates(m,v);if(!r){$('w2').textContent='Bu iki komanda üçün kifayət qədər məlumat yoxdur.';['x1','x2'].forEach(i=>put($(i),''));return}
  const P=v?table(r):before(m),mi=v&&(v.nt!=null||v.od)?null:misli(m),odds=v?.od||(m.W?m.g.mk:A.bk(m.H,m.A,m.l)||x?.[6]),old=m.l&&A.old(m.l),weak=!odds&&(m.W||!A.rated(m.l));
- put($('w2'),bar3([P['1'],P.x,P['2']],[m.n[0]+' qazanır','Heç-heçə',m.n[1]+' qazanır'])+`<p class="note mut">${v?'Faiz sənin yazdıqlarınla dəyişib. <button data-v="reset">Sıfırla</button>':old?'Bu liqanın məlumatı köhnədir, faizə az güvən.':odds?'Bukmeker əmsalları nəzərə alınıb.':weak?'Bu oyunun əmsalı yoxdur, faiz yalnız keçmiş nəticələrdəndir və bir az zəifdir.':'Əmsal hələ çıxmayıb, faiz komandaların əvvəlki oyunlarındandır. Əmsal çıxanda bir az dəyişə bilər.'}</p>`);
+ put($('w2'),bar3([P['1'],P.x,P['2']],[m.n[0]+' qazanır','Heç-heçə',m.n[1]+' qazanır'])+`<p class="note mut">${v?'Faiz sənin yazdıqlarınla dəyişib. <button data-v="reset">Sıfırla</button>':old?'Bu liqanın məlumatı köhnədir, faizə az güvən.':odds?'Bukmeker əmsalları nəzərə alınıb.':weak?'Bu oyunun əmsalı yoxdur, faiz yalnız keçmiş nəticələrdəndir və bir az zəifdir.':'Əmsal hələ çıxmayıb, faiz komandaların əvvəlki oyunlarındandır. Əmsal çıxanda bir az dəyişə bilər.'}</p>${v?'':shift(m,P)}`);
  fill(outcomes(P,m.n,{rec:A.REC.all[1],mi,weak}));O.r=r;O.n=m.n;if($('s0').open)play();form(m);news(m)}
 const fill=o=>{put($('x1'),o.hi);put($('x2'),o.md);$('x3').hidden=!o.lo;put(inside('x3'),o.lo.replace(/<h3>.*?<\/h3>/,''))};
 /* last matches: the home side at home, the visitors away */
@@ -227,5 +238,5 @@ addEventListener('resize',()=>{if(ready&&!asked&&cur[0]==='oyun'&&O?.GS){draw();
 A.news=()=>{ver++;if(ready){settle();paint()}};setInterval(()=>{if(!document.hidden)paint()},3e4);
 /* for the typed question: open or close its answer over the page, and the pieces it is drawn with */
 Object.assign(A,{ui:{E,pct,badge,sf,need,outcomes,href,ofGame,idOf,hm,dayName,clock,table,misli},seek(on){if(on===asked)return;if(on)pos[at]=scrollY;asked=on;show();if(!on)paint();scrollTo(0,on?0:pos[at]||0)}});
-A.ready.then(async()=>{try{LOG=(await fetch('log.json').then(r=>r.ok?r.json():{})).m||[]}catch{}try{EM=await fetch('emsal.json').then(r=>r.ok?r.json():{})}catch{}ready=true;$('ld').remove();route()}).catch(()=>{$('ld').innerHTML='Məlumat yüklənmədi. İnterneti yoxla və səhifəni yenilə.'});
+A.ready.then(async()=>{try{LOG=(await fetch('log.json').then(r=>r.ok?r.json():{})).m||[];for(const x of LOG)if(x.f)F0.set(x.wd?x.id:[x.l,x.h,x.a].join('|'),x)}catch{}try{EM=await fetch('emsal.json').then(r=>r.ok?r.json():{})}catch{}ready=true;$('ld').remove();route()}).catch(()=>{$('ld').innerHTML='Məlumat yüklənmədi. İnterneti yoxla və səhifəni yenilə.'});
 }

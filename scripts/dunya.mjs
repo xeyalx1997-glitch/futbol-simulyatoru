@@ -20,8 +20,8 @@ export async function dunya(left){const M=read('dunya-model.json',{m:{}}).m,ids=
   let m=best(day);if(!m)for(const i of[0,1]){const c=[...(ids[x.n[i]]?[ids[x.n[i]]]:[]),...pool.map(p=>[near(x.n[i],p[0]),p[1]]).filter(p=>p[0]>=.6).sort((a,b)=>b[0]-a[0]).slice(0,3).map(p=>p[1])];
    for(const s of c){const q=(await sched(s)).filter(at)[0];if(!q)continue;const me=ids[x.n[i]]===s||near(x.n[i],i?q.away:q.home)>=.65,o=x.n[1-i],op=ids[o]&&ids[o]===(i?q.home_slug:q.away_slug)?1:near(o,i?q.home:q.away);if(me&&op>=.6){m=q;break}}if(m)break}
   if(m&&!keep.some(k=>k.k===part(m.url,-1)))save(x,m);else miss.push(x.n.join(' - ')+' '+x.d)}
- // prices: every hour in the last three hours before kick-off, otherwise every four hours
- const due=keep.filter(x=>{const t=Date.parse(x.d)-now;return x.k&&t>-6e5&&now-(x.at||0)>(t<3*36e5?1.5e6:1.3e7)});
+ // prices: at every run in the last twelve hours before kick-off, otherwise every four hours
+ const due=keep.filter(x=>{const t=Date.parse(x.d)-now;return x.k&&t>-6e5&&now-(x.at||0)>(t<12*36e5?1.3e6:1.3e7)});
  for(let i=0;i<due.length;i+=4)await Promise.all(due.slice(i,i+4).map(async x=>{const M=(await get('match/?sport=football&id='+x.k))?.match?.odds?.markets||[],R=(k,f)=>(M.find(q=>q.key===k)?.rows||[]).map(r=>f.map(z=>num(r[z]))).filter(r=>r.every(v=>v)),w=R('1x2',['home','draw','away']).filter(r=>r.every(v=>v>1)),u=R('ou',['line','over','under']);if(w.length){x.o={w,u};x.at=now}}));
  // Misli's own prices of these games, only to be shown beside our percentages
  const P=new Map((left||[]).map(e=>[e.d+'|'+e.h+'|'+e.a,e]));if(left)for(const x of keep){const q=M[x.id],e=q&&P.get(Date.parse(q.d)+'|'+q.n[0]+'|'+q.n[1]);if(Date.parse(x.d)>now){if(e)x.mi={o:e.o,dc:e.dc,at:now};else delete x.mi}}

@@ -14,7 +14,7 @@ Futbol oyunlarının ehtimalını göstərən sayt: https://xeyalx1997-glitch.gi
 
 Canlı model hər dəqiqənin qol ehtimalını vaxta, hesaba, qırmızı vərəqəyə, zərbələrin sayına və yerinə görə hesablayır. 8.926 oyunda qurulub, 1.902 yeni oyunda yoxlanıb, sonra hamısı ilə tamamlanıb. Səhifədəki canlı rəqəmlər `analysis/canli_reqem.mjs`, "100 proqnozdan neçəsi gəlib" rəqəmləri `analysis/secim.py` ilə çıxarılıb. Yoxlama kodu `analysis/` qovluğundadır (bir dəfəlik tədqiqat skriptləri, sayt onlardan asılı deyil).
 
-- `book.json`, `log.json`: hər saat `proqnoz.yml` ilə yenilənən əmsallar və oyundan əvvəl yazılan proqnozlar (`scripts/log.mjs`)
+- `book.json`, `log.json`: hər yarım saat `proqnoz.yml` ilə yenilənən əmsallar və oyundan əvvəl yazılan proqnozlar (`scripts/log.mjs`)
 - `bazar.json`: komandaların gücü, bukmekerlərin keçmiş əmsallarından hər səhər hesablanır (`pipeline/bazar.py`). Əmsalı hələ çıxmamış oyunların faizi bundan gəlir, yoxlama: `analysis/bazar_yoxla.py`, `analysis/arasdirma.md`
 - `kubok.json`: bu mövsümün kubok və milli komanda oyunları, əmsalları ilə (`pipeline/kubok.py`, hər səhər). Kubok faizi də `bazar.json`-dan gəlir, qarşıdakı 40 günün kubok təqvimi `fixtures.json`-a yazılır. Yoxlama: `analysis/kubok_yoxla.py`. Turnirlərin və komandaların ESPN nömrələri `espn.json`-dadır
 - `yeni.json`: dünya üzrə nəticələrdən hesablanan model (`pipeline/yeni.py`). Əmsal tarixçəsi olmayan klublarda birinci modellə birləşdirilir (`analysis/muqayise.md`)
@@ -38,3 +38,5 @@ Ehtimallar təxmindir, zəmanət deyil. Bukmeker əmsalları sınaqda bu modeld�
 `sual.js` yazılan sualı (məsələn, "Qalatasaray Fənərbaxça 3,5 üst") oxuyur, oyunu tapır və faizi deyir. Canlı oyunda hesab, vaxt və zərbələr nəzərə alınır. Yoxlama: `analysis/bazar_yoxla.py`.
 
 `scripts/emsal.mjs` pulsuz sınaqdır: hər saat Misli əmsalını SportScore-dakı bukmekerlərin orta ehtimalı ilə tutuşdurur, 100-dən 102+ qayıtmalı olan seçimi (oyun üzrə bir dəfə) `emsal.json`-a yazır və nəticəni yoxlayır. Proqnoz faizlərinə qatılmır.
+
+Faizin dəyişməsi: `log.json`-da `f` əmsalla yazılan ilk faizdir (ev, heç-heçə, qonaq, 2,5 üst). İndiki faiz ondan 5% və daha çox fərqlənəndə səhifə ▲ və ya ▼ göstərir, faizə heç nə əlavə olunmur. 56.748 keçmiş oyunda oyuna yaxın əmsalın log-itkisi əvvəlkindən 0,0036 az olub, 8 mövsümün hamısında. Kiçik liqaların proqnozu əmsallar oxunandan sonra yazılır.

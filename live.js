@@ -36,7 +36,7 @@ const dec=m=>{m=m==='EVEN'||m==='even'?100:+m;return m?+(m>0?1+m/100:1+100/-m).t
 const tid=(H,B)=>H.l+'/'+H.t+'|'+B.l+'/'+B.t;
 function price(o){if(!o)return null;const v=k=>o.moneyline?.[k]?.close?.odds??o[k==='draw'?'drawOdds':k+'TeamOdds']?.moneyLine,q=['home','draw','away'].map(k=>dec(v(k)));if(!q.every(x=>x>1))return null;
  const line=parseFloat(String(o.total?.over?.close?.line??o.overUnder??'').replace(/^o/,'')),a=dec(o.total?.over?.close?.odds??o.overOdds),b=dec(o.total?.under?.close?.odds??o.underOdds);return{o:q,u:line%1===.5&&a>1&&b>1?[line,a,b]:null}}
-function learn(H,B,l,date,o){const p=price(o);if(p)A.BK[A.bkey(H,B,l)]={...p,d:date}}
+const LT={};function learn(H,B,l,date,o){const p=price(o),k=A.bkey(H,B,l);if(p){A.BK[k]={...p,d:date};LT[k]=Date.now()}}
 const pre=g=>g.W?g.PR:A.rates({l:g.l,H:g.H,A:g.B,d:g.date,at:g.at,c:g.g});
 /* goal chance of a shot by where it was taken, measured on 217,000 shots */
 const chance=t=>{t=(t||'').toLowerCase();return/penalty|from the spot/.test(t)?.78:/six yard|very close range/.test(t)?.29:/cent(re|er) of the box/.test(t)?.137:/difficult angle/.test(t)?.079:/outside the box|yards|long range/.test(t)?.037:/side of the box/.test(t)?.062:.3};
@@ -69,6 +69,13 @@ function world(x,r){const s=r?.status||'upcoming',tx=(r?.status_text||'').toLowe
  (r?.incidents||[]).slice().sort((a,b)=>a.time-b.time||(a.home_score??0)+(a.away_score??0)-(b.home_score??0)-(b.away_score??0)).forEach(e=>{const h=e.time>45?3:1,mm=Math.max(0,e.time-.5);if(e.is_goal&&e.home_score!=null){[e.home_score,e.away_score].forEach((v,i)=>{for(let k=last[i];k<v;k++)ev.push({h,m:mm,i,k:'g'})});last=[e.home_score,e.away_score]}else if(/red/i.test(e.type||'')&&/home|away/.test(e.side))ev.push({h,m:mm,i:e.side==='home'?0:1,k:'r'})});
  fixGoals(ev,goals,p,m);const S=i=>{const f=re=>(r?.stats||[]).filter(q=>re.test(q.label)).map(q=>+q[i])[0],tot=f(/^(total )?shots$/i),on=f(/shots? on (target|goal)/i),off=f(/shots? off (target|goal)/i),bl=f(/block/i)||0;return tot??(on==null&&off==null?null:(on||0)+(off||0)+bl)},st=[S('home'),S('away')];
  return{id:'w'+x.id,W:x,l:'',bad,x:et,s90:et&&p===4&&(late||G.length)?at90(G):null,un:p===4&&!et&&!G.length&&goals[0]+goals[1]>0&&CUP.test(x.l),fr:0,H:{t:x.h},B:{t:x.a},p,m,goals,ev,date:x.d,ids:[],names:[x.h,x.a],st:st.map(v=>v==null?{}:{totalShots:v}),clock:lm?lm+'′':'',PR:blend(x,r),mk:x.mk}}
+/* prices move most in the last hour: small leagues' coming matches are asked again every 10 minutes then, the one whose page is open every 2 minutes */
+const PA=new Map;async function late(now){const L=W.filter(x=>{const t=Date.parse(x.d),o=open==='w'+x.id;return t>now+6e4&&(o||t<now+36e5)&&now-(PA.get(x.id)||0)>(o?11e4:6e5)}).sort((a,b)=>(open==='w'+b.id)-(open==='w'+a.id)||a.d.localeCompare(b.d)).slice(0,8);
+ for(let i=0;i<L.length;i+=4)await Promise.allSettled(L.slice(i,i+4).map(async x=>{PA.set(x.id,now);const r=await fetch(SC(x),{signal:AbortSignal.timeout?.(12000)});if(r.ok){const m=(await r.json()).match;if(rowsOf(m).w.length)wRaw.set(x.id,m)}}))}
+/* a page left open reads the robot's files again every half hour. A price this page has read itself later than the file stays */
+let RA=Date.now();async function renew(){RA=Date.now();const f=n=>fetch(n+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),[j,b,s]=await Promise.all([f('dunya'),f('book'),f('misli')]);
+ if(j?.m){W=j.m;WA=Date.parse(j.at)||WA;for(const x of W)if(Date.parse(x.d)>RA&&(x.at||0)>(PA.get(x.id)||0))wRaw.delete(x.id)}
+ if(b?.m){const t=Date.parse(b.at);for(const k in b.m)if(!(LT[k]>t))A.BK[k]=b.m[k]}if(s?.m){A.MI.m=s.m;A.MI.at=Date.parse(s.at)}}
 async function worldPoll(){const now=Date.now(),on=x=>{const t=Date.parse(x.d),r=wRaw.get(x.id);return t<now+6e4&&t>now-3*36e5&&r?.status!=='finished'};
  if(now-wAt>50e3){wAt=now;const L=W.filter(on).slice(-16);let n=0;for(let i=0;i<L.length;i+=4)await Promise.allSettled(L.slice(i,i+4).map(async x=>{const c=new AbortController,t=setTimeout(()=>c.abort(),12000);try{const r=await fetch(SC(x),{signal:c.signal});if(r.ok){wRaw.set(x.id,(await r.json()).match);n++}}finally{clearTimeout(t)}}));wbad=L.length>0&&!n;if(!wbad)wOk=Date.now()}
  const today=d=>new Date(d).toDateString()===new Date().toDateString();return W.filter(x=>today(x.d)||on(x)).filter(x=>Date.parse(x.d)>now-3*36e5||wRaw.get(x.id)).map(x=>world(x,wRaw.get(x.id))).filter(g=>!g.bad&&!(g.x&&g.p<4))}
@@ -83,7 +90,7 @@ async function detail(g){const d=await get('all/summary?event='+g.id),subs=[],sh
  const ro=d.rosters||[],info=[0,1].map(i=>{const t=ro.find(r=>r.team?.id===g.ids[i]);return{f:t?.formation,x:(t?.roster||[]).filter(p=>p.starter).map(p=>p.athlete.displayName)}});return{subs,info,lu:eleven(g,ro)}}
 /* everything known about the open match: its shots by minute, substitutions and line-ups */
 async function follow(){const g=games.find(z=>z.id===open);if(!g||g.W)return;try{const x=await detail(g);cache[g.id].x=x}catch{}}
-async function poll(){if(busy||document.hidden)return;busy=true;try{const ds=[...new Set([day(0),day(9)])],r=await Promise.allSettled(ds.map(d=>get(`all/scoreboard?dates=${d}&limit=300`))),ww=await worldPoll().catch(()=>[]),ok=r.filter(z=>z.status==='fulfilled');
+async function poll(){if(busy||document.hidden)return;busy=true;try{if(Date.now()-RA>18e5)await renew();await late(Date.now()).catch(()=>{});const ds=[...new Set([day(0),day(9)])],r=await Promise.allSettled(ds.map(d=>get(`all/scoreboard?dates=${d}&limit=300`))),ww=await worldPoll().catch(()=>[]),ok=r.filter(z=>z.status==='fulfilled');
   /* a day that could not be read keeps its games as they were at the last reading */
   bad=ok.length<r.length;const m=new Map(bad?games.filter(g=>!g.W).map(g=>[g.id,g]):[]);ok.flatMap(z=>z.value.events||[]).forEach(e=>{try{const g=read(e);if(g)m.set(g.id,g)}catch{}});games=[...m.values(),...ww];if(!bad)okAt=Date.now();A.news();await Promise.all([lineups(),follow()]);A.news()}
  catch{bad=true;A.news()}finally{busy=false}}
@@ -96,17 +103,17 @@ async function boot(){A=window.MOS;await A.ready;const f=(n,d)=>fetch(n+'.json')
   ev:g=>[...g.ev,...shots(g)],line:g=>{const z=past(g),now=shots(g);return[...g.ev,...z,...now].sort(byTime)},sh:g=>cache[g.id]?.sh||null,hs:g=>cache[g.id]?.hs||[],more:g=>cache[g.id]?.x||null,
   hu:g=>g.ids.map(i=>HU[i]),ws:g=>wRaw.get(g.W.id)?.stats||[],
   /* the match whose page is open: its details are read at once and then with every reading */
-  open(id){if(open===id)return;open=id;if(id)follow().then(A.news)},
+  open(id){if(open===id)return;open=id;if(id)(/^w/.test(id)?late(Date.now()).catch(()=>{}):follow()).then(A.news)},
   /* matches outside ESPN's list by their number, also on another day; mi = Misli's own prices, shown but never used */
   world:id=>{const x=W.find(q=>'w'+q.id===id);return x?world(x,wRaw.get(x.id)):null},wmi:x=>x.mi&&Date.now()-(x.mi.at||WA)<864e5&&Date.parse(x.d)>Date.now()?x.mi:null,
   /* the coming ones, only with bookmakers' prices, for the list on the first page */
   wtop:()=>W.filter(x=>Date.parse(x.d)>Date.now()).map(x=>world(x,wRaw.get(x.id))).filter(g=>g.mk&&!g.bad)});
  /* the rest is used by scripts/log.mjs. Today's games with the forecast the page itself would show */
- A.scan=async d=>{const G=((await get(`all/scoreboard?dates=${d}&limit=300`)).events||[]).flatMap(e=>{try{const g=read(e);return g?[g]:[]}catch{return[]}});for(let i=0;i<G.length;i+=6)await lineups(G.slice(i,i+6));return G.map(g=>{const m=A.mat(...pre(g)),b=A.bk(g.H,g.B,g.l);return{id:g.id,n:g.names,d:g.date,l:g.l,tk:A.bkey(g.H,g.B,g.l),h:g.H.t,a:g.B.t,p:g.p,x:g.x,fr:g.fr,s:g.x?g.s90:g.goals,r:pre(g).slice(0,2),w:A.wdl(m),t:A.top(m),b:!!b,lu:g.l!=='EUR'&&!!A.LU[tid(g.H,g.B)]}})};
+ A.scan=async d=>{const G=((await get(`all/scoreboard?dates=${d}&limit=300`)).events||[]).flatMap(e=>{try{const g=read(e);return g?[g]:[]}catch{return[]}});for(let i=0;i<G.length;i+=6)await lineups(G.slice(i,i+6));return G.map(g=>{const m=A.mat(...pre(g)),b=A.bk(g.H,g.B,g.l);return{id:g.id,n:g.names,d:g.date,l:g.l,tk:A.bkey(g.H,g.B,g.l),h:g.H.t,a:g.B.t,p:g.p,x:g.x,fr:g.fr,s:g.x?g.s90:g.goals,r:pre(g).slice(0,2),w:A.wdl(m),o2:A.chance(A.cells(m),'o2.5'),t:A.top(m),b:!!b,lu:g.l!=='EUR'&&!!A.LU[tid(g.H,g.B)]}})};
  /* which strong alerts a finished match gave; PR = the scoring rates written before kick-off */
  A.sig=async(d,Q)=>{const G=((await get(`all/scoreboard?dates=${d}&limit=300`)).events||[]).flatMap(e=>{try{const g=read(e);return g&&g.p===4&&!g.x&&!g.fr&&Q[g.id]!==undefined?[g]:[]}catch{return[]}}),out={};for(let i=0;i<G.length;i+=6)await Promise.allSettled(G.slice(i,i+6).map(async g=>{const r=Q[g.id]||pre(g).slice(0,2);await detail(g);out[g.id]=A.replay([...g.ev,...past(g)].sort((a,b)=>a.h-b.h||a.m-b.m),r,g.goals)}));return out};
  /* the same forecasts for matches outside ESPN's list; ow = our rates alone, o = number of bookmakers behind the blend */
- A.wscan=()=>W.map(x=>{const r=blend(x),m=A.mat(r[0],r[1]);return{id:x.id,d:x.d,l:x.l,h:x.h,a:x.a,r:r.slice(0,2),w:A.wdl(m),t:A.top(m),ow:A.wdl(A.mat(x.r[0],x.r[1])),o:x.mk?.n||0}});
+ A.renew=renew;A.wscan=()=>W.map(x=>{const r=blend(x),m=A.mat(r[0],r[1]);return{id:x.id,d:x.d,l:x.l,h:x.h,a:x.a,r:r.slice(0,2),w:A.wdl(m),o2:A.chance(A.cells(m),'o2.5'),t:A.top(m),ow:A.wdl(A.mat(x.r[0],x.r[1])),o:x.mk?.n||0}});
  /* finished matches outside ESPN's list, for the signal diary */
  A.wsig=async ids=>{const out={};for(const x of W.filter(x=>ids.includes(x.id))){try{const r=await fetch(SC(x)).then(r=>r.json()),g=world(x,r.match);if(g.p!==4||g.bad||g.un)continue;if(g.x){if(g.s90)out[x.id]={s:g.s90,et:1}}else if(g.goals.every((v,i)=>g.ev.filter(e=>e.k==='g'&&e.i===i&&e.m<90.6||0).length<=v))out[x.id]={s:g.goals,sg:A.replay(g.ev,g.PR,g.goals)}}catch{}}return out};
  A.news();document.addEventListener('visibilitychange',()=>{if(!document.hidden)next=0})}
