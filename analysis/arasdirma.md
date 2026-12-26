@@ -232,3 +232,21 @@ Yəni qalanların çoxu təsadüf ola bilər. Beşi `scripts/elaqe.mjs`-də dond
 | İngiltərə 2-ci liqası, ev sahibi son oyununu udub, qonaq 25–33% | qonaq | 368 | 28,8 → 37,2 |
 
 Eyni oyunlarda ev sahibinin 65%+ "uduzmur" proqnozu: 4-cü qaydada 73,5 → 69,8, 5-cidə 71,2 → 62,8, 2-cidə 75,4 → 78,8. Bu rəqəmlər qaydaların tapıldığı oyunlardandır, ona görə olduğundan yaxşı görünə bilər.
+
+## Həmin qaydalar görmədikləri oyunlarda (2005/06–2018/19)
+
+`analysis/elaqe_kohne.py`, 61.592 oyun. Əmsal: bukmekerlərin ortası, 4-cü qaydada Pinnacle-ın açılış və bağlanış əmsalı.
+
+| Qayda | Oyun | Deyilən → gələn | 100 manatdan | Qərar |
+|---|---|---|---|---|
+| İtaliya B, qonaq 25–40%, heç-heçə | 2.838 | 31,4 → 33,9 | 98,7 | qalır, amma xeyir yoxdur |
+| İtaliya B, həftə içi, heç-heçə | 890 | 29,8 → 31,6 | 95,8 | çıxarıldı |
+| İtaliya B, liqaya yeni gələn ev sahibi, heç-heçə | 481 | 30,1 → 29,2 | 88 | çıxarıldı |
+| Zərbədə üstün, qolda yox, əmsalı düşən qonaq | 669 | 34,8 → 36,6 | 107,6 ± 13 | qalır |
+| İngiltərə 2-ci liqası, qonaq 25–33% | 762 | 28,9 → 28,0 | 89,6 | çıxarıldı |
+
+## Genişləndirilmiş axtarış
+
+95 yeni əlamət: eyni gün və əvvəlki gün başqa oyunların nəticələri, liqanın son turu, növbəti və əvvəlki rəqib, ortaq rəqiblər, künc, vərəqə, hissə nəticələri, bukmekerlərin bir-birindən, handikapın və qol əmsalının 1X2-dən fərqi, yuvarlaq əmsal. 40.010 qayda: həqiqi nəticələrdə 9-u qalıb, təsadüfi nəticələrdə (4 sınaq) 2, 7, 8 və 1. Tapılan 215 qayda sonrakı mövsümlərdə 100 manatdan 93,4 qaytarıb.
+
+Bütün 188 əlamət və əmsallar maşın öyrənməsinə verildi (2019–2023-də öyrənib, sonrakılarda yoxlanıb). Log-itki, əmsal → hamısı birlikdə: ev 0,62006 → 0,61997, heç-heçə 0,56625 → 0,56620, qonaq 0,55637 → 0,55622, 2,5 üst 0,67363 → 0,67388. Yəni əmsala demək olar heç nə əlavə etmir.

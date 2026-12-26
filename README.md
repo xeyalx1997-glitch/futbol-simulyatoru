@@ -43,4 +43,4 @@ Faizin dəyişməsi: `log.json`-da `f` əmsalla yazılan ilk faizdir (ev, heç-h
 
 `scripts/budce.mjs` virtual büdcədir: hər gün saat 11-dən sonra 3 kupon (yalnız qələbə və uduzmur, ümumi Misli əmsalı ən azı 2, hərəsinə virtual 100 AZN) `budce.json`-a yazılır, sonra dəyişmir və 90 dəqiqənin hesabı ilə yoxlanır. Real pul yoxdur, faizlərə qatılmır.
 
-`scripts/elaqe.mjs` əlaqə sınağıdır: keçmişdə bukmekerlərin dediyindən çox gələn 5 qayda (`analysis/elaqe_axtar.py`). Uyğun oyun `elaqe.json`-a yazılır, səhifədə keçmiş sayı ilə göstərilir, nəticəsi sayılır. Klubların vəziyyəti hər səhər `elaqe-team.json`-a yazılır (`pipeline/elaqe.py`). Faizlərə qatılmır.
+`scripts/elaqe.mjs` əlaqə sınağıdır: keçmişdə bukmekerlərin dediyindən çox gələn 2 qayda (`analysis/elaqe_axtar.py`, köhnə mövsümlərdə yoxlama: `analysis/elaqe_kohne.py`). Uyğun oyun `elaqe.json`-a yazılır, səhifədə keçmiş sayı ilə göstərilir, nəticəsi sayılır. Klubların vəziyyəti hər səhər `elaqe-team.json`-a yazılır (`pipeline/elaqe.py`). Faizlərə qatılmır.
