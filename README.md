@@ -40,3 +40,5 @@ Ehtimallar təxmindir, zəmanət deyil. Bukmeker əmsalları sınaqda bu modeld�
 `scripts/emsal.mjs` pulsuz sınaqdır: hər saat Misli əmsalını SportScore-dakı bukmekerlərin orta ehtimalı ilə tutuşdurur, 100-dən 102+ qayıtmalı olan seçimi (oyun üzrə bir dəfə) `emsal.json`-a yazır və nəticəni yoxlayır. Proqnoz faizlərinə qatılmır.
 
 Faizin dəyişməsi: `log.json`-da `f` əmsalla yazılan ilk faizdir (ev, heç-heçə, qonaq, 2,5 üst). İndiki faiz ondan 5% və daha çox fərqlənəndə səhifə ▲ və ya ▼ göstərir, faizə heç nə əlavə olunmur. 56.748 keçmiş oyunda oyuna yaxın əmsalın log-itkisi əvvəlkindən 0,0036 az olub, 8 mövsümün hamısında. Kiçik liqaların proqnozu əmsallar oxunandan sonra yazılır.
+
+`scripts/budce.mjs` virtual büdcədir: hər gün saat 11-dən sonra 3 kupon (yalnız qələbə və uduzmur, ümumi Misli əmsalı ən azı 2, hərəsinə virtual 100 AZN) `budce.json`-a yazılır, sonra dəyişmir və 90 dəqiqənin hesabı ilə yoxlanır. Real pul yoxdur, faizlərə qatılmır.
