@@ -210,3 +210,25 @@ Oyundan əvvəl siyahıda olan oyunlar `log.json`-da `u` ilə işarələnir (tə
 ## Sınaqda olan
 
 Oyun gedəndə dəyişən bukmeker əmsalı 25.12-dən yığılır (`yigim/`, `o` və `u`). Kalshi birjası ilə yoxlama canlı əmsalın faizi dəqiqləşdirmədiyini göstərdi (yuxarıda, 4-cü bölmə), ona görə bu yığım yalnız kiçik liqalar üçün maraqlıdır.
+
+# Bukmekerlərin bilmədiyi əlaqə varmı? (26.12.2026)
+
+`analysis/elaqe_axtar.py`: 22 liqa, 56.746 oyun, 31.510 qayda (iki şərtin cütü, hər liqada ayrıca). Qaydalar 2023/24-ə qədərki mövsümlərdə tapılıb, sonrakılarda yoxlanıb.
+
+| | Həqiqi nəticələr | Təsadüfi nəticələr (3 sınaq) |
+|---|---|---|
+| Əvvəl yaxşı görünən qayda | 210 | 155–281 |
+| Sonra da qalan | 6 | 3–4 |
+| Tapılan qaydaların sonra 100 manatdan qaytardığı | 94,7 | 92–95 |
+
+Yəni qalanların çoxu təsadüf ola bilər. Beşi `scripts/elaqe.mjs`-də dondurulub və yeni oyunlarda sayılır, faizə qatılmır:
+
+| Qayda | Seçim | Oyun | Deyilən → gələn |
+|---|---|---|---|
+| İtaliya B, qonağın şansı 25–40% | heç-heçə | 1.406 | 30,4 → 35,6 |
+| İtaliya B, həftə içi | heç-heçə | 412 | 28,6 → 37,4 |
+| İtaliya B, ev sahibi liqaya yeni gəlib, cədvəlin ortasındadır | heç-heçə | 293 | 28,6 → 38,6 |
+| Qonaq son 6 oyunda zərbədə üstün, qolda yox, əmsalı düşür | qonaq | 1.046 | 36,3 → 42,2 |
+| İngiltərə 2-ci liqası, ev sahibi son oyununu udub, qonaq 25–33% | qonaq | 368 | 28,8 → 37,2 |
+
+Eyni oyunlarda ev sahibinin 65%+ "uduzmur" proqnozu: 4-cü qaydada 73,5 → 69,8, 5-cidə 71,2 → 62,8, 2-cidə 75,4 → 78,8. Bu rəqəmlər qaydaların tapıldığı oyunlardandır, ona görə olduğundan yaxşı görünə bilər.

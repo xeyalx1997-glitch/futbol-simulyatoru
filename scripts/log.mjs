@@ -1,5 +1,5 @@
 // Runs the published page in Chrome, writes its forecasts before kick-off, fills in final scores, and saves current odds.
-import{createServer}from'node:http';import{readFileSync,writeFileSync,existsSync}from'node:fs';import{execFile}from'node:child_process';import{createRequire}from'node:module';import{misli}from'./misli.mjs';import{dunya}from'./dunya.mjs';import{emsal}from'./emsal.mjs';import{budce}from'./budce.mjs';
+import{createServer}from'node:http';import{readFileSync,writeFileSync,existsSync}from'node:fs';import{execFile}from'node:child_process';import{createRequire}from'node:module';import{misli}from'./misli.mjs';import{dunya}from'./dunya.mjs';import{emsal}from'./emsal.mjs';import{budce}from'./budce.mjs';import{elaqe}from'./elaqe.mjs';
 const{chromium}=createRequire(import.meta.url)(process.env.PW||'playwright-core'),read=(f,d)=>existsSync(f)?JSON.parse(readFileSync(f,'utf8')):d;
 const types={html:'text/html',js:'text/javascript',json:'application/json'};
 const srv=createServer((q,r)=>{const f=q.url==='/'?'index.html':q.url.slice(1).split('?')[0];if(!/^[\w-]+\.(html|js|json)$/.test(f)||!existsSync(f)){r.statusCode=404;return r.end()}r.setHeader('content-type',types[f.split('.').pop()]);r.end(readFileSync(f))}).listen(0);
@@ -36,6 +36,8 @@ writeFileSync('log.json',JSON.stringify({m}));writeFileSync('book.json',JSON.str
 console.log(`RESULT OK days ${ok} written ${written} settled ${settled} replayed ${replayed} world ${wrote}/${world} total ${m.length} with line-ups ${m.filter(x=>x.x).length} odds ${Object.keys(book).length}`);
 // the virtual budget (budce.json): three coupons a day, no real money, it touches no forecast
 try{console.log('BUDCE OK',budce(r?.E,m))}catch(e){console.log('BUDCE FAILED',e.message.slice(0,200))}
+// connections on trial (elaqe.json), they change no percentage
+try{console.log('ELAQE OK',elaqe(r?.E,m))}catch(e){console.log('ELAQE FAILED',e.message.slice(0,200))}
 // the free trial: Misli's prices against the other bookmakers' (emsal.json), it touches no forecast
 try{const e=await emsal(r?.E,m);console.log('EMSAL OK',e)}catch(e){console.log('EMSAL FAILED',e.message.slice(0,200))}
 if(r&&process.env.SHOW){for(const k in r.out)console.log(k,'=',r.out[k].n.join(' - '),r.out[k].o.join('/'));console.log('WEAK',r.weak);const D=new Set(soon.map(g=>Date.parse(g.d)));console.log('LEFT',r.left.filter(e=>D.has(e.d)).map(e=>e.h+' - '+e.a))}

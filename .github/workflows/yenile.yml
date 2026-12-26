@@ -26,6 +26,12 @@ jobs:
           cp -r pipeline "$RUNNER_TEMP/w"
           bash "$RUNNER_TEMP/w/run.sh"
           cp "$RUNNER_TEMP"/w/site/{meta,teams,fixtures,h2h}.json .
+      - name: Əlaqə sınağı üçün klub məlumatı
+        continue-on-error: true
+        run: |
+          cd "$RUNNER_TEMP/w"
+          python3 elaqe.py "$RUNNER_TEMP/elaqe-team.json"
+          cp "$RUNNER_TEMP/elaqe-team.json" "$GITHUB_WORKSPACE/elaqe-team.json"
       - name: İkinci modeli təzələ
         continue-on-error: true
         run: |
@@ -51,5 +57,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add bazar.json kubok.json yeni.json dunya-model.json meta.json teams.json fixtures.json h2h.json xi.json xi-history.json hucum.json hucum-history.json
+          git add elaqe-team.json bazar.json kubok.json yeni.json dunya-model.json meta.json teams.json fixtures.json h2h.json xi.json xi-history.json hucum.json hucum-history.json
           git diff --cached --quiet || { git commit -m "Məlumat yeniləndi"; git pull --rebase; git push; }
