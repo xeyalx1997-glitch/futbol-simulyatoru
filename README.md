@@ -41,6 +41,6 @@ Ehtimallar təxmindir, zəmanət deyil. Bukmeker əmsalları sınaqda bu modeld�
 
 Faizin dəyişməsi: `log.json`-da `f` əmsalla yazılan ilk faizdir (ev, heç-heçə, qonaq, 2,5 üst). İndiki faiz ondan 5% və daha çox fərqlənəndə səhifə ▲ və ya ▼ göstərir, faizə heç nə əlavə olunmur. 56.748 keçmiş oyunda oyuna yaxın əmsalın log-itkisi əvvəlkindən 0,0036 az olub, 8 mövsümün hamısında. Kiçik liqaların proqnozu əmsallar oxunandan sonra yazılır.
 
-`scripts/budce.mjs` virtual büdcədir: hər gün saat 11-dən sonra 3 kupon (yalnız qələbə və uduzmur, ümumi Misli əmsalı ən azı 2, hərəsinə virtual 100 AZN) `budce.json`-a yazılır, sonra dəyişmir və 90 dəqiqənin hesabı ilə yoxlanır. Real pul yoxdur, faizlərə qatılmır.
+`scripts/budce.mjs` virtual büdcədir, real pul yoxdur. 31.12.2026-dan yalnız tək oyun: qələbə şansı 65%+ və Misli əmsalı × şans ən azı 1 (`emsal.json`, `f`). Hərəsinə virtual 100 AZN, 90 dəqiqənin hesabı ilə yoxlanır. 26–30 dekabrın kuponları (ümumi əmsal ən azı 2) `budce.json`-da qalıb. Faizlərə qatılmır.
 
 `scripts/elaqe.mjs` əlaqə sınağıdır: keçmişdə bukmekerlərin dediyindən çox gələn 2 qayda (`analysis/elaqe_axtar.py`, köhnə mövsümlərdə yoxlama: `analysis/elaqe_kohne.py`). Uyğun oyun `elaqe.json`-a yazılır, səhifədə keçmiş sayı ilə göstərilir, nəticəsi sayılır. Klubların vəziyyəti hər səhər `elaqe-team.json`-a yazılır (`pipeline/elaqe.py`). Faizlərə qatılmır.

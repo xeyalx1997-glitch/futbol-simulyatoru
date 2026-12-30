@@ -1,5 +1,5 @@
 // Runs the published page in Chrome, writes its forecasts before kick-off, fills in final scores, and saves current odds.
-import{createServer}from'node:http';import{readFileSync,writeFileSync,existsSync}from'node:fs';import{execFile}from'node:child_process';import{createRequire}from'node:module';import{misli}from'./misli.mjs';import{dunya}from'./dunya.mjs';import{emsal}from'./emsal.mjs';import{budce}from'./budce.mjs';import{elaqe}from'./elaqe.mjs';
+import{createServer}from'node:http';import{readFileSync,writeFileSync,existsSync}from'node:fs';import{execFile}from'node:child_process';import{createRequire}from'node:module';import{misli}from'./misli.mjs';import{dunya}from'./dunya.mjs';import{ST}from'./menbe.mjs';import{emsal}from'./emsal.mjs';import{budce}from'./budce.mjs';import{elaqe}from'./elaqe.mjs';
 const{chromium}=createRequire(import.meta.url)(process.env.PW||'playwright-core'),read=(f,d)=>existsSync(f)?JSON.parse(readFileSync(f,'utf8')):d;
 const types={html:'text/html',js:'text/javascript',json:'application/json'};
 const srv=createServer((q,r)=>{const f=q.url==='/'?'index.html':q.url.slice(1).split('?')[0];if(!/^[\w-]+\.(html|js|json)$/.test(f)||!existsSync(f)){r.statusCode=404;return r.end()}r.setHeader('content-type',types[f.split('.').pop()]);r.end(readFileSync(f))}).listen(0);
@@ -25,7 +25,7 @@ let world=0,wrote=0;try{const Wl=read('dunya.json',{m:[]}).m.filter(x=>!L.get('w
 const book=await p.evaluate(()=>window.MOS.BK);if(!ok){console.log('RESULT FAILED: feed not reachable');process.exit(1)}
 // Misli is optional: when its list cannot be read the last file stays, and the page hides prices older than a day
 let r=null;try{r=await misli(soon);console.log(`MISLI OK list ${r.list} paired ${r.paired}`)}catch(e){console.log('MISLI FAILED',e.message.slice(0,120))}
-try{const w=await dunya(r?.left);console.log(`DUNYA OK new ${w.all} found ${w.found} with odds ${w.odds}`,w.miss.join('; ').slice(0,600))}catch(e){console.log('DUNYA FAILED',e.message.slice(0,120))}
+try{const w=await dunya(r?.left);console.log('SOURCE',JSON.stringify(ST));console.log(`DUNYA OK new ${w.all} found ${w.found} with odds ${w.odds}`,w.miss.join('; ').slice(0,600))}catch(e){console.log('DUNYA FAILED',e.message.slice(0,120))}
 // small leagues' forecasts come after their prices have been read, never from the prices of an hour ago
 try{await p.evaluate(()=>window.MOS.renew());for(const x of await p.evaluate(()=>window.MOS.wscan())){const t=Date.parse(x.d);if(t>Date.now()&&t<now+30*36e5){L.set('w'+x.id,{id:'w'+x.id,wd:1,d:x.d,l:x.l,h:x.h,a:x.a,w:x.w.map(f),ow:x.ow.map(f),o:x.o,t:[x.t[0],f(x.t[1])],r:x.r.map(f),...first(L.get('w'+x.id),x.d,x,x.o),at:new Date(now).toISOString().slice(0,16)+'Z'});wrote++}}}catch(e){console.log('world forecasts',e.message.slice(0,100))}
 await b.close();srv.close();
@@ -34,10 +34,10 @@ for(const k in book)if(Date.parse(book[k].d)<now-864e5)delete book[k];
 const m=[...L.values()].filter(x=>x.s||Date.parse(x.d)>now-5*864e5).sort((a,b)=>a.d.localeCompare(b.d)).slice(-1500);
 writeFileSync('log.json',JSON.stringify({m}));writeFileSync('book.json',JSON.stringify({at:new Date(now).toISOString(),m:book}));
 console.log(`RESULT OK days ${ok} written ${written} settled ${settled} replayed ${replayed} world ${wrote}/${world} total ${m.length} with line-ups ${m.filter(x=>x.x).length} odds ${Object.keys(book).length}`);
-// the virtual budget (budce.json): three coupons a day, no real money, it touches no forecast
-try{console.log('BUDCE OK',budce(r?.E,m))}catch(e){console.log('BUDCE FAILED',e.message.slice(0,200))}
 // connections on trial (elaqe.json), they change no percentage
 try{console.log('ELAQE OK',elaqe(r?.E,m))}catch(e){console.log('ELAQE FAILED',e.message.slice(0,200))}
 // the free trial: Misli's prices against the other bookmakers' (emsal.json), it touches no forecast
 try{const e=await emsal(r?.E,m);console.log('EMSAL OK',e)}catch(e){console.log('EMSAL FAILED',e.message.slice(0,200))}
+// the virtual budget (budce.json): its choices come from the trial above, no real money, it touches no forecast
+try{console.log('BUDCE OK',budce(read('emsal.json',{}).f,m))}catch(e){console.log('BUDCE FAILED',e.message.slice(0,200))}
 if(r&&process.env.SHOW){for(const k in r.out)console.log(k,'=',r.out[k].n.join(' - '),r.out[k].o.join('/'));console.log('WEAK',r.weak);const D=new Set(soon.map(g=>Date.parse(g.d)));console.log('LEFT',r.left.filter(e=>D.has(e.d)).map(e=>e.h+' - '+e.a))}
