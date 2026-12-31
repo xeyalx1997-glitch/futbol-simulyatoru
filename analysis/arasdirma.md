@@ -250,3 +250,15 @@ Eyni oyunlarda ev sahibinin 65%+ "uduzmur" proqnozu: 4-cü qaydada 73,5 → 69,8
 95 yeni əlamət: eyni gün və əvvəlki gün başqa oyunların nəticələri, liqanın son turu, növbəti və əvvəlki rəqib, ortaq rəqiblər, künc, vərəqə, hissə nəticələri, bukmekerlərin bir-birindən, handikapın və qol əmsalının 1X2-dən fərqi, yuvarlaq əmsal. 40.010 qayda: həqiqi nəticələrdə 9-u qalıb, təsadüfi nəticələrdə (4 sınaq) 2, 7, 8 və 1. Tapılan 215 qayda sonrakı mövsümlərdə 100 manatdan 93,4 qaytarıb.
 
 Bütün 188 əlamət və əmsallar maşın öyrənməsinə verildi (2019–2023-də öyrənib, sonrakılarda yoxlanıb). Log-itki, əmsal → hamısı birlikdə: ev 0,62006 → 0,61997, heç-heçə 0,56625 → 0,56620, qonaq 0,55637 → 0,55622, 2,5 üst 0,67363 → 0,67388. Yəni əmsala demək olar heç nə əlavə etmir.
+
+## Google TimesFM (31.12.2026): qoşulmadı
+
+TimesFM 2.5 (200M, zaman sırası modeli, əlavə öyrədilmədən) hər komandanın son 128 oyununa qədər üç sırasını davam etdirdi: atılan və buraxılan qolun gözləniləndən fərqi, bukmeker əmsalından çıxan güc. 46 723 oyun, 22 liqa; 2024-cü ilin iyuluna qədər öyrədilib, sonrakı 17 322 oyunda yoxlanıb. Rəqəm log-loss-un yaxşılaşmasıdır, ×0,00001, 95% aralığı ilə.
+
+| 1X2 | TimesFM | Həmin sıraların sadə ortalaması | TimesFM ortalamanın üstünə |
+|---|---|---|---|
+| əmsal yoxdur, yalnız öz reytinqimiz | +451 ±137 | +484 ±157 | −11 ±39 |
+| erkən əmsal | +25 ±41 | −36 ±65 | −17 ±28 |
+| son əmsal | +29 ±42 | −30 ±64 | −16 ±29 |
+
+Favoritin düz gəlməsi son əmsalla 51,18% → 51,22%; qələbə 65%+ 74,2% → 74,2%. 2,5 qolda da fayda yoxdur. Əmsalsız halda qazanc bukmeker gücü sırasından gəlir, onu sadə ortalama da verir və saytda bunun üçün `bazar.json` var. Model 925 MB-dır. 3.0 yoxlanmayıb: çəkilərinin lisenziyası işlək sistemdə istifadəyə icazə vermir. Kod: `timesfm_yoxla.py`.
