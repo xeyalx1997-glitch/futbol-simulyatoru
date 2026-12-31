@@ -261,4 +261,29 @@ TimesFM 2.5 (200M, zaman sırası modeli, əlavə öyrədilmədən) hər komanda
 | erkən əmsal | +25 ±41 | −36 ±65 | −17 ±28 |
 | son əmsal | +29 ±42 | −30 ±64 | −16 ±29 |
 
-Favoritin düz gəlməsi son əmsalla 51,18% → 51,22%; qələbə 65%+ 74,2% → 74,2%. 2,5 qolda da fayda yoxdur. Əmsalsız halda qazanc bukmeker gücü sırasından gəlir, onu sadə ortalama da verir və saytda bunun üçün `bazar.json` var. Model 925 MB-dır. 3.0 yoxlanmayıb: çəkilərinin lisenziyası işlək sistemdə istifadəyə icazə vermir. Kod: `timesfm_yoxla.py`.
+Favoritin düz gəlməsi son əmsalla 51,18% → 51,22%; qələbə 65%+ 74,2% → 74,2%. 2,5 qolda da fayda yoxdur. Əmsalsız halda qazanc bukmeker gücü sırasından gəlir, onu sadə ortalama da verir və saytda bunun üçün `bazar.json` var. Model 925 MB-dır. Kod: `timesfm_yoxla.py`.
+
+### TimesFM 3.0
+
+Çəkilərinin lisenziyası yalnız sınağa icazə verir, işlək sayta yox (rəsmi yol BigQuery-dir). 12 000 oyunda öyrədilib, 2024-cü ilin iyulundan sonrakı oyunlarda yoxlanıb. 1X2, eyni vahid:
+
+| Üsul | Yoxlanan oyun | Erkən əmsalın üstünə | Son əmsalın üstünə |
+|---|---|---|---|
+| hər sıra ayrıca | 17 322 | −6 ±59 | −12 ±61 |
+| sıralar birlikdə, qol gözləntimiz və meydan məlum | 17 322 | +23 ±53 | +16 ±53 |
+| üstəlik növbəti oyunun əmsalı məlum | 16 928 | +56 ±53 | +27 ±47 |
+
+Əmsal olmayanda sadə ortalamaların üstünə: −81 ±56 və +3 ±60. Qol təxmini öz gözləntimizdən zəifdir (nəticə ilə əlaqə, ev: 0,284–0,296, bizdə 0,317). Qoşulmadı.
+
+### TimesFM siqnalları ilə qayda axtarışı
+
+"A və B olanda nəticə əmsalın dediyindən çox gəlir", A TimesFM siqnalıdır. Köhnə oyunlarda tapılıb (z ≥ 2,8), sonrakılarda yoxlanıb (z ≥ 1,64). Nəzarət: nəticələr əmsalların ehtimalı ilə təsadüfi çəkilib, 6 dəfə.
+
+| Siqnal | Qayda | Qalan | Təsadüfi nəticələrdə qalan |
+|---|---|---|---|
+| 2.5 | 20 635 | 3 | 1–5 |
+| 3.0, hər sıra ayrıca | 19 010 | 2 | 0–6 |
+| 3.0, sıralar birlikdə | 16 645 | 5 | 0–6 |
+| 3.0, əmsal məlum | 10 865 | 1 | 0–3 |
+
+Heç bir qayda qoşulmadı. Kod: `timesfm3_yoxla.py` (proqnoz), `timesfm_qayda.py` (qaydalar).
